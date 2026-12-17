@@ -1,3 +1,5 @@
 node_modules/
 .dart_tool/
 .seed-icons.tgz
+*.tgz
+_to_delete/
