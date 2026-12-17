@@ -31,16 +31,28 @@ const icons = {};
 for (const f of names) icons[f.slice(0, -4)] = tokenise(readFileSync(join(root, 'icons', f), 'utf8'), f);
 const list = Object.keys(icons);
 
+// Sections: icons/categories.json lists every icon under exactly one section.
+const categories = JSON.parse(readFileSync(join(root, 'icons/categories.json'), 'utf8'));
+const placed = new Map();
+for (const [cat, members] of Object.entries(categories))
+  for (const n of members) {
+    if (!icons[n]) throw new Error(`categories.json: "${n}" (${cat}) has no master SVG`);
+    if (placed.has(n)) throw new Error(`categories.json: "${n}" is in both ${placed.get(n)} and ${cat}`);
+    placed.set(n, cat);
+  }
+const unplaced = list.filter((n) => !placed.has(n));
+if (unplaced.length) throw new Error(`categories.json: no section for ${unplaced.join(', ')}`);
+
 // 1. Core data
 write('packages/core/src/icons.json', JSON.stringify(icons));
-write('packages/core/src/icons.js', `export const icons = ${JSON.stringify(icons, null, 0)};\nexport const names = Object.keys(icons);\n`);
+write('packages/core/src/icons.js', `export const icons = ${JSON.stringify(icons, null, 0)};\nexport const names = Object.keys(icons);\nexport const categories = ${JSON.stringify(categories)};\n`);
 
 // 2. Static SVGs per style + sprite
 rmSync(join(root, 'dist/svg'), { recursive: true, force: true });
-for (const style of STYLES)
-  for (const n of list) write(`dist/svg/${style}/${n}.svg`, renderTeqon(icons[n], { style }) + '\n');
+for (const style of STYLES) for (const tile of [false, true])
+  for (const n of list) write(`dist/svg/${style}${tile ? '-tile' : ''}/${n}.svg`, renderTeqon(icons[n], { style, tile }) + '\n');
 const symbols = list.map((n) => {
-  const body = renderTeqon(icons[n], { primary: 'currentColor', secondary: 'var(--teqon-secondary, currentColor)' })
+  const body = renderTeqon(icons[n], { style: 'line', primary: 'currentColor', secondary: 'var(--teqon-secondary, currentColor)' })
     .replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   return `<symbol id="teqon-${n}" viewBox="0 0 24 24">${body}</symbol>`;
 });
@@ -62,6 +74,13 @@ write('packages/flutter/lib/src/icons.g.dart',
   `/// All ${list.length} Teqons, as typed names.\nabstract final class Teqons {\n${list.map((n) => `  static const ${camel(n).replace(/^(new|switch|default|in|is)$/, '$1Icon')} = '${n}';`).join('\n')}\n}\n`);
 
 // 5. Catalogue for the site
-write('site/icons.js', `window.TEQONS = ${JSON.stringify(icons)};\n`);
+// TeqMoji stickers (optional until the first pack exists)
+const packDir = join(root, 'stickers/starter');
+let stickers = [];
+try {
+  const pack = JSON.parse(readFileSync(join(packDir, 'pack.json'), 'utf8'));
+  stickers = pack.stickers.map((s) => ({ ...s, svg: readFileSync(join(packDir, s.file), 'utf8').trim() }));
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
+write('site/icons.js', `window.TEQONS = ${JSON.stringify(icons)};\nwindow.TEQON_CATEGORIES = ${JSON.stringify(categories)};\nwindow.TEQ_STICKERS = ${JSON.stringify(stickers)};\n`);
 
-console.log(`Built ${list.length} icons × ${STYLES.length} styles, sprite, React, Flutter.`);
+console.log(`Built ${list.length} icons in ${Object.keys(categories).length} sections × ${STYLES.length} styles, sprite, React, Flutter, ${stickers.length} stickers.`);

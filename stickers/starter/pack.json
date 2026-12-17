@@ -1,0 +1,106 @@
+{
+  "name": "TeqMoji Starter",
+  "publisher": "Teqpace",
+  "tray": "tray.svg",
+  "stickers": [
+    {
+      "file": "no-wahala.svg",
+      "phrase": "No wahala",
+      "emoji": [
+        "😌",
+        "👍"
+      ]
+    },
+    {
+      "file": "e-don-happen.svg",
+      "phrase": "E don happen",
+      "emoji": [
+        "😱",
+        "😮"
+      ]
+    },
+    {
+      "file": "abeg.svg",
+      "phrase": "Abeg",
+      "emoji": [
+        "🥺",
+        "🙏"
+      ]
+    },
+    {
+      "file": "wetin.svg",
+      "phrase": "Wetin?",
+      "emoji": [
+        "🤨",
+        "❓"
+      ]
+    },
+    {
+      "file": "na-so.svg",
+      "phrase": "Na so",
+      "emoji": [
+        "😏",
+        "👉"
+      ]
+    },
+    {
+      "file": "god-abeg.svg",
+      "phrase": "God abeg",
+      "emoji": [
+        "🙏",
+        "😰"
+      ]
+    },
+    {
+      "file": "oya.svg",
+      "phrase": "Oya!",
+      "emoji": [
+        "💪",
+        "🔥"
+      ]
+    },
+    {
+      "file": "sharp-sharp.svg",
+      "phrase": "Sharp sharp",
+      "emoji": [
+        "🏃",
+        "⚡"
+      ]
+    },
+    {
+      "file": "i-no-fit-shout.svg",
+      "phrase": "I no fit shout",
+      "emoji": [
+        "🙄",
+        "😒"
+      ]
+    },
+    {
+      "file": "chop-life.svg",
+      "phrase": "Chop life",
+      "emoji": [
+        "😎",
+        "🎉",
+        "✌️"
+      ]
+    },
+    {
+      "file": "thank-you-o.svg",
+      "phrase": "Thank you o",
+      "emoji": [
+        "🙏",
+        "❤️",
+        "😊"
+      ]
+    },
+    {
+      "file": "japa.svg",
+      "phrase": "Japa",
+      "emoji": [
+        "✈️",
+        "🧳",
+        "👋"
+      ]
+    }
+  ]
+}

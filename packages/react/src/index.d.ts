@@ -1,2 +1,2 @@
 export * from './generated';
-export { make as createTeqon, TeqonProps, TeqonComponent } from './make';
+export { make as createTeqon, Teqon, Ti, TeqonProps, TeqonComponent, NamedTeqonProps } from './make';

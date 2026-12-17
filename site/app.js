@@ -2,49 +2,170 @@ import { renderTeqon, STYLES } from '../packages/core/src/render.js';
 
 const icons = window.TEQONS;
 const names = Object.keys(icons);
+const cats = window.TEQON_CATEGORIES || { All: names };
+const stickers = window.TEQ_STICKERS || [];
+const catOf = {};
+for (const [c, ms] of Object.entries(cats)) for (const n of ms) catOf[n] = c;
 const $ = (s) => document.querySelector(s);
-const state = { primary: '#011B33', secondary: '#BC2229', style: 'duotone', weight: 'regular', corners: 'round', q: '', picked: null };
+const state = { primary: '#011B33', secondary: '#BC2229', style: 'line', tile: false, weight: 'regular', corners: 'round', canvas: 'light', q: '', cat: null, picked: null };
+const STYLE_LABEL = { line: 'Line', mono: 'Mono', soft3d: 'Soft 3D' };
 
 const PRESETS = [
   ['Teqpace', '#011B33', '#BC2229'], ['Forest', '#123524', '#3FA34D'], ['Ocean', '#0B2545', '#13A8D6'],
-  ['Sunset', '#3D0C11', '#F28C28'], ['Violet', '#1E1035', '#8B5CF6'], ['Mono', '#1A1A1A', '#1A1A1A'],
+  ['Sunset', '#3D0C11', '#F28C28'], ['Violet', '#1E1035', '#8B5CF6'], ['Snow', '#EAF0F7', '#FF4A55'], ['Mono', '#1A1A1A', '#1A1A1A'],
 ];
 
-function opts(extra = {}) { return { primary: state.primary, secondary: state.secondary, style: state.style, weight: state.weight, corners: state.corners, ...extra }; }
+function opts(extra = {}) {
+  return { primary: state.primary, secondary: state.secondary, style: state.style, tile: state.tile, weight: state.weight, corners: state.corners, ...extra };
+}
+
+// Hero: a few large soft 3D tiles floating on the right.
+function stage() {
+  const picks = [['wallet', 108, 18, 8, -6], ['naira-circle', 86, 58, 2, 5], ['chat', 74, 70, 58, -4], ['shield-tick', 92, 12, 60, 6],
+    ['camera', 64, 44, 40, -3], ['heart', 58, 82, 30, 4], ['bell', 52, 4, 36, -5]];
+  $('#stage').insertAdjacentHTML('beforeend', picks.filter(([n]) => icons[n]).map(([n, size, x, y, r], i) =>
+    `<div class="float" style="left:${x}%;top:${y}%;--r:${r}deg;--d:${(size / 40).toFixed(2)};width:${size}px;height:${size}px">${renderTeqon(icons[n], { style: i % 3 === 1 ? 'line' : 'soft3d', size: Math.round(size * 0.58) })}</div>`).join(''));
+  const st = $('#stage');
+  addEventListener('pointermove', (e) => {
+    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    st.style.setProperty('--mx', x.toFixed(3)); st.style.setProperty('--my', y.toFixed(3));
+  }, { passive: true });
+  $('#s-icons').textContent = names.length;
+  $('#s-sections').textContent = Object.keys(cats).length;
+  $('#s-stickers').textContent = stickers.length || 'Soon';
+}
+
+// Cells are built empty; each section paints its icons only when it scrolls near the screen,
+// and repaints only if the look changed since it was last painted.
+const cell = (n, i) =>
+  `<button class="cell${state.picked === n ? ' on' : ''}" data-n="${n}" title="${n} · ${catOf[n]}" style="--i:${i % 14}"><i class="ic"></i><span>${n}</span></button>`;
+let look = 0;          // bumps whenever colours/style/tile/weight/corners change
+const near = new Set(); // sections currently near the viewport
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) { near.add(e.target); paint(e.target, false); } else near.delete(e.target);
+  }
+}, { rootMargin: '700px 0px' });
+
+function paint(box, animate) {
+  if (+box.dataset.look === look) return;
+  const first = !box.dataset.look;
+  box.dataset.look = look;
+  const size = state.tile ? 44 : 36, o = opts({ size }), mine = look;
+  box.classList.remove('rise', 'pop');
+  void box.offsetWidth; // restart the CSS animation
+  box.classList.add(first ? 'rise' : animate ? 'pop' : 'x');
+  // Paint in small batches, one per frame, so the first icons show at once and the page never freezes.
+  const cells = [...box.children];
+  const step = (from) => {
+    if (mine !== look) return; // a newer look took over
+    for (const b of cells.slice(from, from + 28)) b.firstChild.innerHTML = renderTeqon(icons[b.dataset.n], o);
+    if (from + 28 < cells.length) requestAnimationFrame(() => step(from + 28));
+  };
+  step(0);
+}
+
+// Look changed: repaint what is on or near screen now, the rest when it scrolls in. One paint per frame at most.
+let queued = false;
+function restyle() {
+  look++;
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    for (const box of near) paint(box, true);
+    detail();
+  });
+}
+
+function chips() {
+  $('#cats').innerHTML = [['', 'All', names.length], ...Object.entries(cats).map(([c, ms]) => [c, c, ms.length])]
+    .map(([v, l, k]) => `<button class="chip${(state.cat || '') === v ? ' on' : ''}" data-c="${v}">${l}<small>${k}</small></button>`).join('');
+}
 
 function grid() {
   const q = state.q.trim().toLowerCase();
-  const shown = names.filter((n) => !q || n.includes(q));
-  $('#count').textContent = `${shown.length} of ${names.length}`;
-  $('#grid').innerHTML = shown.map((n) =>
-    `<button class="cell${state.picked === n ? ' on' : ''}" data-n="${n}" title="${n}">${renderTeqon(icons[n], opts({ size: 34 }))}<span>${n}</span></button>`).join('');
+  const match = (n) => !q || n.includes(q) || catOf[n].toLowerCase().includes(q);
+  const sections = Object.entries(cats)
+    .filter(([c]) => !state.cat || c === state.cat)
+    .map(([c, ms]) => [c, ms.filter(match)])
+    .filter(([, ms]) => ms.length);
+  const total = sections.reduce((t, [, ms]) => t + ms.length, 0);
+  $('#count').textContent = `${total} of ${names.length}`;
+  io.disconnect(); near.clear();
+  $('#grid').innerHTML = sections.map(([c, ms]) =>
+    `<section><h2>${c} <small>${ms.length}</small></h2><div class="cells">${ms.map(cell).join('')}</div></section>`).join('')
+    || '<p class="empty">No icons match. <a href="https://github.com/teqpace-services/teqons/issues/new?template=icon-request.yml" target="_blank" rel="noopener">Request one</a>.</p>';
+  document.querySelectorAll('#grid .cells').forEach((box) => io.observe(box));
 }
 
 function detail() {
   const n = state.picked;
-  $('#detail').hidden = !n;
+  $('#detail').classList.toggle('open', !!n);
+  $('#detail').setAttribute('aria-hidden', String(!n));
   if (!n) return;
   $('#d-name').textContent = n;
-  $('#d-big').innerHTML = renderTeqon(icons[n], opts({ size: 112 }));
-  $('#d-row').innerHTML = STYLES.map((s) => `<div>${renderTeqon(icons[n], opts({ style: s, size: 44 }))}<small>${s}</small></div>`).join('');
+  $('#d-cat').textContent = catOf[n];
+  $('#d-big').innerHTML = renderTeqon(icons[n], opts({ size: 120 }));
+  $('#d-row').innerHTML = STYLES.map((s) => `<div>${renderTeqon(icons[n], opts({ style: s, size: 44 }))}<small>${STYLE_LABEL[s]}</small></div>`).join('');
+  // Snippets leave out anything that is already the default, so they stay as short as possible.
+  const D = { primary: '#011B33', secondary: '#BC2229' };
+  const pc = state.primary.toUpperCase() !== D.primary ? state.primary : null;
+  const sc = state.secondary.toUpperCase() !== D.secondary ? state.secondary : null;
+  const vShort = { line: null, mono: 'm', soft3d: '3d' }[state.style];
+  const wShort = { thin: 't', regular: null, bold: 'b' }[state.weight];
+  const attrs = (pairs) => pairs.filter(([, v]) => v !== null && v !== false).map(([k, v]) => (v === true ? ` ${k}` : ` ${k}="${v}"`)).join('');
+  const short = attrs([['n', n], ['v', vShort], ['t', state.tile], ['p', pc], ['s', sc], ['w', wShort], ['c', state.corners === 'sharp' ? 's' : null]]);
+  const long = attrs([['name', n], ['variant', state.style === 'line' ? null : state.style], ['tile', state.tile], ['primary', pc], ['secondary', sc],
+    ['weight', state.weight === 'regular' ? null : state.weight], ['corners', state.corners === 'sharp' ? 'sharp' : null]]);
+  const jsx = short.replace(/ t(?= |$)/, ' t');
+  const flutter = n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()).replace(/^(new|switch|default|in|is)$/, '$1Icon');
+  const hex = (c) => `Color(0xFF${c.slice(1).toUpperCase()})`;
+  const dart = [
+    state.style !== 'line' && `v: TeqonStyle.${state.style}`, state.tile && 't: true',
+    pc && `p: ${hex(pc)}`, sc && `s: ${hex(sc)}`,
+    state.weight !== 'regular' && `w: ${state.weight === 'thin' ? 1.5 : 2.5}`, state.corners === 'sharp' && 'c: TeqonCorners.sharp',
+  ].filter(Boolean).map((x) => ', ' + x).join('');
   const pas = n.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
-  const flutter = n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
-  const w = state.weight === 'regular' ? '' : ` weight="${state.weight}"`;
-  const c = state.corners === 'round' ? '' : ` corners="sharp"`;
-  const fw = { thin: ', weight: 1.5', regular: '', bold: ', weight: 2.5' }[state.weight];
-  const fc = state.corners === 'round' ? '' : ', corners: TeqonCorners.sharp';
+  const longJsx = long.replace(/^ name="[^"]*"/, '');
   $('#d-code').textContent =
 `<!-- Web -->
-<teq-on name="${n}" style-name="${state.style}" primary="${state.primary}" secondary="${state.secondary}"${w}${c}></teq-on>
+<ti${short}></ti>
+<i${short.replace(/^ n=/, ' ti=')}></i>
+<teq${long}></teq>
 
 // React
-<${pas}Teqon variant="${state.style}" primary="${state.primary}" secondary="${state.secondary}"${w}${c} />
+<Ti${jsx} />
+<${pas}Teqon${longJsx} />
 
 // Flutter
-TeqonIcon(Teqons.${flutter}, style: TeqonStyle.${state.style}${fw}${fc})`;
+Ti(Teqons.${flutter}${dart})`;
 }
 
 function render() { grid(); detail(); }
+function pick(n) {
+  document.querySelectorAll('.cell.on').forEach((x) => x.classList.remove('on'));
+  if (n) document.querySelector(`.cell[data-n="${n}"]`)?.classList.add('on');
+  state.picked = n; detail();
+}
+
+// Segmented controls and tabs: a pill slides under the active button.
+function pill(group) {
+  let p = group.querySelector('.pill');
+  if (!p) { p = document.createElement('i'); p.className = 'pill'; group.prepend(p); }
+  const on = group.querySelector('button.on');
+  if (!on) return;
+  p.style.width = on.offsetWidth + 'px';
+  p.style.transform = `translateX(${on.offsetLeft - parseFloat(getComputedStyle(group).paddingLeft)}px)`;
+}
+const pills = () => document.querySelectorAll('.seg, .tabs').forEach(pill);
+
+function stickerView() {
+  $('#stk-grid').innerHTML = stickers.length
+    ? stickers.map((s, i) => `<div class="stk"><img alt="${s.phrase}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(s.svg)}">
+        <div class="row"><button data-i="${i}" data-k="svg">SVG</button><button data-i="${i}" data-k="png">PNG</button></div></div>`).join('')
+    : '<p class="empty">The first TeqMoji pack is being drawn.</p>';
+}
 
 // On claude.ai the page is sandboxed, so use the platform's downloads capability; elsewhere fall back to a plain link.
 const dl = window.claude?.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
@@ -74,21 +195,39 @@ function bind() {
     `<button class="preset" data-p="${p}" data-s="${s}" title="${l}"><i style="background:${p}"></i><i style="background:${s}"></i></button>`).join('');
   $('#presets').onclick = (e) => {
     const b = e.target.closest('.preset'); if (!b) return;
-    state.primary = $('#primary').value = b.dataset.p; state.secondary = $('#secondary').value = b.dataset.s; render();
+    state.primary = $('#primary').value = b.dataset.p; state.secondary = $('#secondary').value = b.dataset.s; restyle();
   };
-  $('#primary').oninput = (e) => { state.primary = e.target.value; render(); };
-  $('#secondary').oninput = (e) => { state.secondary = e.target.value; render(); };
-  for (const key of ['style', 'weight', 'corners']) {
+  $('#primary').oninput = (e) => { state.primary = e.target.value; restyle(); };
+  $('#secondary').oninput = (e) => { state.secondary = e.target.value; restyle(); };
+  const seg = (key, apply) => {
     $(`#${key}`).onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      state[key] = b.dataset.v;
       $(`#${key}`).querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
-      render();
+      pill($(`#${key}`));
+      apply(b.dataset.v);
     };
-  }
-  $('#q').oninput = (e) => { state.q = e.target.value; grid(); };
-  $('#grid').onclick = (e) => { const b = e.target.closest('.cell'); if (!b) return; state.picked = b.dataset.n; render(); };
-  $('#d-close').onclick = () => { state.picked = null; render(); };
+  };
+  for (const key of ['style', 'weight', 'corners']) seg(key, (v) => { state[key] = v; restyle(); });
+  seg('tile', (v) => { state.tile = v === 'on'; restyle(); });
+  seg('canvas', (v) => { state.canvas = v; document.body.classList.toggle('dark-canvas', v === 'dark'); });
+
+  let typing;
+  $('#q').oninput = (e) => { clearTimeout(typing); typing = setTimeout(() => { state.q = e.target.value; grid(); }, 90); };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus(); }
+    if (e.key === 'Escape' && state.picked) pick(null);
+  });
+  $('#cats').onclick = (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    state.cat = b.dataset.c || null;
+    document.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b));
+    b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    grid();
+    const top = $('#icons-view').getBoundingClientRect().top + scrollY - 8;
+    if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
+  };
+  $('#grid').onclick = (e) => { const b = e.target.closest('.cell'); if (b) pick(b.dataset.n); };
+  $('#d-close').onclick = () => pick(null);
   $('#d-svg').onclick = () => download(`${state.picked}.svg`, renderTeqon(icons[state.picked], opts({ size: 24 })), 'image/svg+xml');
   $('#d-png').onclick = async () => {
     const blob = await toPng(renderTeqon(icons[state.picked], opts({ size: 512 })), 512);
@@ -101,8 +240,28 @@ function bind() {
   };
   $('#all').onclick = () => {
     const sprite = names.map((n) => renderTeqon(icons[n], opts()).replace(/^<svg[^>]*viewBox="([^"]*)"[^>]*>/, `<symbol id="teqon-${n}" viewBox="$1">`).replace(/<\/svg>$/, '</symbol>'));
-    download(`teqons-${state.style}-sprite.svg`, `<svg xmlns="http://www.w3.org/2000/svg">${sprite.join('')}</svg>`, 'image/svg+xml');
+    download(`teqons-${state.style}${state.tile ? '-tile' : ''}-sprite.svg`, `<svg xmlns="http://www.w3.org/2000/svg">${sprite.join('')}</svg>`, 'image/svg+xml');
+  };
+
+  document.querySelector('.tabs').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    pill(document.querySelector('.tabs'));
+    const s = b.dataset.tab === 'stickers';
+    const show = s ? $('#stickers') : $('#icons-view'), hide = s ? $('#icons-view') : $('#stickers');
+    hide.hidden = true; show.hidden = false;
+    show.classList.remove('enter'); void show.offsetWidth; show.classList.add('enter');
+    if (s) pick(null);
+  };
+  $('#stk-grid').onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const s = stickers[+b.dataset.i];
+    const base = s.file.replace(/\.svg$/, '');
+    if (b.dataset.k === 'svg') download(s.file, s.svg, 'image/svg+xml');
+    else download(`${base}-512.png`, await toPng(s.svg, 512), 'image/png');
   };
 }
 
-bind(); render();
+bind(); stage(); chips(); render(); stickerView();
+pills(); addEventListener('resize', pills);
+document.fonts?.ready.then(pills);

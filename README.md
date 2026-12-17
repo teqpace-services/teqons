@@ -1,43 +1,72 @@
 # Teqons
 
-**Open-source duotone icons by [Teqpace](https://teqpace.com).** You get 168 icons to start, with two colours you choose, four styles, three weights and round or sharp corners, all from one source and on every platform.
+**Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 982 icons in 30 sections (media, arrows, money with the naira sign, messages, devices and more), with two colours you choose, three styles (each with an optional tile), three weights and round or sharp corners, all from one source and on every platform.
 
 | Style | What it is |
 |---|---|
-| `duotone` | Primary outline with a secondary accent (default: Teqpace navy `#011B33` and red `#BC2229`) |
-| `mono` | Single colour line icon |
-| `badge` | The icon on a soft tinted tile |
-| `soft3d` | A gradient tile with a highlight, a drop shadow and a light glyph, for a 3D-like look |
+| `line` (default) | Two-colour outline: primary line with a secondary accent (default: Teqpace navy `#011B33` and red `#BC2229`) |
+| `mono` | Single colour line, ideal with `currentColor` |
+| `soft3d` | The icon itself as a soft, clay-like 3D object in the secondary colour family |
 
-Options: `primary`, `secondary`, `style`, `weight` (`thin` · `regular` · `bold` or a number), `corners` (`round` · `sharp`), `size`, `title` (for accessibility).
+Add `tile` to any style to put it on a rounded tile (`soft3d` + `tile` gives a dark glass app-style tile). The 0.1 names still work: `duotone` means `line`, and `badge` means `line` + `tile`.
+
+Options: see the long and short names under **Use it**.
 
 ## Use it
+
+Everything has two names, a long one and a short one. Use either; if you give both, the long one wins.
+
+| | Long | Short |
+|---|---|---|
+| Web tag | `<teq>` or `<i teq="…">` | `<ti>` or `<i ti="…">` |
+| React | `<Teqon>`, or one component per icon: `<WalletTeqon>` | `<Ti>` |
+| Flutter | `TeqIcon(…)` | `Ti(…)` |
+| JS function | `teqon()` | `ti()` |
+| icon name | `name` | `n` |
+| look | `variant`: `line` · `mono` · `soft3d` | `v`: (default) · `m` · `3d` |
+| tile | `tile` | `t` |
+| size | `size` | `sz` |
+| colours | `primary`, `secondary` | `p`, `s` |
+| weight | `weight`: `thin` · `regular` · `bold` | `w`: `t` · `r` · `b` |
+| corners | `corners`: `round` · `sharp` | `c`: `r` · `s` |
+| label | `label` (`title` in JS/React) | `l` |
 
 **Web (any framework)**
 ```html
 <script type="module">
   import { defineTeqonElement } from 'https://cdn.jsdelivr.net/npm/@teqons/core/+esm';
-  defineTeqonElement();
+  defineTeqonElement(); // turns on <teq> and <ti> for the whole page
 </script>
-<teq-on name="wallet" style-name="soft3d" size="40"></teq-on>
+<ti n="wallet"></ti>
+<ti n="wallet" v="3d" t sz="40"></ti>
+<teq name="wallet" variant="soft3d" tile size="40"></teq>
+
+<!-- or on the familiar <i> tag -->
+<i ti="wallet" v="3d" t></i>
+<i teq="wallet" variant="soft3d" tile></i>
+<i class="ti ti-wallet"></i> <!-- class only, for editors that strip attributes -->
 ```
+Always close the tag: `<ti n="wallet"></ti>`, `<i ti="wallet"></i>`. Teqons only draws into an `<i>` marked with `ti`, `teq` or the `ti` class; every other `<i>` (italic text, other icon sets) is left alone. Browsers only register custom tags with a hyphen in the name, so `<teq>` and `<ti>` are drawn by a small page watcher instead: any `<teq>` or `<ti>` on the page, added later, or whose attributes change, is drawn automatically. For TypeScript JSX, add `/// <reference types="@teqons/core/tags" />`. The 0.1 tag `<teq-on>` still works.
 ```js
-import { teqon } from '@teqons/core';
-el.innerHTML = teqon('bank', { primary: '#123524', secondary: '#3FA34D', weight: 'bold' });
+import { ti } from '@teqons/core';
+el.innerHTML = ti('bank', { p: '#123524', s: '#3FA34D', w: 'b' });
 ```
 
 **React**
 ```jsx
-import { WalletTeqon } from '@teqons/react';
-<WalletTeqon variant="badge" size={32} secondary="#3FA34D" />
+import { Ti, Teqon, WalletTeqon } from '@teqons/react';
+<Ti n="wallet" v="3d" t />
+<Teqon name="wallet" variant="soft3d" tile />
+<WalletTeqon variant="soft3d" tile size={32} secondary="#3FA34D" />
 ```
 
 **Flutter**
 ```dart
-TeqonIcon(Teqons.wallet, style: TeqonStyle.soft3d, size: 40)
+Ti(Teqons.wallet, v: TeqonStyle.soft3d, t: true, sz: 40)
+TeqIcon(Teqons.wallet, style: TeqonStyle.soft3d, tile: true, size: 40)
 ```
 
-**Plain files**: `dist/svg/<style>/<name>.svg` and a `dist/teqons-sprite.svg` that follows `currentColor`.
+**Plain files**: `dist/svg/<style>/<name>.svg` (and `<style>-tile/`) and a `dist/teqons-sprite.svg` that follows `currentColor`.
 
 ## Platforms
 
@@ -62,4 +91,4 @@ npm run build   # icons → core data, static SVGs (4 styles), sprite, React, Fl
 Can't find an icon? [Request one](../../issues/new?template=icon-request.yml). We draw the most-voted requests every month. See [CONTRIBUTING.md](CONTRIBUTING.md) for the drawing rules.
 
 ## Licence
-Code and icons are [MIT](LICENSE). The TeqMoji sticker art (in `stickers/`) will be CC BY 4.0.
+Code and icons are [MIT](LICENSE). The TeqMoji sticker art (in `stickers/`) is CC BY 4.0.

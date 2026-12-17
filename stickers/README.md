@@ -1,4 +1,11 @@
-# TeqMoji stickers (coming next)
+# TeqMoji stickers
+
+**Starter pack is out:** 12 Nigerian chat reactions with Teq, our mascot (a gold bean with a navy antenna and red bead), in `starter/`: SVG masters at 512×512, `tray.svg` and `pack.json` (phrases and emoji tags). Licence: CC BY 4.0.
+
+Edit or add stickers with `python3 tools/pack.py` (the mascot parts live in `tools/gen.py`). The website's Stickers tab is built from `starter/pack.json`.
+
+## Store packs (next)
+
 
 Sticker masters will live here as SVG (static) and Lottie JSON (animated), with one folder per pack.
 
