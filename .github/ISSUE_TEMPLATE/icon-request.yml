@@ -1,0 +1,21 @@
+name: Icon request
+description: Ask for a new Teqon. 👍 existing requests instead of duplicating — we draw the most-voted ones each month.
+title: "[Icon] "
+labels: ["icon-request"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Icon name, placeholder: "e.g. generator, danfo, pos-terminal" }
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes: { label: Where would you use it?, description: The screen or feature it's for helps us get the metaphor right. }
+    validations: { required: true }
+  - type: input
+    id: refs
+    attributes: { label: Reference (optional), description: A link or sketch of what you picture. }
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Interface, Commerce & payments, Africa & everyday life, Transport, Food, Devices, Media, Other]

@@ -1,0 +1,12 @@
+name: Sticker request
+description: Ask for a TeqMoji sticker (WhatsApp, Telegram, Signal, GIPHY).
+title: "[Sticker] "
+labels: ["sticker-request"]
+body:
+  - type: input
+    id: phrase
+    attributes: { label: Reaction or phrase, placeholder: "e.g. 'E don happen', 'No wahala', facepalm" }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What should it look like? }

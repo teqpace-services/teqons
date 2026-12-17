@@ -1,0 +1,12 @@
+{
+  "name": "@teqons/core",
+  "version": "0.1.0",
+  "description": "Teqons — open-source duotone icons by Teqpace. Framework-free renderer, web component and data.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js", "./icons.json": "./src/icons.json" },
+  "sideEffects": false,
+  "license": "MIT",
+  "repository": "github:teqons/teqons",
+  "keywords": ["icons", "duotone", "svg", "web-component", "teqpace", "african"]
+}

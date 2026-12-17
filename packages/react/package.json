@@ -1,0 +1,12 @@
+{
+  "name": "@teqons/react",
+  "version": "0.1.0",
+  "description": "Teqons duotone icons as React components: <WalletTeqon variant=\"soft3d\" />",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "sideEffects": false,
+  "license": "MIT",
+  "peerDependencies": { "react": ">=17" },
+  "dependencies": { "@teqons/core": "0.1.0" }
+}

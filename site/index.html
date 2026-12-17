@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teqons — open-source duotone icons by Teqpace</title>
+<meta name="claude:search" content="A browsable gallery of open-source duotone line icons with a live customizer. Pick two colours, a style (duotone, mono, badge or soft 3D), a stroke weight and round or sharp corners, then copy the SVG or code for web, React or Flutter. Similar to Lucide or Phosphor icon sites.">
+<style>
+  :root { --navy:#011B33; --red:#BC2229; --ink:#0F1B2A; --muted:#5C6B7A; --line:#E3E7EC; --bg:#F6F7F9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--navy); color:#fff; padding:28px 20px 22px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  h1 { margin:0; font-size:30px; letter-spacing:-.5px; }
+  h1 b { color:var(--red); background:#fff; border-radius:8px; padding:0 8px; margin-left:4px; }
+  header p { margin:6px 0 0; color:#B8C4D0; max-width:640px; }
+  .bar { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; }
+  .controls { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; }
+  .group { display:flex; align-items:center; gap:8px; }
+  .group > label { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .seg button { border:0; background:#fff; padding:7px 11px; font:inherit; font-size:13px; cursor:pointer; color:var(--ink); }
+  .seg button + button { border-left:1px solid var(--line); }
+  .seg button.on { background:var(--navy); color:#fff; }
+  input[type=color] { width:34px; height:30px; border:1px solid var(--line); border-radius:8px; padding:2px; background:#fff; cursor:pointer; }
+  .preset { border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px; display:flex; gap:2px; cursor:pointer; }
+  .preset i { width:11px; height:18px; border-radius:3px; display:block; }
+  #presets { display:flex; gap:6px; }
+  .search { flex:1 1 220px; display:flex; gap:10px; align-items:center; }
+  #q { flex:1; border:1px solid var(--line); border-radius:10px; padding:9px 12px; font:inherit; min-width:0; }
+  #count { color:var(--muted); font-size:13px; white-space:nowrap; }
+  .primary-btn { border:0; background:var(--red); color:#fff; border-radius:10px; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  main { padding:20px; }
+  #grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:10px; }
+  .cell { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 6px 10px; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer; font:inherit; color:var(--ink); transition:border-color .15s, transform .15s; }
+  .cell:hover { border-color:#B9C3CE; transform:translateY(-1px); }
+  .cell.on { border-color:var(--red); box-shadow:0 0 0 2px rgba(188,34,41,.15); }
+  .cell span { font-size:11.5px; color:var(--muted); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #detail { position:fixed; right:16px; bottom:16px; width:min(420px, calc(100vw - 32px)); max-height:calc(100vh - 32px); overflow:auto; background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 50px rgba(1,27,51,.18); padding:18px; z-index:10; }
+  #detail header { all:unset; display:flex; justify-content:space-between; align-items:center; }
+  #d-name { font-weight:700; font-size:18px; }
+  #d-close { border:0; background:var(--bg); border-radius:8px; width:32px; height:32px; cursor:pointer; font-size:18px; }
+  #d-big { display:grid; place-items:center; padding:18px; background:var(--bg); border-radius:14px; margin:12px 0; }
+  #d-row { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; text-align:center; }
+  #d-row div { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  #d-row small { color:var(--muted); font-size:11px; }
+  .actions { display:flex; gap:8px; margin:14px 0 10px; flex-wrap:wrap; }
+  .actions button { flex:1; border:1px solid var(--line); background:#fff; border-radius:10px; padding:9px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+  pre { margin:0; background:var(--navy); color:#DCE5EE; border-radius:12px; padding:12px; font-size:12px; white-space:pre-wrap; word-break:break-all; }
+  #presets { flex-wrap:wrap; }
+  @media (max-width: 640px) {
+    header { padding:20px 16px 16px; } h1 { font-size:24px; }
+    .bar { position:static; padding:12px 16px; }
+    .controls { gap:10px; }
+    .group { flex-wrap:wrap; width:100%; }
+    .group > label { width:72px; }
+    .seg { flex:1; } .seg button { flex:1; padding:8px 4px; }
+    .search { flex-wrap:wrap; } #q { flex-basis:100%; } .primary-btn { margin-left:auto; }
+    main { padding:14px; } #grid { grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); gap:8px; }
+    #detail { left:12px; right:12px; bottom:12px; width:auto; max-height:70vh; }
+  }
+  footer { color:var(--muted); font-size:13px; padding:30px 20px 60px; text-align:center; }
+  footer a { color:var(--red); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Teqons <b>by Teqpace</b></h1>
+  <p>Open-source duotone icons for web, mobile and desktop. Pick two colours, a style, a weight and corners. Copy the code or download.</p>
+</div></header>
+
+<div class="bar"><div class="wrap controls">
+  <div class="group"><label>Colours</label>
+    <input type="color" id="primary" value="#011B33" aria-label="Primary colour">
+    <input type="color" id="secondary" value="#BC2229" aria-label="Secondary colour">
+    <div id="presets"></div>
+  </div>
+  <div class="group"><label>Style</label>
+    <div class="seg" id="style"><button class="on" data-v="duotone">Duotone</button><button data-v="mono">Mono</button><button data-v="badge">Badge</button><button data-v="soft3d">Soft 3D</button></div>
+  </div>
+  <div class="group"><label>Weight</label>
+    <div class="seg" id="weight"><button data-v="thin">Thin</button><button class="on" data-v="regular">Regular</button><button data-v="bold">Bold</button></div>
+  </div>
+  <div class="group"><label>Corners</label>
+    <div class="seg" id="corners"><button class="on" data-v="round">Round</button><button data-v="sharp">Sharp</button></div>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="Search icons…" aria-label="Search icons"><span id="count"></span>
+    <button class="primary-btn" id="all">Download set</button></div>
+</div></div>
+
+<main class="wrap"><div id="grid"></div></main>
+
+<aside id="detail" hidden>
+  <header><span id="d-name"></span><button id="d-close" aria-label="Close">×</button></header>
+  <div id="d-big"></div>
+  <div id="d-row"></div>
+  <div class="actions"><button id="d-svg">SVG</button><button id="d-png">PNG 512</button><button id="d-copy">Copy SVG</button></div>
+  <pre id="d-code"></pre>
+</aside>
+
+<footer>MIT licensed · Can't find an icon? <a href="https://github.com/teqons/teqons/issues/new?template=icon-request.yml" target="_blank" rel="noopener">Request one</a></footer>
+
+<script src="./icons.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "teqons-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/core", "packages/react"],
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/bundle-site.mjs",
+    "test": "node scripts/build.mjs && node --test scripts/*.test.mjs"
+  },
+  "license": "MIT"
+}
