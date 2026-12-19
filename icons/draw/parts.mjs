@@ -49,10 +49,10 @@ const HOLED={tag:ring(17.400,17.300,1.650),pin:ring(18.200,17,1.700)};
 export const mark=(k,dx=0,dy=0,line=0)=>{let m=typeof BM[k]==='function'?BM[k]():BM[k];if(HOLED[k]&&!line)m=m.replace('data-solid="1" ','data-solid="1" fill-rule="evenodd" ').replace(/Z"\/>$/,`Z${HOLED[k]}"/>`);return dx||dy?`<g transform="translate(${dx} ${dy})">${m}</g>`:m};
 const BR={time:5.500,search:5.200,edit:5.200,lock:5.500,star:5.600,heart:5.400,cloud:6,shield:5.500,tag:5.600,pin:5.500,gear:5.800,person:5.700,online:4.200};
 export const badge=(b,k,o={},dx=0,dy=0)=>{const hole=`<circle cx="${18.3+dx}" cy="${18.3+dy}" r="${BR[k]||4.9}" fill="#000"/>`,m=mark(k,dx,dy),ml=mark(k,dx,dy,1);
- return[b[0],b[1],(b[2]||'')+m,{...b[3],...o,lm:1,cut:(b[3]?.cut||'')+hole,lcut:(b[3]?.lcut||'')+hole,lineOut:(b[3]?.lineOut??b[2]??'')+ml}]};
+ return[b[0],b[1],(b[2]||'')+m,{...b[3],...o,badge:b[2]||'',lm:1,cut:(b[3]?.cut||'')+hole,lcut:(b[3]?.lcut||'')+hole,lineOut:(b[3]?.lineOut??b[2]??'')+ml}]};
 // a slash through any icon
 export const SLASH='M4 3.800 20.200 20.600';
-export const slash=(b,d=SLASH)=>[b[0],b[1],(b[2]||'')+p(d,'stroke-width="2" '),{...b[3],lm:1,cut:gap(d,4.300)}];
+export const slash=(b,d=SLASH)=>[b[0],b[1],(b[2]||'')+p(d,'stroke-width="2" '),{...b[3],badge:b[2]||'',lm:1,cut:gap(d,4.300)}];
 export const sign=(line,acc,o={})=>['','',p(acc),{line,st:3.4,thin:1,...o}];
 
 // ---- path maths: every helper works on absolute M L C paths ----

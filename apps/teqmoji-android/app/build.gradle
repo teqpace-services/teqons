@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.teqpace.teqmoji'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.teqpace.teqmoji'
+        minSdk 24
+        targetSdk 36
+        versionCode 3
+        versionName '1.2'
+    }
+    // WhatsApp reads the files straight from the app, so they must not be compressed.
+    androidResources { noCompress 'webp', 'png' }
+    buildTypes {
+        // Test builds use the debug key. Set your own key here before a Play Store release.
+        release { signingConfig signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { teqon, ti, names, icons, categories, STYLES } from '../packages/core/src/index.js';
+import { teqon, ti, names, icons, categories, STYLES, STYLE_SHORT } from '../packages/core/src/index.js';
 
 const clean = (s) => s.replace(/tq\d+/g, '');
 
@@ -33,13 +33,22 @@ test('line is the default and names from earlier versions still work', () => {
   assert.equal(clean(teqon('wallet', { style: 'badge' })), clean(teqon('wallet', { style: 'line', tile: true })));
   assert.equal(clean(teqon('wallet', { style: 'nope' })), clean(teqon('wallet')));
 });
+test('every icon has sticker colours that stand apart', () => {
+  for (const n of names) {
+    const { x, y = 0, o } = icons[n];
+    assert.match(x, /^[roygtbvpwckshd]{2}[roygtbvpwckshdn][poygkv][roygtbvpwckshd]?$/, n);
+    assert.ok(x[0] !== x[1] || !o, `${n}: accent is the same colour as the body`);
+    assert.notEqual(x[0], x[2], `${n}: details are the same colour as the body`);
+    if (y) assert.ok(o.slice(0, y).endsWith('>') && o[y] === '<', `${n}: the badge starts in the wrong place`);
+  }
+});
 test('mono uses one colour', () => {
   for (const n of names) assert.doesNotMatch(teqon(n, { style: 'mono' }), /#BC2229/i);
 });
 test('custom colours replace Teqpace navy and red in every style', () => {
   for (const style of STYLES) for (const tile of [false, true]) {
     const s = teqon('wallet', { style, tile, p: '#123524', s: '#3FA34D' });
-    for (const c of ['#011B33', '#BC2229', '#FF4D5E', '#E5303B', '#2E5C92', '#C9D3E0', '#A3121D']) assert.ok(!s.toUpperCase().includes(c), `${style}: ${c}`);
+    for (const c of ['#011B33', '#BC2229', '#FF4D5E', '#E5303B', '#2E5C92', '#C9D3E0', '#A3121D', '#DCE6F1']) assert.ok(!s.toUpperCase().includes(c), `${style}: ${c}`);
   }
 });
 test('CSS colours work in every style', () => {
@@ -70,7 +79,7 @@ test('the naira sign is there', () => assert.ok(icons.naira && names.includes('n
 test('short and long option names give the same icon', () => {
   assert.equal(clean(ti('wallet', { v: 'g', t: true, sz: 40, w: 'b', c: 's', p: '#123456', s: '#abcdef' })),
     clean(teqon('wallet', { variant: 'gel', tile: true, size: 40, weight: 'bold', corners: 'sharp', primary: '#123456', secondary: '#abcdef' })));
-  for (const style of STYLES) assert.equal(clean(ti('bell', { v: style[0] })), clean(teqon('bell', { variant: style })));
+  for (const style of STYLES) assert.equal(clean(ti('bell', { v: STYLE_SHORT[style] })), clean(teqon('bell', { variant: style })));
   assert.match(teqon('wallet', { primary: '#111111', p: '#222222' }), /#111111/); // long wins
 });
 test('every sticker draws still, as a frame and moving, and fits WhatsApp packs', async () => {

@@ -1,4 +1,5 @@
-/// Teqons — 983 open-source icons by Teqpace in 7 styles: line, mono, solid, duo, aurora, frost and gel 3D.
+/// Teqons — 983 open-source icons by Teqpace in 10 styles: line, mono, solid, duo, duo outline, sticker,
+/// two-colour sticker, aurora, frost and gel 3D.
 library;
 
 import 'dart:math' as math;
@@ -20,6 +21,16 @@ enum TeqonStyle {
 
   /// Soft grey body with a coloured accent.
   duo,
+
+  /// Thin lines and one accent on a soft coloured shape.
+  duoOutline,
+
+  /// Full-colour sticker: outline, flat colours, white edge, small shadow. Best from 40 pixels up.
+  /// Only the outline follows your main colour.
+  sticker,
+
+  /// The sticker in your own two colours.
+  stickerDuo,
 
   /// Filled with a three-colour gradient.
   aurora,
@@ -103,7 +114,9 @@ typedef TeqonIcon = TeqIcon;
 /// One drawing. The fields are explained at the top of packages/core/src/render.js.
 class _D {
   const _D(this.b, this.i, this.o,
-      {this.l, this.lo, this.li, this.c, this.lc, this.w, this.a, this.m = false, this.k = false, this.t = false, this.g = false, this.f});
+      {this.l, this.lo, this.li, this.c, this.lc, this.w, this.a, this.m = false, this.k = false, this.t = false, this.g = false, this.f, this.x = 'tohk', this.y = 0});
+  final String x;
+  final int y;
   final String b, i, o;
   final String? l, lo, li, c, lc;
   final double? w, a;
@@ -137,6 +150,12 @@ String _tone(Color colour, Color base, int shade) {
 
   return _hex(Color.fromARGB(255, f(0), f(8), f(4)));
 }
+
+// Sticker colours. 'n' is the outline colour (primary).
+const _pal = {'r': '#E23A41', 'o': '#FF8A1F', 'y': '#FFB81C', 'g': '#34A866', 't': '#1E9FC2', 'b': '#3B7BEA', 'v': '#7B61E0', 'p': '#F0588F', 'w': '#C07A3E', 'c': '#FFF0C7', 'k': '#BFE0F5', 's': '#B4C3D3', 'h': '#ffffff', 'd': '#4A5F78'};
+// Soft shapes behind duo outline.
+const _tints = {'p': '#FCE1EA', 'o': '#FFE8D1', 'y': '#FFF3C4', 'g': '#DDF3E6', 'k': '#DCEEF6', 'v': '#EDE6F7'};
+const _blob = 'M12 -.9C18.500 -1.300 24.300 3.900 24.900 11.500C25.300 18.800 19.500 24.500 12 24.900C4.800 25.200 -.6 19.500 -.9 12.300C-1.100 4.800 4.800 -.6 12 -.9Z';
 
 String _n(num v) => v.toStringAsFixed(3).replaceFirst(RegExp(r'\.?0+$'), '');
 
@@ -211,6 +230,44 @@ String teqonSvg(String name,
   } else if (style == TeqonStyle.duo) {
     defs = body();
     art = stack(paint(p(0xC9D3E0), 'm'), outer(S), inner(S));
+  } else if (style == TeqonStyle.duoOutline || style == TeqonStyle.sticker || style == TeqonStyle.stickerDuo) {
+    final full = style == TeqonStyle.sticker, tint = _tints[d.x[3]]!;
+    String pick(String c) => _pal[c] ?? P;
+    // grow (or shrink) every stroke in a piece of markup by g, whatever the weight
+    String part(String m, String c, double g) => ln(
+        m.replaceAll(RegExp(r' ?opacity="[^"]*"'), '').replaceAllMapped(
+            RegExp(r'stroke-width="([\d.]+)"'), (x) => 'stroke-width="${_n(double.parse(x[1]!) + g / k)}"'),
+        c,
+        aw + g / k);
+    String round(String c, double g) => d.w != null
+        ? '<path d="${d.l}" fill="none" stroke="$c" stroke-width="${_n(d.w! * k + g)}" $ends/>'
+        : '<path d="${d.b}" fill="$c" stroke="$c" stroke-width="${_n(_strokeWidth + g)}" $ends/>';
+    if (style == TeqonStyle.duoOutline) {
+      final cuts = d.m && cut.isNotEmpty;
+      final solids = d.o.replaceAll(RegExp(r'<(path|circle)(?![^>]*data-solid)[^>]*/>'), '');
+      if (cuts) defs = mask('m', '<rect $_all fill="#ffffff"/>${d.lc ?? cut}');
+      final main = '<g${cuts ? ' mask="url(#m)"' : ''}>${d.b.isNotEmpty && d.w == null ? '<path d="${d.b}" fill="$tint"/>' : ''}'
+          '<path d="${d.l ?? d.b}" fill="none" stroke="$P" stroke-width="${_n(1.55 * k)}" $ends/></g>';
+      final acc = (solids.contains('data-solid') ? part(solids, P, 0) : '') +
+          part(d.o, S, -.3).replaceAll(' fill="$S"', ' fill="$S" stroke="none"');
+      final det = ln(d.li ?? d.i, P, 1.5);
+      art = '${tile ? '' : '<path d="$_blob" fill="$tint"/>'}<g transform="translate(12 12) scale(${tile ? 1 : .8}) translate(-12 -12)">'
+          '${stack(main, acc, cuts && det.isNotEmpty ? '<g mask="url(#m)">$det</g>' : det)}</g>';
+    } else {
+      final line = 1.5 * k, rim = line + 2.5, at = d.x.length > 4 ? d.y : 0;
+      String sil(String c) => round(c, rim) + part(d.o, c, rim);
+      String piece(String m, String c) => part(m, P, line) + part(m, c, -.1);
+      final acc = full
+          ? (at > 0 ? piece(d.o.substring(0, at), pick(d.x[1])) : '') + piece(d.o.substring(at), pick(d.x[d.x.length > 4 ? 4 : 1]))
+          : piece(d.o, s(0xE23A41));
+      defs = mask('m', '${round('#ffffff', -.1)}<g transform="translate(-1.1 -1.3)">${round('#000000', -.1)}</g>');
+      final main = '${round(P, line)}${round(full ? pick(d.x[0]) : p(0xDCE6F1), -.1)}<g opacity=".16">${paint(P, 'm')}</g>';
+      final crack = cut.isNotEmpty && d.o.isEmpty ? '<g mask="url(#c)">${cut.replaceAll('#000', P)}</g>' : '';
+      if (crack.isNotEmpty) defs += mask('c', round('#ffffff', 0));
+      art = '<g transform="translate(12 12) scale(${tile ? .98 : .81}) rotate(-5) translate(-12 -12)">'
+          '<g transform="translate(.7 1.1)"><g opacity=".18">${sil(P)}</g></g>${sil('#ffffff')}'
+          '${stack(main, acc, ln(d.i, full ? pick(d.x[2]) : P) + crack)}</g>';
+    }
   } else if (style == TeqonStyle.aurora) {
     final u = tile ? '#ffffff' : 'url(#g)';
     defs = body(d.t && !d.g ? ln(d.o, '#000000', aw + (d.w != null ? 1.5 : .8)) : '') + (tile ? '' : grad('g', aurora));
@@ -258,7 +315,7 @@ String teqonSvg(String name,
   final rx = sharp ? 7 : 10, back = '<rect width="32" height="32" rx="$rx" fill="';
   const corner = 'x1="2" y1="0" x2="30" y2="32"';
   final sheen = '<rect x=".75" y=".75" width="30.5" height="14" rx="${rx - 1}" fill="#ffffff" fill-opacity=".1"/>';
-  var ground = '$back${_mix(secondary, _white, .86)}"/>';
+  var ground = '$back${style == TeqonStyle.duoOutline || style == TeqonStyle.sticker ? _tints[d.x[3]]! : _mix(secondary, _white, .86)}"/>';
   if (style == TeqonStyle.aurora || style == TeqonStyle.gel) {
     defs += grad('t', style == TeqonStyle.aurora ? aurora : [(0, _mix(primary, _white, .18), 1), (1, _mix(primary, _black, .25), 1)], corner);
     ground = '${back}url(#t)"/>$sheen';

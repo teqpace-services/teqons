@@ -1,6 +1,7 @@
 // The new Teq: a small flame of light with hands and feet. Same calls as kit.mjs (teq, hand, put, text), so a pose can be drawn in either style.
 import { C, M, Scene, SECONDS, rr } from './kit.mjs';
 import { layout, PEN } from './letters.mjs';
+import { hairOf } from './hair.mjs';
 const n = (v) => +v.toFixed(2), ROUND = 'stroke-linecap="round" stroke-linejoin="round"';
 const el = (x, y, a, b, f, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
 const pa = (d, f, e = '') => `<path d="${d}" fill="${f}" ${e}/>`;
@@ -42,7 +43,7 @@ export const PALETTES = {
   teqpace: { c: ['#0B3F70', '#011B33', '#04294B', '#1F5F9E'], core: '#2C74B8', heart: '#3E8FD8', ink: '#FFFFFF', dark: '#011B33', eye: ['#0B4A86', '#6CC0FF'], hand: ['#BC2229', '#EE4A45'], word: ['#0B3F70', '#011B33'], maw: '#E8323F', tongue: '#FFC9C9', blush: '#E8323F',
     props: { '#FFBE3D': '#BC2229', '#8FD3FF': '#2E74B5', '#8B5CF6': '#2E74B5', '#2FA866': '#0B3F70' } },
 };
-const EY = -2, EX = 42, TEETH = (w) => pa(`M${-w} -2Q0 6 ${w} -2L${w - 2} 7Q0 15 ${-w + 2} 7Z`, '#fff'), TONG0 = '#FF7FA0', MAW0 = '#6B0B35'; let PUP = '#000', MAW = MAW0, TONG = TONG0; // pupil and mouth colours of the Teq being drawn
+const EY = -2, EX = 42, TEETH = (w) => pa(`M${-w} -2Q0 6 ${w} -2L${w - 2} 7Q0 15 ${-w + 2} 7Z`, '#fff'), TONG0 = '#FF7FA0', MAW0 = '#6B0B35'; let PUP = '#000', MAW = MAW0, TONG = TONG0, LASH = true; // pupil and mouth colours of the Teq being drawn
 
 function eye(kind, s, ink, id, lid) {
   const ball = ({ k = 1, wet, star } = {}) => `<g transform="scale(${k})">${el(0, 0, 31, 40, '#fff')}${el(0, 0, 26, 35, 'url(#ey)')}<clipPath id="${id}">${el(0, 0, 26, 35, '#000')}</clipPath><g clip-path="url(#${id})">${el(0, 26, 20, 13, 'url(#eg)', 'filter="url(#b4)"')}${el(0, -3, 12, 17, PUP, 'opacity=".6"')}${wet ? el(0, 35, 27, 13, '#DFF6FF', 'opacity=".9"') : ''}</g>` +
@@ -51,14 +52,14 @@ function eye(kind, s, ink, id, lid) {
   const look = (x, y, r = 15) => el(0, 0, 30, 38, '#fff') + `<clipPath id="${id}">${el(0, 0, 30, 38, '#000')}</clipPath><g clip-path="url(#${id})">${el(0, -38, 34, 16, PUP, 'opacity=".12" filter="url(#b4)"')}${el(x, y, r, r * 1.15, 'url(#ey)')}${el(x, y, r * .5, r * .6, PUP)}${el(x - r * .35, y - r * .4, r * .32, r * .36, '#fff')}${kind === 'roll' ? pa('M-34 -42H34V-9Q0 -17 -34 -9Z', lid) : ''}</g>${kind === 'roll' ? st('M-31 -9Q0 -17 31 -9', ink, 7) : ''}`;
   const arc = (f) => pa(f > 0 ? 'M-30 12C-22 -26 22 -26 30 12C33 18 26 20 24 14C16 -8 -16 -8 -24 14C-26 20 -33 18 -30 12Z' : 'M-30 -6C-22 22 22 22 30 -6C33 -12 26 -14 24 -8C16 8 -16 8 -24 -8C-26 -14 -33 -12 -30 -6Z', ink);
   switch (kind) {
-    case 'open': return ball({ k: 1.04 }) + lash;
+    case 'open': return ball({ k: 1.04 }) + (LASH ? lash : '');
     case 'shiny': return ball({ k: 1.14, wet: 1 });
     case 'star': return ball({ k: 1.1, star: 1 });
     case 'heart': return pa(HEART, '#fff', 'transform="scale(1.4)" stroke="#fff" stroke-width="9" stroke-linejoin="round"') + pa(HEART, 'url(#eh)', 'transform="scale(1.35)"') + el(-15, -16, 7, 9, '#fff', 'opacity=".9" transform="rotate(-25 -15 -16)"');
     case 'naira': return el(0, 0, 30, 38, '#fff') + st('M-11 16V-16L11 16V-16', '#12906A', 7) + st('M-18 -5H18M-18 6H18', '#12906A', 4.5);
     case 'dead': return st('M-15 -15L15 15M15 -15L-15 15', ink, 10);
     case 'happy': return arc(1);
-    case 'closed': return arc(-1) + st(s < 0 ? 'M-28 2L-36 7' : 'M28 2L36 7', ink, 5);
+    case 'closed': return arc(-1) + (LASH ? st(s < 0 ? 'M-28 2L-36 7' : 'M28 2L36 7', ink, 5) : '');
     case 'half': return `<clipPath id="h${id}"><path d="M-44 -2Q0 -10 44 -2V60H-44Z"/></clipPath><g clip-path="url(#h${id})">${ball({ k: 1.02 })}</g>` + pa('M-34 -2Q0 -15 34 -2Q38 3 32 5Q0 -5 -32 5Q-38 3 -34 -2Z', ink);
     case 'squint': return st(s < 0 ? 'M-19 -17L19 2L-19 19' : 'M19 -17L-19 2L19 19', ink, 10);
     default: return look(...({ wide: [0, 2, 14], tiny: [0, 2, 8], up: [2 * s, -15], side: [12, 2], left: [-12, 2], down: [0, 15], roll: [4 * s, -8] }[kind] || [0, 0]));
@@ -76,7 +77,8 @@ const BROW = { '': '', raise: ['M-58 -50Q-42 -62 -26 -52', 'M26 -52Q42 -62 58 -5
 // ---- hands: [shapes back to front, finger lines] ----
 const H = {
   mitt: [['M-29 -9a11 16 -35 1 0 18 26a11 16 -35 1 0 -18 -26Z', 'M-21 -7C-23 -20 -22 -31 -15 -33C-10 -34 -8 -31 -7 -28C-8 -36 -5 -42 1 -42C7 -42 9 -37 9 -30C10 -36 14 -38 18 -36C25 -33 24 -18 23 -4C22 19 12 29 0 29C-14 29 -21 17 -21 -7Z'], 'M-7 -28V-15M9 -30V-15'],
-  fist: [[rr(-25, -21, 50, 44, 20)], 'M-9 -18V-5M5 -18V-5M-22 9Q-8 13 4 7'], thumb: [[rr(-14, -54, 21, 46, 10.5), rr(-25, -21, 52, 45, 18)], 'M8 -8H25M8 3H25M8 13H22'], down: [[rr(-14, 10, 21, 46, 10.5), rr(-25, -21, 52, 45, 18)], 'M8 -8H25M8 3H25M8 13H22'],
+  fist: [[rr(-25, -21, 50, 44, 20)], 'M-9 -18V-5M5 -18V-5M-22 9Q-8 13 4 7'], down: [[rr(-14, 10, 21, 46, 10.5), rr(-25, -21, 52, 45, 18)], 'M8 -8H25M8 3H25M8 13H22'],
+  like: [['M-27 4C-27 -8 -20 -14 -16 -22C-12 -30 -13 -38 -12 -46C-11 -58 8 -60 11 -46C13 -36 9 -28 6 -20L8 0L-20 12Z', rr(-27, -18, 56, 43, 17)], 'M6 -7H28M6 3H28M6 13H25'],
   point: [[rr(0, -22, 54, 21, 10.5), rr(-25, -21, 46, 45, 18)], 'M2 6H20M2 14H17'], up: [[rr(-25, -60, 20, 54, 10), rr(-25, -21, 50, 45, 18)], 'M-3 -18V-5M10 -18V-5M-21 6Q-6 12 7 4'],
   peace: [['M-26 -54a10 10 0 0 1 19 -4L2 -14L-17 -10Z', 'M28 -54a10 10 0 0 0 -19 -4L0 -14L19 -10Z', rr(-25, -21, 50, 44, 18)], 'M-20 5Q-6 -3 8 5'],
 };
@@ -116,7 +118,8 @@ export class Glow extends Scene {
     // Under a hat or an umbrella the flame settles. `pink` is Teq's friend: the navy Teq.
     const { flame = 'up', wave = 'up' } = antenna ? pink ? { wave: 'curl' } : this.look : { flame: 'low', wave: behind.length ? 'curl' : 'low' }, mood = pink ? PALETTES.teqpace : this.mood;
     const own = (v) => pink ? v.replace(/(url\(#|id=")(fill|hand|core|wave|tear|ey|eg|eh|body)(\)|")/g, '$1$2q$3') : v;
-    PUP = mood.dark || mood.ink; this.at = [x, y]; this.foot = y + 133 * s * GROW * .98; const z = s * GROW * .98, { c, core, ink, hand: h, eye: ec } = mood, d = FLAME[flame], wv = ribbon(WAVE[wave], 14), tf = `transform="translate(${x} ${y}) rotate(${r}) scale(${n(z)})"`;
+    PUP = mood.dark || mood.ink; this.at = [x, y]; this.foot = y + 133 * s * GROW * .98; const z = s * GROW * .98, { c, core, ink, hand: h, eye: ec } = mood, hair = !pink && this.look.hair ? hairOf(this.look.hair) : null, d = hair ? hair.head : FLAME[flame], wv = ribbon(WAVE[wave], 14), tf = `transform="translate(${x} ${y}) rotate(${r}) scale(${n(z)})"`;
+    LASH = !hair?.man; if (hair) this.defs += hair.defs;
     this.defs += own(lin('fill', c, [.35, 0, .6, 1]) + lin('hand', h, [.3, 0, .6, 1]) + rad('core', [[0, mood.heart || '#fff', .95], [.35, core, .8], [1, core, 0]]) + lin('wave', mood.wave || ['#FF8A7A', '#E8323F', '#BC2229', '#FF5A5F'], [0, 0, 1, 0]) + lin('tear', ['#8FD8FF', '#2F9BFF', '#0F5BEA']) + lin('ey', [PUP, ec[0], ec[1]]) + lin('eg', [ec[1], ec[1]]) + rad('eh', [[0, '#FF6F8F'], [.5, '#EE1248'], [1, '#A0002F']], [.4, .3, .8]) + `<clipPath id="body"><path d="${d}"/></clipPath>`);
     // short legs and round feet; each foot is its own piece so it can tap
     const leg = (q) => `M${q * 44 - 17} 84H${q * 44 + 17}V112H${q * 44 - 17}Z`, foot = (q) => `M${q * 48 - 34} 122C${q * 48 - 34} 102 ${q * 48 - 18} 98 ${q * 48} 98C${q * 48 + 18} 98 ${q * 48 + 34} 102 ${q * 48 + 34} 122C${q * 48 + 34} 130 ${q * 48 + 26} 133 ${q * 48} 133C${q * 48 - 26} 133 ${q * 48 - 34} 130 ${q * 48 - 34} 122Z`;
@@ -127,11 +130,11 @@ export class Glow extends Scene {
     const fall = (tx, ph) => this.move(drop(tx, 48, .9), { f: M.fall(44, ph, 0), p: [tx, 48] });
     const face = () => pa(d, 'url(#fill)') + `<g clip-path="url(#body)">${el(0, 70, 92, 66, 'url(#core)')}${el(-70, -20, 34, 80, c[0], 'filter="url(#b16)" opacity=".35"')}${el(84, 10, 30, 90, c[2], 'filter="url(#b16)" opacity=".5"')}${st(d, core, 13, 'filter="url(#b8)" opacity=".6"')}${el(-26, -134, 34, 40, c[0], 'filter="url(#b8)" opacity=".75"')}${st(d, '#fff', 5, 'filter="url(#b2)" opacity=".55"')}</g>` +
       pa('M-92 -14C-90 -32 -86 -44 -78 -50C-74 -52 -72 -48 -74 -44C-80 -34 -82 -24 -82 -12C-82 -4 -92 -4 -92 -14Z', '#fff', 'opacity=".7"') + el(-86, 10, 4.5, 6.5, '#fff', 'opacity=".6"') + (cheeks ? el(-74, 38, 20, 11, mood.blush || '#FF3D7F', 'filter="url(#b4)" opacity=".6"') + el(74, 38, 20, 11, mood.blush || '#FF3D7F', 'filter="url(#b4)" opacity=".6"') : '') +
-      flick(pa(wv.d, '#7A0F2E', 'transform="translate(0 6)" filter="url(#b4)" opacity=".4"') + pa(wv.d, 'url(#wave)') + st(wv.edge, '#FFD9D2', 3, 'opacity=".9"')) + look(a, -1) + look(b, 1) + (BROW[brow] ? BROW[brow].map((q) => st(q, ink, brow === 'angry' ? 10 : 7)).join('') : '') + `<g transform="translate(${dx} 0)">${mouth(mk, ink)}</g>` + (tears ? fall(-58, 0) + fall(58, .5) : '') + (sweat ? drop(sweat[0] * 1.12, sweat[1] + 44, .8) : '') + this.worn(on);
+      (hair ? hair.front : flick(pa(wv.d, '#7A0F2E', 'transform="translate(0 6)" filter="url(#b4)" opacity=".4"') + pa(wv.d, 'url(#wave)') + st(wv.edge, '#FFD9D2', 3, 'opacity=".9"'))) + look(a, -1) + look(b, 1) + (BROW[brow] ? BROW[brow].map((q) => st(q, ink, brow === 'angry' ? 10 : 7)).join('') : '') + `<g transform="translate(${dx} 0)">${mouth(mk, ink)}</g>` + (tears ? fall(-58, 0) + fall(58, .5) : '') + (sweat ? drop(sweat[0] * 1.12, sweat[1] + 44, .8) : '') + this.worn(on);
     this.body = m ? [{ f: m, p: [x, y + 130 * z] }] : [];
-    const w = n(20 / z), sil = () => `<g ${tf}>${behind.length ? this.border(behind, z) : ''}<path d="${d}" stroke-width="${w}"/>${flick(`<path d="${wv.d}" stroke-width="${w}"/>`)}${feet ? [-1, 1].map((q) => `<path d="${foot(q)}" stroke-width="${w}"/>`).join('') : ''}${on.length ? this.border(on, z) : ''}</g>`;
+    const w = n(20 / z), sil = () => `<g ${tf}>${behind.length ? this.border(behind, z) : ''}<path d="${d}" stroke-width="${w}"/>${hair ? hair.sil(w) : flick(`<path d="${wv.d}" stroke-width="${w}"/>`)}${feet ? [-1, 1].map((q) => `<path d="${foot(q)}" stroke-width="${w}"/>`).join('') : ''}${on.length ? this.border(on, z) : ''}</g>`;
     const back = this.piece(behind, z), maw = mood.maw || MAW0;
-    return this.node(() => (MAW = maw, TONG = mood.tongue || TONG0, PUP = mood.dark || ink, '') + own(`<g ${tf}>${back}${legs}${face()}</g>`), sil, this.body);
+    return this.node(() => (MAW = maw, TONG = mood.tongue || TONG0, PUP = mood.dark || ink, '') + own(`<g ${tf}>${hair ? hair.back : ''}${back}${legs}${face()}${hair?.over || ''}</g>`), sil, this.body);
   }
   /** Sunglasses get their own glass; anything else worn is drawn as a prop. */
   worn(on) {

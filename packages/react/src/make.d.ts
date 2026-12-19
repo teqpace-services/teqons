@@ -1,12 +1,12 @@
 import type { ForwardRefExoticComponent, HTMLAttributes, RefAttributes } from 'react';
 
-type Variant = 'line' | 'mono' | 'solid' | 'duo' | 'aurora' | 'frost' | 'gel' | 'l' | 'm' | 's' | 'd' | 'a' | 'f' | 'g' | '3d' | 'soft3d' | 'duotone' | 'badge';
+type Variant = 'line' | 'mono' | 'solid' | 'duo' | 'duo-outline' | 'sticker' | 'sticker-duo' | 'aurora' | 'frost' | 'gel' | 'l' | 'm' | 's' | 'd' | 'do' | 'st' | 'sd' | 'a' | 'f' | 'g' | '3d' | 'soft3d' | 'duotone' | 'badge';
 type Weight = 'thin' | 'regular' | 'bold' | 't' | 'r' | 'b' | number;
 type Corners = 'round' | 'sharp' | 'r' | 's';
 
 /** Every option has a long and a short name. A long name wins if both are given. */
 export interface TeqonProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'title'> {
-  /** Look: 'line' (default), 'mono', 'solid', 'duo', 'aurora', 'frost' or 'gel'. Short: v */
+  /** Look: 'line' (default), 'mono', 'solid', 'duo', 'duo-outline', 'sticker', 'sticker-duo', 'aurora', 'frost' or 'gel'. Short: v */
   variant?: Variant; v?: Variant;
   /** Put the icon on a rounded tile. Short: t */
   tile?: boolean; t?: boolean;

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Violet behind a gold Teq, light. The night twin is in values-night. -->
+<resources>
+    <color name="ground">#F7F3FF</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="soft">#E6DBFF</color>
+    <color name="line">#597A63B8</color>
+    <color name="bright">#1E0F42</color>
+    <color name="body">#43356B</color>
+    <color name="quiet">#63558C</color>
+    <color name="accent">#7C3AED</color>
+    <color name="glow">#33A855F7</color>
+    <color name="button">#FFC233</color>
+    <color name="on_button">#2B1600</color>
+    <color name="done">#1B6146</color>
+    <color name="done_fill">#D2EADF</color>
+    <color name="scrim">#F7F3FF</color>
+    <color name="navy">#011B33</color>
+    <bool name="light">true</bool>
+</resources>

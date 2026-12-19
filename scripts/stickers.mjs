@@ -15,6 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..'), run = promisif
 const tmp = mkdtempSync(join(tmpdir(), 'teqmoji-')), chat = process.argv.includes('--chat');
 const FPS = 15, N = FPS * SECONDS, SAFE = [14, 498];
 const LIMIT = { still: 100e3, anim: 500e3, tray: 50e3, webm: 256e3 };
+const REDRAWN = { naija: 2, 'every-day': 2, hustle: 2 }; // raise a pack's number when its drawings change, or WhatsApp keeps the old ones
 const LICENCE = 'TeqMoji stickers by Teqpace. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). https://github.com/teqpace-services/teqons\n';
 
 async function pool(items, fn) { const q = [...items]; await Promise.all(cpus().map(async () => { while (q.length) await fn(q.shift()); })); }
@@ -86,8 +87,8 @@ for (const p of PACKS.filter((q) => !only.length || only.includes(q.id))) {
   await run('cp', [tray, join(out, 'whatsapp-animated', 'tray.png')]);
   // The file WhatsApp's own sample sticker apps read (github.com/WhatsApp/stickers).
   for (const animated of [false, true]) writeFileSync(join(out, animated ? 'whatsapp-animated' : 'whatsapp-still', 'contents.json'), JSON.stringify({ android_play_store_link: '', ios_app_store_link: '', sticker_packs: [{
-    identifier: `teqmoji-${p.id}${animated ? '-animated' : ''}`, name: `TeqMoji ${p.name}`, publisher: 'Teqpace', tray_image_file: 'tray.png', image_data_version: '1', publisher_website: 'https://teqpace.com', privacy_policy_website: '',
-    license_agreement_website: 'https://creativecommons.org/licenses/by/4.0/', ...(animated ? { animated_sticker_pack: true } : {}), stickers: p.stickers.map((s) => ({ image_file: `${name(s)}.webp`, emojis: s.emoji.slice(0, 3), accessibility_text: `Teq, a small ${p.palette === 'teqpace' ? 'navy' : 'gold'} character with a red wave of hair, with text that reads “${s.phrase}”.` })) }] }, null, 2) + '\n');
+    identifier: `teqmoji-${p.id}${animated ? '-animated' : ''}`, name: `TeqMoji ${p.name}`, publisher: 'Teqpace', tray_image_file: 'tray.png', image_data_version: String(REDRAWN[p.id] ?? 1), publisher_website: 'https://teqpace.com', privacy_policy_website: '',
+    license_agreement_website: 'https://creativecommons.org/licenses/by/4.0/', ...(animated ? { animated_sticker_pack: true } : {}), stickers: p.stickers.map((s) => ({ image_file: `${name(s)}.webp`, emojis: s.emoji.slice(0, 3), accessibility_text: `Teq, a small ${p.palette === 'teqpace' ? 'navy' : 'gold'} character${p.hair ? '' : ' with a red wave of hair'}, with text that reads “${s.phrase}”.` })) }] }, null, 2) + '\n');
   for (const d of readdirSync(out)) writeFileSync(join(out, d, 'LICENCE.txt'), LICENCE);
   for (const [z, d] of [['whatsapp-animated', 'whatsapp-animated'], ['whatsapp-still', 'whatsapp-still'], ['telegram-animated', 'telegram-animated'], ['png', 'png']]) {
     const zip = join(root, 'dist/stickers', `teqmoji-${p.id}-${z}.zip`); if (existsSync(zip)) rmSync(zip); await run('zip', ['-q', '-r', '-j', '-X', zip, join(out, d)]);

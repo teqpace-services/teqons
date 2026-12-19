@@ -4,7 +4,7 @@ const bod=(x,y,k,ky=k)=>{let n=0;return size(BOD,k,x,y,12,17.500)};
 const solid=(x,y,r)=>`<circle data-solid="1" cx="${x}" cy="${y}" r="${r}"/>`, so=d=>`<path data-solid="1" d="${d}"/>`;
 const U=[PERSON,'',HEAD,{f:[6,12.500,4.500]}], ub=k=>badge(U,k);
 // person moved left, leaving room on the right
-const L=[bod(9.700,17.600,.9),'',solid(9.700,7.300,3.700)], lf={f:[4.500,12.700,4.200]}, left=x=>[L[0],'',L[2]+x,lf];
+const L=[bod(9.700,17.600,.9),'',solid(9.700,7.300,3.700)], lf={f:[4.500,12.700,4.200]}, left=x=>[L[0],'',L[2]+x,{...lf,badge:L[2]}];
 const BUST='<circle data-solid="2" stroke-width="1" cx="12" cy="9.200" r="2.200"/>'+p('M7.700 16.700c.7-1.800 2.200-2.700 4.300-2.700s3.600.9 4.300 2.700');
 const at=(dx,dy,k=1)=>`<g transform="translate(${dx} ${dy}) scale(${k})">${BUST}</g>`;
 const OCT=soft([[8.300,3],[15.700,3],[21,8.300],[21,15.700],[15.700,21],[8.300,21],[3,15.700],[3,8.300]],1.500);

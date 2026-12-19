@@ -29,7 +29,7 @@ void main() {
   test('every SVG can be read by flutter_svg', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     for (final name in TeqIcon.names) {
-      for (final style in TeqonStyle.values.take(7)) {
+      for (final style in TeqonStyle.values.take(10)) {
         final info = await vg.loadPicture(SvgStringLoader(teqonSvg(name, style: style)), null);
         info.picture.dispose();
       }

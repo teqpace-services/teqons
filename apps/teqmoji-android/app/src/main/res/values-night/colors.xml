@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ground">#150A33</color>
+    <color name="panel">#241250</color>
+    <color name="soft">#3B2180</color>
+    <color name="line">#598F78D6</color>
+    <color name="bright">#F3EEFF</color>
+    <color name="body">#CFC4EC</color>
+    <color name="quiet">#A597CF</color>
+    <color name="accent">#FFC94D</color>
+    <color name="glow">#4D9B5CFF</color>
+    <color name="done">#8FE0B8</color>
+    <color name="done_fill">#173A3A</color>
+    <color name="scrim">#150A33</color>
+    <bool name="light">false</bool>
+</resources>

@@ -1,6 +1,6 @@
 // Types for the <teq> and <ti> tags and the <i ti> / <i teq> forms, so TypeScript accepts them in JSX:
 //   /// <reference types="@teqons/core/tags" />
-type TeqVariant = 'line' | 'mono' | 'solid' | 'duo' | 'aurora' | 'frost' | 'gel' | 'l' | 'm' | 's' | 'd' | 'a' | 'f' | 'g' | '3d' | 'soft3d';
+type TeqVariant = 'line' | 'mono' | 'solid' | 'duo' | 'duo-outline' | 'sticker' | 'sticker-duo' | 'aurora' | 'frost' | 'gel' | 'l' | 'm' | 's' | 'd' | 'do' | 'st' | 'sd' | 'a' | 'f' | 'g' | '3d' | 'soft3d';
 type TeqWeight = 'thin' | 'regular' | 'bold' | 't' | 'r' | 'b' | number | `${number}`;
 type TeqCorners = 'round' | 'sharp' | 'r' | 's';
 export interface TeqTagAttributes {

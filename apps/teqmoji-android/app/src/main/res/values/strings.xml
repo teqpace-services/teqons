@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TeqMoji</string>
+    <string name="head_none">%1$d moods for your chats</string>
+    <plurals name="head_some"><item quantity="one">%1$d pack is in your chats</item><item quantity="other">%1$d packs are in your chats</item></plurals>
+    <string name="head_all">Every pack is in your chats</string>
+    <string name="spin">Spin the ring to pick a pack</string>
+    <string name="moving">Moving</string>
+    <string name="still">Still</string>
+    <string name="add">Add to WhatsApp</string>
+    <string name="add_more">Add to %1$s too</string>
+    <string name="added">Added to WhatsApp</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="see">See all %1$d</string>
+    <string name="node">%1$s pack</string>
+    <string name="node_added">%1$s pack, added to WhatsApp</string>
+    <plurals name="count_moving"><item quantity="one">%d moving sticker</item><item quantity="other">%d moving stickers</item></plurals>
+    <plurals name="count_still"><item quantity="one">%d still sticker</item><item quantity="other">%d still stickers</item></plurals>
+    <string name="footer">Free to use under CC BY 4.0. Made by Teqpace. Not affiliated with WhatsApp.</string>
+    <string name="none_title">WhatsApp is not on this phone</string>
+    <string name="none_text">Install WhatsApp or WhatsApp Business first, then add the pack.</string>
+    <string name="none_get">Get WhatsApp</string>
+    <string name="fail_title">The pack was not added</string>
+    <string name="fail_text">Please update WhatsApp and try again.</string>
+    <string name="choose">Add the pack to</string>
+</resources>

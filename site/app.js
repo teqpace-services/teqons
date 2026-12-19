@@ -1,4 +1,4 @@
-import { renderTeqon, STYLES } from '../packages/core/src/render.js';
+import { renderTeqon, STYLES, STYLE_SHORT } from '../packages/core/src/render.js';
 import { PACKS } from '../stickers/draw/packs.mjs';
 import { FITS } from '../stickers/draw/fits.mjs';
 
@@ -10,7 +10,7 @@ const catOf = {};
 for (const [c, ms] of Object.entries(cats)) for (const n of ms) catOf[n] = c;
 const $ = (s) => document.querySelector(s);
 const state = { primary: '#011B33', secondary: '#BC2229', style: 'line', tile: false, weight: 'regular', corners: 'round', canvas: 'light', q: '', cat: null, picked: null };
-const STYLE_LABEL = { line: 'Line', mono: 'Mono', solid: 'Solid', duo: 'Duo', aurora: 'Aurora', frost: 'Frost', gel: 'Gel 3D' };
+const STYLE_LABEL = { line: 'Line', mono: 'Mono', solid: 'Solid', duo: 'Duo', 'duo-outline': 'Duo outline', sticker: 'Sticker', 'sticker-duo': 'Sticker duo', aurora: 'Aurora', frost: 'Frost', gel: 'Gel 3D' };
 
 const PRESETS = [
   ['Teqpace', '#011B33', '#BC2229'], ['Forest', '#123524', '#3FA34D'], ['Ocean', '#0B2545', '#13A8D6'],
@@ -22,7 +22,7 @@ function opts(extra = {}) {
 }
 
 // Hero: a few large glass tiles floating on the right, one for each style.
-const HERO_STYLES = ['gel', 'line', 'frost', 'aurora', 'gel', 'solid', 'duo'];
+const HERO_STYLES = ['sticker', 'line', 'frost', 'aurora', 'sticker', 'solid', 'gel'];
 function stage() {
   const picks = [['wallet', 108, 18, 8, -6], ['naira-circle', 86, 58, 2, 5], ['chat', 74, 70, 58, -4], ['shield-tick', 92, 12, 60, 6],
     ['camera', 64, 44, 40, -3], ['heart', 58, 82, 30, 4], ['bell', 52, 4, 36, -5]];
@@ -54,7 +54,7 @@ function paint(box, animate) {
   if (+box.dataset.look === look) return;
   const first = !box.dataset.look;
   box.dataset.look = look;
-  const size = state.tile ? 44 : 36, o = opts({ size }), mine = look;
+  const size = state.tile || /^sticker|outline/.test(state.style) ? 46 : 36, o = opts({ size }), mine = look;
   box.classList.remove('rise', 'pop');
   void box.offsetWidth; // restart the CSS animation
   box.classList.add(first ? 'rise' : animate ? 'pop' : 'x');
@@ -115,7 +115,7 @@ function detail() {
   const D = { primary: '#011B33', secondary: '#BC2229' };
   const pc = state.primary.toUpperCase() !== D.primary ? state.primary : null;
   const sc = state.secondary.toUpperCase() !== D.secondary ? state.secondary : null;
-  const vShort = state.style === 'line' ? null : state.style[0];
+  const vShort = state.style === 'line' ? null : STYLE_SHORT[state.style];
   const wShort = { thin: 't', regular: null, bold: 'b' }[state.weight];
   const attrs = (pairs) => pairs.filter(([, v]) => v !== null && v !== false).map(([k, v]) => (v === true ? ` ${k}` : ` ${k}="${v}"`)).join('');
   const short = attrs([['n', n], ['v', vShort], ['t', state.tile], ['p', pc], ['s', sc], ['w', wShort], ['c', state.corners === 'sharp' ? 's' : null]]);
@@ -125,7 +125,7 @@ function detail() {
   const flutter = n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()).replace(/^(new|switch|default|in|is)$/, '$1Icon');
   const hex = (c) => `Color(0xFF${c.slice(1).toUpperCase()})`;
   const dart = [
-    state.style !== 'line' && `v: TeqonStyle.${state.style}`, state.tile && 't: true',
+    state.style !== 'line' && `v: TeqonStyle.${state.style.replace(/-d/, 'D').replace(/-o/, 'O')}`, state.tile && 't: true',
     pc && `p: ${hex(pc)}`, sc && `s: ${hex(sc)}`,
     state.weight !== 'regular' && `w: ${state.weight === 'thin' ? 1.5 : 2.5}`, state.corners === 'sharp' && 'c: TeqonCorners.sharp',
   ].filter(Boolean).map((x) => ', ' + x).join('');

@@ -1,7 +1,7 @@
 import { icons, names, categories } from './icons.js';
-import { renderTeqon, normalise, DEFAULTS, STYLES, WEIGHTS } from './render.js';
+import { renderTeqon, normalise, DEFAULTS, STYLES, STYLE_SHORT, WEIGHTS } from './render.js';
 
-export { icons, names, categories, renderTeqon, normalise, DEFAULTS, STYLES, WEIGHTS };
+export { icons, names, categories, renderTeqon, normalise, DEFAULTS, STYLES, STYLE_SHORT, WEIGHTS };
 
 /** Render a Teqon by name to an SVG string. */
 export function teqon(name, options) {

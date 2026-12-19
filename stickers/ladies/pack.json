@@ -1,0 +1,270 @@
+{
+ "id": "ladies",
+ "name": "Ladies",
+ "about": "Teq with braids, afro puffs, Bantu knots, shuku or long waves.",
+ "publisher": "Teqpace",
+ "licence": "CC BY 4.0",
+ "tray": "tray.svg",
+ "stickers": [
+  {
+   "id": "hey-girl",
+   "phrase": "Hey girl!",
+   "emoji": [
+    "👋",
+    "😄"
+   ],
+   "fit": [
+    0.849,
+    33.53,
+    14
+   ]
+  },
+  {
+   "id": "slay",
+   "phrase": "Slay!",
+   "emoji": [
+    "💅",
+    "✨"
+   ],
+   "fit": [
+    0.882,
+    23.698,
+    7.829
+   ]
+  },
+  {
+   "id": "big-hug",
+   "phrase": "Big hug",
+   "emoji": [
+    "🤗",
+    "💕"
+   ],
+   "fit": [
+    0.815,
+    44.963,
+    43.333
+   ]
+  },
+  {
+   "id": "proud-of-you",
+   "phrase": "Proud of you",
+   "emoji": [
+    "🥹",
+    "❤️"
+   ],
+   "fit": [
+    0.9,
+    27.944,
+    50.885
+   ]
+  },
+  {
+   "id": "gist-me",
+   "phrase": "Gist me!",
+   "emoji": [
+    "👂",
+    "👀"
+   ],
+   "fit": [
+    0.79,
+    45.188,
+    72.427
+   ]
+  },
+  {
+   "id": "aww",
+   "phrase": "Aww",
+   "emoji": [
+    "🥹",
+    "💗"
+   ],
+   "fit": [
+    0.849,
+    36.502,
+    47.965
+   ]
+  },
+  {
+   "id": "not-today",
+   "phrase": "Not today",
+   "emoji": [
+    "✋",
+    "😒"
+   ],
+   "fit": [
+    0.84,
+    31.646,
+    27.024
+   ]
+  },
+  {
+   "id": "excuse-me",
+   "phrase": "Excuse me?",
+   "emoji": [
+    "🤨",
+    "❓"
+   ],
+   "fit": [
+    0.866,
+    37.377,
+    32.182
+   ]
+  },
+  {
+   "id": "self-care",
+   "phrase": "Self care",
+   "emoji": [
+    "🧖",
+    "🫖"
+   ],
+   "fit": [
+    0.869,
+    32.682,
+    47.889
+   ]
+  },
+  {
+   "id": "new-hair",
+   "phrase": "New hair!",
+   "emoji": [
+    "💇",
+    "✨"
+   ],
+   "fit": [
+    0.826,
+    39.604,
+    61.078
+   ]
+  },
+  {
+   "id": "im-ready",
+   "phrase": "I'm ready",
+   "emoji": [
+    "💃",
+    "👜"
+   ],
+   "fit": [
+    0.811,
+    41.564,
+    38.727
+   ]
+  },
+  {
+   "id": "five-minutes",
+   "phrase": "Five minutes",
+   "emoji": [
+    "⏰",
+    "😅"
+   ],
+   "fit": [
+    0.858,
+    39.745,
+    35.883
+   ]
+  },
+  {
+   "id": "you-look-good",
+   "phrase": "You look good",
+   "emoji": [
+    "😍",
+    "🔥"
+   ],
+   "fit": [
+    0.936,
+    17.745,
+    16.809
+   ]
+  },
+  {
+   "id": "oh-my-god",
+   "phrase": "Oh my God!",
+   "emoji": [
+    "😱",
+    "🙀"
+   ],
+   "fit": [
+    0.888,
+    28.653,
+    36.202
+   ]
+  },
+  {
+   "id": "i-cant",
+   "phrase": "I can't",
+   "emoji": [
+    "😂",
+    "💀"
+   ],
+   "fit": [
+    0.842,
+    41.357,
+    51.037
+   ]
+  },
+  {
+   "id": "strong-woman",
+   "phrase": "Strong woman",
+   "emoji": [
+    "💪",
+    "👑"
+   ],
+   "fit": [
+    0.826,
+    44.56,
+    66.86
+   ]
+  },
+  {
+   "id": "good-vibes",
+   "phrase": "Good vibes",
+   "emoji": [
+    "🎶",
+    "😌"
+   ],
+   "fit": [
+    0.843,
+    24.118,
+    65.857
+   ]
+  },
+  {
+   "id": "trust-me",
+   "phrase": "Trust me",
+   "emoji": [
+    "😉",
+    "👌"
+   ],
+   "fit": [
+    0.863,
+    34.706,
+    20.039
+   ]
+  },
+  {
+   "id": "praying-for-you",
+   "phrase": "Praying for you",
+   "emoji": [
+    "🙏",
+    "💛"
+   ],
+   "fit": [
+    0.875,
+    33.255,
+    66.514
+   ]
+  },
+  {
+   "id": "happy-mothers-day",
+   "phrase": "Happy Mother's Day",
+   "emoji": [
+    "👩‍👧",
+    "🌹"
+   ],
+   "fit": [
+    0.858,
+    33.738,
+    65.489
+   ]
+  }
+ ]
+}

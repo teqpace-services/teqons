@@ -1,0 +1,5 @@
+.gradle/
+build/
+local.properties
+# made by scripts/android-assets.mjs
+app/src/main/assets/

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Look" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="App" parent="Look">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:statusBarColor">@color/ground</item>
+        <item name="android:navigationBarColor">@color/navy</item>
+        <item name="android:windowLightStatusBar">@bool/light</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorBackgroundFloating">@color/panel</item>
+        <item name="android:textColorPrimary">@color/bright</item>
+        <item name="android:textColorSecondary">@color/body</item>
+        <item name="android:alertDialogTheme">@style/Ask</item>
+    </style>
+    <style name="AskLook" parent="android:Theme.Material.Light.Dialog.Alert" />
+    <style name="Ask" parent="AskLook">
+        <item name="android:windowBackground">@drawable/ask</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorPrimary">@color/bright</item>
+        <item name="android:textColorSecondary">@color/body</item>
+    </style>
+    <style name="Spot" parent="App">
+        <item name="android:windowBackground">@color/scrim</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+    </style>
+</resources>

@@ -1,0 +1,272 @@
+{
+ "id": "guys",
+ "name": "Guys",
+ "about": "Teq with a low cut, afro, locs, high top or full beard.",
+ "publisher": "Teqpace",
+ "licence": "CC BY 4.0",
+ "tray": "tray.svg",
+ "stickers": [
+  {
+   "id": "hey-bro",
+   "phrase": "Hey bro!",
+   "emoji": [
+    "👋",
+    "😄"
+   ],
+   "fit": [
+    0.903,
+    24.836,
+    -0.899
+   ]
+  },
+  {
+   "id": "my-guy",
+   "phrase": "My guy!",
+   "emoji": [
+    "🤜",
+    "🤛",
+    "😁"
+   ],
+   "fit": [
+    0.797,
+    39.516,
+    57.058
+   ]
+  },
+  {
+   "id": "boss-man",
+   "phrase": "Boss man",
+   "emoji": [
+    "😎",
+    "💼"
+   ],
+   "fit": [
+    0.898,
+    22.98,
+    30.163
+   ]
+  },
+  {
+   "id": "respect",
+   "phrase": "Respect",
+   "emoji": [
+    "🫡",
+    "🙌"
+   ],
+   "fit": [
+    0.903,
+    28.448,
+    3.616
+   ]
+  },
+  {
+   "id": "i-got-you",
+   "phrase": "I got you",
+   "emoji": [
+    "🤝",
+    "💪"
+   ],
+   "fit": [
+    0.796,
+    53.007,
+    60.967
+   ]
+  },
+  {
+   "id": "lets-go",
+   "phrase": "Let's go!",
+   "emoji": [
+    "🔥",
+    "🏃"
+   ],
+   "fit": [
+    0.812,
+    48.107,
+    59.883
+   ]
+  },
+  {
+   "id": "gym-time",
+   "phrase": "Gym time",
+   "emoji": [
+    "🏋️",
+    "💪"
+   ],
+   "fit": [
+    0.934,
+    18.672,
+    -1.884
+   ]
+  },
+  {
+   "id": "fresh-cut",
+   "phrase": "Fresh cut",
+   "emoji": [
+    "💈",
+    "✨"
+   ],
+   "fit": [
+    0.905,
+    25.761,
+    9.024
+   ]
+  },
+  {
+   "id": "too-cool",
+   "phrase": "Too cool",
+   "emoji": [
+    "😎",
+    "✌️"
+   ],
+   "fit": [
+    0.86,
+    21.737,
+    24.316
+   ]
+  },
+  {
+   "id": "game-on",
+   "phrase": "Game on",
+   "emoji": [
+    "⚽",
+    "🎮"
+   ],
+   "fit": [
+    0.827,
+    47.094,
+    57.022
+   ]
+  },
+  {
+   "id": "my-bad",
+   "phrase": "My bad",
+   "emoji": [
+    "😅",
+    "🙏"
+   ],
+   "fit": [
+    0.803,
+    47.31,
+    58.949
+   ]
+  },
+  {
+   "id": "not-me",
+   "phrase": "Not me!",
+   "emoji": [
+    "🙅",
+    "😳"
+   ],
+   "fit": [
+    0.836,
+    42.003,
+    49.109
+   ]
+  },
+  {
+   "id": "urgent-2k",
+   "phrase": "Urgent 2k",
+   "emoji": [
+    "🥺",
+    "💵"
+   ],
+   "fit": [
+    0.86,
+    29.904,
+    40.65
+   ]
+  },
+  {
+   "id": "facts",
+   "phrase": "Facts!",
+   "emoji": [
+    "💯",
+    "👆"
+   ],
+   "fit": [
+    0.883,
+    25.04,
+    29.015
+   ]
+  },
+  {
+   "id": "no-comment",
+   "phrase": "No comment",
+   "emoji": [
+    "🤐",
+    "🫢"
+   ],
+   "fit": [
+    0.931,
+    19.585,
+    16.792
+   ]
+  },
+  {
+   "id": "let-me-think",
+   "phrase": "Let me think",
+   "emoji": [
+    "🤔",
+    "💭"
+   ],
+   "fit": [
+    0.864,
+    26.1,
+    61.536
+   ]
+  },
+  {
+   "id": "im-tired",
+   "phrase": "I'm tired",
+   "emoji": [
+    "😩",
+    "😮‍💨"
+   ],
+   "fit": [
+    0.858,
+    24.298,
+    22.152
+   ]
+  },
+  {
+   "id": "take-care",
+   "phrase": "Take care",
+   "emoji": [
+    "🤗",
+    "👋"
+   ],
+   "fit": [
+    0.886,
+    29.513,
+    42.366
+   ]
+  },
+  {
+   "id": "happy-fathers-day",
+   "phrase": "Happy Father's Day",
+   "emoji": [
+    "👨‍👧",
+    "❤️",
+    "🎁"
+   ],
+   "fit": [
+    0.906,
+    20.345,
+    49.801
+   ]
+  },
+  {
+   "id": "i-swear",
+   "phrase": "I swear",
+   "emoji": [
+    "✋",
+    "😤"
+   ],
+   "fit": [
+    0.846,
+    19.5,
+    48.692
+   ]
+  }
+ ]
+}
