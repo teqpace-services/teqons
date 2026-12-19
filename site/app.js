@@ -1,9 +1,11 @@
 import { renderTeqon, STYLES } from '../packages/core/src/render.js';
+import { PACKS } from '../stickers/draw/packs.mjs';
+import { FITS } from '../stickers/draw/fits.mjs';
 
 const icons = window.TEQONS;
 const names = Object.keys(icons);
 const cats = window.TEQON_CATEGORIES || { All: names };
-const stickers = window.TEQ_STICKERS || [];
+const stickers = PACKS.flatMap((p) => p.stickers.map((s, i) => ({ ...s, pack: p.id, file: `${String(i + 1).padStart(2, '0')}-${s.id}`, fit: FITS[p.id][s.id] })));
 const catOf = {};
 for (const [c, ms] of Object.entries(cats)) for (const n of ms) catOf[n] = c;
 const $ = (s) => document.querySelector(s);
@@ -33,7 +35,7 @@ function stage() {
   }, { passive: true });
   $('#s-icons').textContent = names.length;
   $('#s-sections').textContent = Object.keys(cats).length;
-  $('#s-stickers').textContent = stickers.length || 'Soon';
+  $('#s-stickers').textContent = stickers.length;
 }
 
 // Cells are built empty; each section paints its icons only when it scrolls near the screen,
@@ -161,11 +163,26 @@ function pill(group) {
 }
 const pills = () => document.querySelectorAll('.seg, .tabs').forEach(pill);
 
+// Stickers are drawn in the browser. A pack is painted when it comes near the screen, and moves unless "Still" is on.
+const stk = { still: matchMedia('(prefers-reduced-motion: reduce)').matches, near: new Set() };
+const FILES = 'stickers'; // the ready-made chat files sit next to the page on the published site
+const dataUrl = (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+const stickerSvg = (s, t) => s.scene().svg(s.phrase, t, s.fit);
+function paintPack(el) {
+  const key = stk.still ? 'still' : 'move'; if (el.dataset.drawn === key) return; el.dataset.drawn = key;
+  el.querySelectorAll('img').forEach((img) => { img.src = dataUrl(stickerSvg(stickers[+img.dataset.i], stk.still ? null : 'css')); });
+}
+const packIo = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting) { stk.near.add(e.target); paintPack(e.target); } else stk.near.delete(e.target); } }, { rootMargin: '300px 0px' });
 function stickerView() {
-  $('#stk-grid').innerHTML = stickers.length
-    ? stickers.map((s, i) => `<div class="stk"><img alt="${s.phrase}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(s.svg)}">
-        <div class="row"><button data-i="${i}" data-k="svg">SVG</button><button data-i="${i}" data-k="png">PNG</button></div></div>`).join('')
-    : '<p class="empty">The first TeqMoji pack is being drawn.</p>';
+  $('#packs').innerHTML = PACKS.map((p) => `<a class="pack" href="#pack-${p.id}"><img alt="" src="${dataUrl(p.tray.svg(p.name, null, [.9, 25, 12]))}"><span><b>${p.name}</b><small>${p.stickers.length} stickers</small></span></a>`).join('');
+  let i = 0;
+  $('#stk-grid').innerHTML = PACKS.map((p) => `<section id="pack-${p.id}"><div class="pack-head"><div><h3>${p.name}</h3><p>${p.about}</p></div>
+      <div class="get"><a href="${FILES}/teqmoji-${p.id}-whatsapp-animated.zip" download>WhatsApp, moving</a><a href="${FILES}/teqmoji-${p.id}-whatsapp-still.zip" download>WhatsApp, still</a><a href="${FILES}/teqmoji-${p.id}-telegram-animated.zip" download>Telegram</a></div></div>
+      <div class="stk-grid">${p.stickers.map((s) => { const k = i++; return `<div class="stk"><img data-i="${k}" alt="${s.phrase}" width="512" height="512"><div class="row"><button data-i="${k}" data-k="png">PNG</button><button data-i="${k}" data-k="svg">SVG</button><button data-i="${k}" data-k="move" title="Moving SVG">Moving</button></div></div>`; }).join('')}</div></section>`).join('');
+  document.querySelectorAll('#stk-grid section').forEach((el) => packIo.observe(el));
+  $('#packs').onclick = (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $(a.getAttribute('href')).scrollIntoView({ behavior: stk.still ? 'auto' : 'smooth' }); };
+  document.querySelectorAll('#stk-move button').forEach((b) => b.classList.toggle('on', (b.dataset.v === 'still') === stk.still));
+  $('#stk-move').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; stk.still = b.dataset.v === 'still'; document.querySelectorAll('#stk-move button').forEach((x) => x.classList.toggle('on', x === b)); pill($('#stk-move')); stk.near.forEach(paintPack); };
 }
 
 // On claude.ai the page is sandboxed, so use the platform's downloads capability; elsewhere fall back to a plain link.
@@ -253,13 +270,13 @@ function bind() {
     hide.hidden = true; show.hidden = false;
     show.classList.remove('enter'); void show.offsetWidth; show.classList.add('enter');
     if (s) pick(null);
+    pills();
   };
   $('#stk-grid').onclick = async (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const s = stickers[+b.dataset.i];
-    const base = s.file.replace(/\.svg$/, '');
-    if (b.dataset.k === 'svg') download(s.file, s.svg, 'image/svg+xml');
-    else download(`${base}-512.png`, await toPng(s.svg, 512), 'image/png');
+    if (b.dataset.k === 'png') download(`${s.id}-512.png`, await toPng(stickerSvg(s, null), 512), 'image/png');
+    else download(`${s.id}${b.dataset.k === 'move' ? '-moving' : ''}.svg`, stickerSvg(s, b.dataset.k === 'move' ? 'css' : null), 'image/svg+xml');
   };
 }
 

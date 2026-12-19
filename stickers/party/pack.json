@@ -1,0 +1,218 @@
+{
+ "id": "party",
+ "name": "Party",
+ "about": "Birthdays, owambe, holidays and big wins.",
+ "publisher": "Teqpace",
+ "licence": "CC BY 4.0",
+ "tray": "tray.svg",
+ "stickers": [
+  {
+   "id": "happy-birthday",
+   "phrase": "Happy birthday",
+   "emoji": [
+    "🎂",
+    "🥳"
+   ],
+   "fit": [
+    0.934,
+    16.803,
+    18.672
+   ]
+  },
+  {
+   "id": "congrats",
+   "phrase": "Congrats!",
+   "emoji": [
+    "🎉",
+    "👏"
+   ],
+   "fit": [
+    0.934,
+    18.672,
+    21.475
+   ]
+  },
+  {
+   "id": "cheers",
+   "phrase": "Cheers!",
+   "emoji": [
+    "🥂",
+    "😄"
+   ],
+   "fit": [
+    0.915,
+    24.064,
+    21.777
+   ]
+  },
+  {
+   "id": "lets-dance",
+   "phrase": "Let's dance",
+   "emoji": [
+    "💃",
+    "🎶"
+   ],
+   "fit": [
+    0.942,
+    17.767,
+    14.942
+   ]
+  },
+  {
+   "id": "big-win",
+   "phrase": "Big win!",
+   "emoji": [
+    "🏆",
+    "🔥"
+   ],
+   "fit": [
+    0.905,
+    27.57,
+    24.404
+   ]
+  },
+  {
+   "id": "happy-new-month",
+   "phrase": "Happy new month",
+   "emoji": [
+    "🗓️",
+    "✨"
+   ],
+   "fit": [
+    0.958,
+    12.083,
+    10.646
+   ]
+  },
+  {
+   "id": "happy-new-year",
+   "phrase": "Happy new year",
+   "emoji": [
+    "🎆",
+    "🥳"
+   ],
+   "fit": [
+    0.942,
+    16.825,
+    28.125
+   ]
+  },
+  {
+   "id": "merry-christmas",
+   "phrase": "Merry Christmas",
+   "emoji": [
+    "🎄",
+    "🎅"
+   ],
+   "fit": [
+    0.96,
+    12.079,
+    10.159
+   ]
+  },
+  {
+   "id": "eid-mubarak",
+   "phrase": "Eid Mubarak",
+   "emoji": [
+    "🌙",
+    "🕌"
+   ],
+   "fit": [
+    0.936,
+    17.745,
+    16.34
+   ]
+  },
+  {
+   "id": "happy-easter",
+   "phrase": "Happy Easter",
+   "emoji": [
+    "🐣",
+    "🐰"
+   ],
+   "fit": [
+    0.951,
+    14.951,
+    12.574
+   ]
+  },
+  {
+   "id": "happy-sunday",
+   "phrase": "Happy Sunday",
+   "emoji": [
+    "🙏",
+    "⛪"
+   ],
+   "fit": [
+    0.94,
+    17.759,
+    15.41
+   ]
+  },
+  {
+   "id": "owambe",
+   "phrase": "Owambe!",
+   "emoji": [
+    "🎊",
+    "💃"
+   ],
+   "fit": [
+    0.924,
+    21.389,
+    19.542
+   ]
+  },
+  {
+   "id": "we-made-it",
+   "phrase": "We made it!",
+   "emoji": [
+    "🎓",
+    "🥹"
+   ],
+   "fit": [
+    0.931,
+    19.585,
+    17.723
+   ]
+  },
+  {
+   "id": "spray-am",
+   "phrase": "Spray am!",
+   "emoji": [
+    "💸",
+    "🕺"
+   ],
+   "fit": [
+    0.929,
+    19.574,
+    18.18
+   ]
+  },
+  {
+   "id": "goal",
+   "phrase": "Goal!",
+   "emoji": [
+    "⚽",
+    "🥅"
+   ],
+   "fit": [
+    0.976,
+    6.194,
+    16.927
+   ]
+  },
+  {
+   "id": "amen",
+   "phrase": "Amen",
+   "emoji": [
+    "🙏",
+    "✨"
+   ],
+   "fit": [
+    0.976,
+    6.194,
+    13.024
+   ]
+  }
+ ]
+}

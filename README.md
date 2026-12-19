@@ -1,6 +1,6 @@
 # Teqons
 
-**Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 982 original icons in 30 sections (media, arrows, money with the naira sign, messages, devices and more), in seven styles, with two colours you choose, three weights, round or sharp corners and an optional tile, all from one drawing and on every platform.
+**Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 983 original icons in 30 sections (media, arrows, money with the naira sign, messages, devices and more), in seven styles, with two colours you choose, three weights, round or sharp corners and an optional tile, all from one drawing and on every platform.
 
 | Style | Short | What it is |
 |---|---|---|
@@ -50,8 +50,10 @@ Everything has two names, a long one and a short one. Use either; if you give bo
 <!-- or on the familiar <i> tag -->
 <i ti="wallet" v="g" t></i>
 <i teq="wallet" variant="gel" tile></i>
-<i class="ti ti-wallet"></i> <!-- class only, for editors that strip attributes -->
+<i class="ti ti-wallet ti-gel ti-tile ti-32"></i> <!-- classes only -->
 ```
+**Classes on `<i>`:** put `ti` and the icon first, then any of these: a style (`ti-mono` `ti-solid` `ti-duo` `ti-aurora` `ti-frost` `ti-gel`), `ti-tile`, `ti-thin` or `ti-bold`, `ti-sharp`, a size in pixels (`ti-32`), or `ti-current` to take the colour of the text. Attributes win over classes.
+
 Always close the tag: `<ti n="wallet"></ti>`, `<i ti="wallet"></i>`. Teqons only draws into an `<i>` marked with `ti`, `teq` or the `ti` class; every other `<i>` (italic text, other icon sets) is left alone. Browsers only register custom tags with a hyphen in the name, so `<teq>` and `<ti>` are drawn by a small page watcher instead: any `<teq>` or `<ti>` on the page, added later, or whose attributes change, is drawn automatically. For TypeScript JSX, add `/// <reference types="@teqons/core/tags" />`. The 0.1 tag `<teq-on>` still works.
 ```js
 import { ti } from '@teqons/core';
@@ -99,5 +101,12 @@ npm test
 ## Requests
 Can't find an icon? [Request one](../../issues/new?template=icon-request.yml). We draw the most-voted requests every month. See [CONTRIBUTING.md](CONTRIBUTING.md) for the drawing rules.
 
+## In design apps
+- **Teqli:** Teqons is built into the editor, in all seven styles. Sticker SVGs import as editable layers.
+- **Figma, Canva and others:** use the SVG for Line and Mono. The other styles use masks, gradients or blur, which some apps drop, so use a PNG there if the SVG looks different.
+
+## Stickers
+92 TeqMoji stickers in five packs (Naija, Every Day, Love, Hustle, Party), each still and moving. See [stickers/](stickers/).
+
 ## Licence
-Code and icons are [MIT](LICENSE). The TeqMoji sticker art (in `stickers/`) is CC BY 4.0.
+Code and icons are [MIT](LICENSE). The TeqMoji sticker art (in `stickers/`) is CC BY 4.0. The Bluetooth symbol in `bluetooth` is a trademark of the Bluetooth SIG, so follow their rules when you use it. `bluetooth-alt` is our own neutral version.

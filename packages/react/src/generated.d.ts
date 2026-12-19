@@ -90,6 +90,7 @@ export declare const BlendTeqon: TeqonComponent;
 export declare const BlockTeqon: TeqonComponent;
 export declare const BlockchainTeqon: TeqonComponent;
 export declare const BluetoothTeqon: TeqonComponent;
+export declare const BluetoothAltTeqon: TeqonComponent;
 export declare const BoatTeqon: TeqonComponent;
 export declare const BoltTeqon: TeqonComponent;
 export declare const BookTeqon: TeqonComponent;

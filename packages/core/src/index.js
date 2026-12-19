@@ -21,34 +21,44 @@ const WATCHED = [...ATTRS.flat(), 'ti', 'teq', 'class'];
 // Any other <i> (italic text, other icon sets) is never touched.
 const SEL = 'teq, ti, i[ti], i[teq], i.ti';
 
+// Classes: the icon comes first, then how it looks, in any order: class="ti ti-wallet ti-gel ti-tile ti-32".
+const LOOKS = { ...Object.fromEntries(STYLES.map((s) => [s, { style: s }])), tile: { tile: true }, thin: { weight: 'thin' }, bold: { weight: 'bold' }, sharp: { corners: 'sharp' },
+  current: { primary: 'currentColor', secondary: 'currentColor' } };
+function fromClasses(el) {
+  const found = [...el.classList].filter((c) => c.startsWith('ti-')).map((c) => c.slice(3));
+  const name = found.find((c) => Object.hasOwn(icons, c)), look = {};
+  for (const c of found) if (c !== name) Object.assign(look, Object.hasOwn(LOOKS, c) ? LOOKS[c] : /^\d+$/.test(c) ? { size: +c } : {});
+  return { name, look };
+}
+
 /** Draw the icon an element describes, from its long or short attributes. */
 export function renderTeqonElement(el) {
   const get = (names) => { for (const n of names) if (el.hasAttribute(n)) return el.getAttribute(n); return null; };
-  let name = el.localName === 'i'
-    ? el.getAttribute('teq') || el.getAttribute('ti') || [...el.classList].find((c) => c.startsWith('ti-') && icons[c.slice(3)])?.slice(3)
-    : get(ATTRS[0]);
+  const cls = el.localName === 'i' ? fromClasses(el) : { look: {} };
+  const name = el.localName === 'i' ? el.getAttribute('teq') || el.getAttribute('ti') || cls.name : get(ATTRS[0]);
   if (!name || !icons[name]) { el.innerHTML = ''; return; }
   const num = (v) => (v == null || v === '' || isNaN(+v) ? v : +v);
   const tile = get(ATTRS[2]);
   el.style.display = 'inline-flex';
   el.style.lineHeight = '0';
-  el.innerHTML = teqon(name, normalise({
+  const attrs = normalise({
     style: get(ATTRS[1]) ?? undefined,
-    tile: tile !== null && tile !== 'false',
-    size: num(get(ATTRS[3])) ?? DEFAULTS.size,
+    tile: tile === null ? undefined : tile !== 'false',
+    size: num(get(ATTRS[3])) ?? undefined,
     primary: get(ATTRS[4]) ?? undefined,
     secondary: get(ATTRS[5]) ?? undefined,
     weight: num(get(ATTRS[6])) ?? undefined,
     corners: get(ATTRS[7]) ?? undefined,
     title: get(ATTRS[8]) ?? undefined,
-  }));
+  });
+  el.innerHTML = teqon(name, { ...cls.look, ...attrs }); // attributes win over classes
 }
 
 /**
  * Turns on the HTML tags, long and short:
  *   <teq name="wallet" variant="gel" tile size="40"></teq>   <i teq="wallet" variant="gel" tile></i>
  *   <ti n="wallet" v="g" t sz="40"></ti>                        <i ti="wallet" v="g" t></i>
- *   <i class="ti ti-wallet"></i>  (class only, for editors that strip attributes)
+ *   <i class="ti ti-wallet ti-gel ti-tile ti-32"></i>  (classes only: icon first, then style, tile, size, weight, corners)
  * Browsers only register custom tags that contain a hyphen, so <teq> and <ti> are drawn by a page watcher:
  * every one on the page, added later, or whose attributes change, is drawn automatically.
  * Always close the tag (<ti n="wallet"></ti>, <i ti="wallet"></i>). Plain <i> (italics) is never touched. The 0.1 tag <teq-on> keeps working.

@@ -1,0 +1,403 @@
+{
+ "id": "naija",
+ "name": "Naija",
+ "about": "How we really talk: abeg, omo, japa, up NEPA and the rest.",
+ "publisher": "Teqpace",
+ "licence": "CC BY 4.0",
+ "tray": "tray.svg",
+ "stickers": [
+  {
+   "id": "no-wahala",
+   "phrase": "No wahala",
+   "emoji": [
+    "😌",
+    "👍"
+   ],
+   "fit": [
+    0.936,
+    19.617,
+    16.34
+   ]
+  },
+  {
+   "id": "e-don-happen",
+   "phrase": "E don happen",
+   "emoji": [
+    "😱",
+    "😮"
+   ],
+   "fit": [
+    0.938,
+    17.752,
+    23.38
+   ]
+  },
+  {
+   "id": "abeg",
+   "phrase": "Abeg",
+   "emoji": [
+    "🥺",
+    "🙏"
+   ],
+   "fit": [
+    0.97,
+    7.695,
+    14.97
+   ]
+  },
+  {
+   "id": "wetin",
+   "phrase": "Wetin?",
+   "emoji": [
+    "🤨",
+    "❓"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "na-so",
+   "phrase": "Na so",
+   "emoji": [
+    "😏",
+    "👉"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "god-abeg",
+   "phrase": "God abeg",
+   "emoji": [
+    "🙏",
+    "😰"
+   ],
+   "fit": [
+    0.94,
+    15.88,
+    15.41
+   ]
+  },
+  {
+   "id": "oya",
+   "phrase": "Oya!",
+   "emoji": [
+    "💪",
+    "🔥"
+   ],
+   "fit": [
+    0.927,
+    18.636,
+    23.272
+   ]
+  },
+  {
+   "id": "sharp-sharp",
+   "phrase": "Sharp sharp",
+   "emoji": [
+    "🏃",
+    "⚡"
+   ],
+   "fit": [
+    0.934,
+    23.344,
+    16.803
+   ]
+  },
+  {
+   "id": "i-no-fit-shout",
+   "phrase": "I no fit shout",
+   "emoji": [
+    "🙄",
+    "😒"
+   ],
+   "fit": [
+    0.943,
+    16.83,
+    14.472
+   ]
+  },
+  {
+   "id": "chop-life",
+   "phrase": "Chop life",
+   "emoji": [
+    "😎",
+    "🎉",
+    "✌️"
+   ],
+   "fit": [
+    0.924,
+    20.466,
+    21.389
+   ]
+  },
+  {
+   "id": "thank-you-o",
+   "phrase": "Thank you o",
+   "emoji": [
+    "🙏",
+    "❤️",
+    "😊"
+   ],
+   "fit": [
+    0.951,
+    14.951,
+    12.574
+   ]
+  },
+  {
+   "id": "japa",
+   "phrase": "Japa",
+   "emoji": [
+    "✈️",
+    "🧳",
+    "👋"
+   ],
+   "fit": [
+    0.984,
+    4.163,
+    -11.577
+   ]
+  },
+  {
+   "id": "how-far",
+   "phrase": "How far?",
+   "emoji": [
+    "👋",
+    "😄"
+   ],
+   "fit": [
+    0.929,
+    22.361,
+    18.18
+   ]
+  },
+  {
+   "id": "omo",
+   "phrase": "Omo!",
+   "emoji": [
+    "😳",
+    "🤯"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "chai",
+   "phrase": "Chai!",
+   "emoji": [
+    "🤦",
+    "😩"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "haba",
+   "phrase": "Haba!",
+   "emoji": [
+    "😤",
+    "🤷"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "gbam",
+   "phrase": "Gbam!",
+   "emoji": [
+    "💥",
+    "👊"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "i-don-see-shege",
+   "phrase": "I don see shege",
+   "emoji": [
+    "😵",
+    "💀"
+   ],
+   "fit": [
+    0.951,
+    14.951,
+    22.558
+   ]
+  },
+  {
+   "id": "e-choke",
+   "phrase": "E choke!",
+   "emoji": [
+    "🔥",
+    "😮‍💨"
+   ],
+   "fit": [
+    0.915,
+    24.979,
+    21.777
+   ]
+  },
+  {
+   "id": "no-vex",
+   "phrase": "No vex",
+   "emoji": [
+    "🙏",
+    "😅"
+   ],
+   "fit": [
+    0.996,
+    1.053,
+    4.041
+   ]
+  },
+  {
+   "id": "i-dey",
+   "phrase": "I dey",
+   "emoji": [
+    "😌",
+    "✌️"
+   ],
+   "fit": [
+    0.96,
+    10.159,
+    4.397
+   ]
+  },
+  {
+   "id": "god-when",
+   "phrase": "God when?",
+   "emoji": [
+    "😭",
+    "💍"
+   ],
+   "fit": [
+    0.94,
+    16.819,
+    15.41
+   ]
+  },
+  {
+   "id": "shine-your-eye",
+   "phrase": "Shine your eye",
+   "emoji": [
+    "👀",
+    "🔍"
+   ],
+   "fit": [
+    0.964,
+    10.143,
+    9.179
+   ]
+  },
+  {
+   "id": "soft-life",
+   "phrase": "Soft life",
+   "emoji": [
+    "🍹",
+    "😎"
+   ],
+   "fit": [
+    0.927,
+    20.49,
+    18.636
+   ]
+  },
+  {
+   "id": "jollof",
+   "phrase": "Jollof time",
+   "emoji": [
+    "🍛",
+    "😋"
+   ],
+   "fit": [
+    0.931,
+    19.585,
+    17.723
+   ]
+  },
+  {
+   "id": "up-nepa",
+   "phrase": "Up NEPA!",
+   "emoji": [
+    "💡",
+    "🎉"
+   ],
+   "fit": [
+    0.925,
+    21.403,
+    19.09
+   ]
+  },
+  {
+   "id": "sapa",
+   "phrase": "Sapa",
+   "emoji": [
+    "💸",
+    "😭"
+   ],
+   "fit": [
+    0.986,
+    3.65,
+    -9.658
+   ]
+  },
+  {
+   "id": "wahala",
+   "phrase": "Wahala!",
+   "emoji": [
+    "🚨",
+    "😬"
+   ],
+   "fit": [
+    0.911,
+    26.761,
+    22.659
+   ]
+  },
+  {
+   "id": "you-do-well",
+   "phrase": "You do well",
+   "emoji": [
+    "👏",
+    "🙂"
+   ],
+   "fit": [
+    0.929,
+    20.503,
+    18.18
+   ]
+  },
+  {
+   "id": "na-lie",
+   "phrase": "Na lie!",
+   "emoji": [
+    "🤥",
+    "🙅"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}

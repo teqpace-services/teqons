@@ -73,3 +73,29 @@ test('short and long option names give the same icon', () => {
   for (const style of STYLES) assert.equal(clean(ti('bell', { v: style[0] })), clean(teqon('bell', { variant: style })));
   assert.match(teqon('wallet', { primary: '#111111', p: '#222222' }), /#111111/); // long wins
 });
+test('every sticker draws still, as a frame and moving, and fits WhatsApp packs', async () => {
+  const { PACKS } = await import('../stickers/draw/packs.mjs'), { FITS } = await import('../stickers/draw/fits.mjs');
+  const ids = PACKS.flatMap((p) => p.stickers.map((s) => s.id));
+  assert.equal(new Set(ids).size, ids.length);
+  for (const p of PACKS) {
+    assert.ok(p.stickers.length >= 3 && p.stickers.length <= 30, p.id);
+    for (const s of p.stickers) {
+      assert.ok(FITS[p.id][s.id], `${s.id}: run npm run stickers`);
+      for (const t of [null, 0.4, 'css']) {
+        const svg = s.scene().svg(s.phrase, t, FITS[p.id][s.id]);
+        assert.doesNotMatch(svg, /undefined|NaN|<text|font-family/, s.id);
+        const have = new Set([...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+        for (const [, ref] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(have.has(ref), `${s.id}: ${ref}`);
+      }
+    }
+  }
+});
+test('classes on <i> pick the icon and its look', async () => {
+  const { renderTeqonElement } = await import('../packages/core/src/index.js');
+  const el = (cls, attrs = {}) => ({ localName: 'i', classList: cls.split(' '), style: {}, hasAttribute: (n) => n in attrs, getAttribute: (n) => attrs[n] ?? null });
+  const draw = (...a) => { const e = el(...a); renderTeqonElement(e); return clean(e.innerHTML); };
+  assert.equal(draw('ti ti-wallet ti-gel ti-tile ti-32'), clean(teqon('wallet', { style: 'gel', tile: true, size: 32 })));
+  assert.equal(draw('ti ti-wallet ti-bold ti-sharp'), clean(teqon('wallet', { weight: 'bold', corners: 'sharp' })));
+  assert.equal(draw('ti ti-wallet ti-gel ti-32', { v: 'm', sz: '20' }), clean(teqon('wallet', { style: 'mono', size: 20 }))); // attributes win
+  assert.equal(draw('ti ti-wallet'), clean(teqon('wallet')));
+});

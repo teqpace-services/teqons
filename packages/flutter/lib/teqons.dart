@@ -1,4 +1,4 @@
-/// Teqons — 982 open-source icons by Teqpace in 7 styles: line, mono, solid, duo, aurora, frost and gel 3D.
+/// Teqons — 983 open-source icons by Teqpace in 7 styles: line, mono, solid, duo, aurora, frost and gel 3D.
 library;
 
 import 'dart:math' as math;

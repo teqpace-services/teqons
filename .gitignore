@@ -3,3 +3,5 @@ node_modules/
 .seed-icons.tgz
 *.tgz
 _to_delete/
+dist/stickers/
+dist/site/stickers

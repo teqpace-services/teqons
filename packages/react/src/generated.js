@@ -90,6 +90,7 @@ export const BlendTeqon = /*#__PURE__*/ make("blend");
 export const BlockTeqon = /*#__PURE__*/ make("block");
 export const BlockchainTeqon = /*#__PURE__*/ make("blockchain");
 export const BluetoothTeqon = /*#__PURE__*/ make("bluetooth");
+export const BluetoothAltTeqon = /*#__PURE__*/ make("bluetooth-alt");
 export const BoatTeqon = /*#__PURE__*/ make("boat");
 export const BoltTeqon = /*#__PURE__*/ make("bolt");
 export const BookTeqon = /*#__PURE__*/ make("book");

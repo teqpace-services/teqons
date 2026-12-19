@@ -1,0 +1,244 @@
+{
+ "id": "every-day",
+ "name": "Every Day",
+ "about": "Greetings, answers and moods for any chat.",
+ "publisher": "Teqpace",
+ "licence": "CC BY 4.0",
+ "tray": "tray.svg",
+ "stickers": [
+  {
+   "id": "good-morning",
+   "phrase": "Good morning",
+   "emoji": [
+    "☀️",
+    "😊"
+   ],
+   "fit": [
+    0.947,
+    14.947,
+    13.526
+   ]
+  },
+  {
+   "id": "good-night",
+   "phrase": "Good night",
+   "emoji": [
+    "🌙",
+    "😴"
+   ],
+   "fit": [
+    0.934,
+    17.737,
+    16.803
+   ]
+  },
+  {
+   "id": "hello",
+   "phrase": "Hello!",
+   "emoji": [
+    "👋",
+    "😀"
+   ],
+   "fit": [
+    0.996,
+    1.053,
+    4.041
+   ]
+  },
+  {
+   "id": "bye-bye",
+   "phrase": "Bye bye",
+   "emoji": [
+    "👋",
+    "🚶"
+   ],
+   "fit": [
+    0.933,
+    21.461,
+    17.264
+   ]
+  },
+  {
+   "id": "yes",
+   "phrase": "Yes!",
+   "emoji": [
+    "✅",
+    "🙌"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "no",
+   "phrase": "No",
+   "emoji": [
+    "❌",
+    "🙅"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "okay",
+   "phrase": "Okay",
+   "emoji": [
+    "👌",
+    "🙂"
+   ],
+   "fit": [
+    0.976,
+    6.194,
+    4.242
+   ]
+  },
+  {
+   "id": "lol",
+   "phrase": "LOL",
+   "emoji": [
+    "😂",
+    "🤣"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wow",
+   "phrase": "Wow!",
+   "emoji": [
+    "🤩",
+    "✨"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sorry",
+   "phrase": "Sorry",
+   "emoji": [
+    "😔",
+    "🙇"
+   ],
+   "fit": [
+    0.949,
+    13.051,
+    13.051
+   ]
+  },
+  {
+   "id": "please",
+   "phrase": "Please",
+   "emoji": [
+    "🥺",
+    "🙏"
+   ],
+   "fit": [
+    0.972,
+    12.056,
+    7.197
+   ]
+  },
+  {
+   "id": "well-done",
+   "phrase": "Well done",
+   "emoji": [
+    "👏",
+    "🏆"
+   ],
+   "fit": [
+    0.922,
+    23.219,
+    19.992
+   ]
+  },
+  {
+   "id": "on-my-way",
+   "phrase": "On my way",
+   "emoji": [
+    "🏃",
+    "💨"
+   ],
+   "fit": [
+    0.91,
+    34.015,
+    23.098
+   ]
+  },
+  {
+   "id": "call-me",
+   "phrase": "Call me",
+   "emoji": [
+    "📞",
+    "🤙"
+   ],
+   "fit": [
+    0.974,
+    9.131,
+    6.696
+   ]
+  },
+  {
+   "id": "im-hungry",
+   "phrase": "I'm hungry",
+   "emoji": [
+    "🍽️",
+    "😫"
+   ],
+   "fit": [
+    0.936,
+    20.553,
+    16.34
+   ]
+  },
+  {
+   "id": "im-fine",
+   "phrase": "I'm fine",
+   "emoji": [
+    "🙃",
+    "🔥"
+   ],
+   "fit": [
+    0.982,
+    9.091,
+    4.673
+   ]
+  },
+  {
+   "id": "rain-dey-fall",
+   "phrase": "Rain dey fall",
+   "emoji": [
+    "🌧️",
+    "☔"
+   ],
+   "fit": [
+    0.929,
+    20.503,
+    32.58
+   ]
+  },
+  {
+   "id": "rest-well",
+   "phrase": "Rest well",
+   "emoji": [
+    "😴",
+    "💤"
+   ],
+   "fit": [
+    0.918,
+    24.102,
+    20.888
+   ]
+  }
+ ]
+}

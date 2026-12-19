@@ -1,0 +1,218 @@
+{
+ "id": "hustle",
+ "name": "Hustle",
+ "about": "Work, money and Monday.",
+ "publisher": "Teqpace",
+ "licence": "CC BY 4.0",
+ "tray": "tray.svg",
+ "stickers": [
+  {
+   "id": "monday-again",
+   "phrase": "Monday again",
+   "emoji": [
+    "😩",
+    "☕"
+   ],
+   "fit": [
+    0.943,
+    16.83,
+    14.472
+   ]
+  },
+  {
+   "id": "meeting",
+   "phrase": "Meeting o",
+   "emoji": [
+    "💻",
+    "🥱"
+   ],
+   "fit": [
+    0.925,
+    22.329,
+    19.09
+   ]
+  },
+  {
+   "id": "deadline",
+   "phrase": "Deadline!",
+   "emoji": [
+    "⏰",
+    "😱"
+   ],
+   "fit": [
+    0.918,
+    24.102,
+    20.888
+   ]
+  },
+  {
+   "id": "approved",
+   "phrase": "Approved",
+   "emoji": [
+    "✅",
+    "👍"
+   ],
+   "fit": [
+    0.942,
+    14,
+    14.942
+   ]
+  },
+  {
+   "id": "noted",
+   "phrase": "Noted",
+   "emoji": [
+    "📝",
+    "🫡"
+   ],
+   "fit": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "payday",
+   "phrase": "Payday!",
+   "emoji": [
+    "🤑",
+    "💵"
+   ],
+   "fit": [
+    0.917,
+    25,
+    21.333
+   ]
+  },
+  {
+   "id": "send-invoice",
+   "phrase": "Send invoice",
+   "emoji": [
+    "🧾",
+    "💳"
+   ],
+   "fit": [
+    0.94,
+    16.819,
+    15.41
+   ]
+  },
+  {
+   "id": "low-battery",
+   "phrase": "Low battery",
+   "emoji": [
+    "🪫",
+    "😵‍💫"
+   ],
+   "fit": [
+    0.94,
+    18.699,
+    15.41
+   ]
+  },
+  {
+   "id": "coffee-first",
+   "phrase": "Coffee first",
+   "emoji": [
+    "☕",
+    "😌"
+   ],
+   "fit": [
+    0.947,
+    14.947,
+    13.526
+   ]
+  },
+  {
+   "id": "bug-fixed",
+   "phrase": "Bug fixed",
+   "emoji": [
+    "🐛",
+    "🔨"
+   ],
+   "fit": [
+    0.922,
+    23.219,
+    19.992
+   ]
+  },
+  {
+   "id": "ship-it",
+   "phrase": "Ship it!",
+   "emoji": [
+    "🚀",
+    "🔥"
+   ],
+   "fit": [
+    0.96,
+    11.119,
+    4.397
+   ]
+  },
+  {
+   "id": "weekend",
+   "phrase": "Weekend!",
+   "emoji": [
+    "🏖️",
+    "🎉"
+   ],
+   "fit": [
+    0.929,
+    20.503,
+    19.574
+   ]
+  },
+  {
+   "id": "credit-alert",
+   "phrase": "Credit alert!",
+   "emoji": [
+    "🔔",
+    "💰"
+   ],
+   "fit": [
+    0.938,
+    16.814,
+    15.876
+   ]
+  },
+  {
+   "id": "big-idea",
+   "phrase": "Big idea!",
+   "emoji": [
+    "💡",
+    "🤓"
+   ],
+   "fit": [
+    0.92,
+    24.122,
+    20.441
+   ]
+  },
+  {
+   "id": "traffic",
+   "phrase": "Inside traffic",
+   "emoji": [
+    "🚌",
+    "😤"
+   ],
+   "fit": [
+    0.949,
+    15.898,
+    13.051
+   ]
+  },
+  {
+   "id": "i-dey-work",
+   "phrase": "I dey work",
+   "emoji": [
+    "💼",
+    "🔨"
+   ],
+   "fit": [
+    0.905,
+    24.404,
+    27.57
+   ]
+  }
+ ]
+}

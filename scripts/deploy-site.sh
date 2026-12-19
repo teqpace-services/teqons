@@ -2,10 +2,14 @@
 # Builds the site and publishes dist/site to the gh-pages branch (GitHub Pages).
 set -e
 cd "$(dirname "$0")/.."
+node scripts/stickers.mjs --chat
 npm run build
 remote=$(git remote get-url origin)
 tmp=$(mktemp -d)
 cp dist/site/index.html "$tmp/"
+mkdir "$tmp/stickers" && cp dist/stickers/*.zip "$tmp/stickers/"
+# Own address: point its DNS at teqpace-services.github.io first, then put the name in site/CNAME.
+[ -f site/CNAME ] && cp site/CNAME "$tmp/"
 touch "$tmp/.nojekyll"
 cd "$tmp"
 git init -q -b gh-pages

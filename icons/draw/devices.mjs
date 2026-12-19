@@ -21,7 +21,7 @@ export const ICONS={
  projector:[box(2.200,6.600,21.800,16.800,3.800),p(ring(15.800,11.700,2.600)+'M6.200 11.700h3.200'),p('M6 20h1.800M16.200 20h1.800')],
  router:[box(2.600,13.200,21.400,20.800,3),dot(6.800,17)+dot(10.200,17)+p('M14.600 17h2.800'),p(arc(12,11.600,3.400,-140,-40)+arc(12,11.600,7.400,-138,-42)),{f:[18.600,14.200,3.700]}],
  wifi:fan,offline:slash([FAN,'','']),
- bluetooth:sign('M7 7.600L17 16.400L12 20.800L12 3.200L17 7.600L7 16.400','M3.600 12h.01M20.400 12h.01',{st:2.300,aw:3.200,lineOut:dot(3.800,12,2.800)+dot(20.200,12,2.800)}),
+ 'bluetooth-alt':[box(8.200,4.200,15.800,19.800,3.200),p('M12 15.800h.01','stroke-width="2.600" '),p('M5 8.800C3.700 10.800 3.700 13.200 5 15.200M1.900 6.600C-.2 10 -.2 14 1.900 17.400M19 8.800C20.300 10.800 20.300 13.200 19 15.200M22.100 6.600C24.200 10 24.200 14 22.100 17.400'.replaceAll('-.2','0.400').replaceAll('24.2','23.600')),{f:[15.500,7,3.500]}],bluetooth:sign('M7 7.600L17 16.400L12 20.800L12 3.200L17 7.600L7 16.400','M3.600 12h.01M20.400 12h.01',{st:2.300,aw:3.200,lineOut:dot(3.800,12,2.800)+dot(20.200,12,2.800)}),
  nfc:[SQUARE,p(arc(4.800,12,3.800,-38,38)+arc(4.800,12,7.200,-36,36)+arc(4.800,12,10.600,-34,34)),''],
  earbuds:[BUD+mirX(BUD),p('M6 6.300v1.600M18 6.300v1.600'),'',{f:[18.800,14,3.600]}],
  plug:['M6.600 8.600L17.400 8.600C18.200 8.600 18.600 9 18.600 9.800L18.600 11.600C18.600 15.400 16 17.800 12 17.800C8 17.800 5.400 15.400 5.400 11.600L5.400 9.800C5.400 9 5.800 8.600 6.600 8.600Z',p('M9.800 12.600h4.400'),p('M9 2.800v3M15 2.800v3M12 20.500v1'),{f:[17.500,10,3.900]}],
@@ -33,5 +33,5 @@ export const ICONS={
  satellite:[tn(box(8.700,8.200,15.300,15.800,2.200)),p('M10.900 10.700 13.100 13.300'),shape(tn(box(.700,8.900,6.100,15.100,1.500)))+shape(tn(box(17.900,8.900,23.300,15.100,1.500)))+p(arc(14.500,14.500,6,18,72)),{f:[8.500,7.500,3.700]}],
 };
 export const TITLE='Devices';
-export const GROUPS=[['Phones and screens',['mobile','mobile-off','phone','tablet','laptop','monitor','monitor-mobile','devices','screen-share','tv','watch-smart']],['Computer parts',['keyboard','mouse','print','cpu','memory','hard-drive','usb','sd-card','power','plug','projector']],['Connections and gadgets',['router','wifi','offline','bluetooth','nfc','satellite','drone','earbuds','gamepad','vr-headset','lamp','torch']]];
+export const GROUPS=[['Phones and screens',['mobile','mobile-off','phone','tablet','laptop','monitor','monitor-mobile','devices','screen-share','tv','watch-smart']],['Computer parts',['keyboard','mouse','print','cpu','memory','hard-drive','usb','sd-card','power','plug','projector']],['Connections and gadgets',['router','wifi','offline','bluetooth','bluetooth-alt','nfc','satellite','drone','earbuds','gamepad','vr-headset','lamp','torch']]];
 ICONS.print=[box(2.600,7.800,21.400,17.600,3.600),dot(17.600,11.300),shape(PAPER)+p('M7.400 5V4.600c0-1.300.6-1.900 1.900-1.900h5.400c1.300 0 1.900.6 1.900 1.900V5'),{lm:1,cut:cutShape(PAPER),f:[18.600,9.500,4]}];

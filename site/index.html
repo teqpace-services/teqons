@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teqons — 982 open-source icons in 7 styles, by Teqpace</title>
+<title>Teqons — 983 open-source icons in 7 styles, by Teqpace</title>
 <meta name="claude:search" content="A light, futuristic gallery of open-source icons with a live customizer. Nearly a thousand icons in 30 sections (media, arrows, money with the naira sign, messages, devices and more) in seven styles: line, mono, solid, duo, aurora, frost and gel 3D, each with an optional tile. Pick two colours, a weight and corners, then copy code for web, React or Flutter. Also the TeqMoji sticker pack of Nigerian chat reactions.">
 <style>
   :root {
@@ -141,13 +141,20 @@
   #stickers p { color:var(--ink2); margin:0; max-width:620px; }
   .chan { display:flex; gap:8px; flex-wrap:wrap; }
   .chan span { font-size:12.5px; border:1px solid rgba(255,255,255,.95); background:var(--glass2); border-radius:999px; padding:5px 12px; color:var(--ink2); box-shadow:var(--shadow); }
+  #packs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px; }
+  .pack { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 8px; border-radius:20px; background:var(--glass2); border:1px solid rgba(255,255,255,.95); box-shadow:var(--shadow); color:var(--ink); text-decoration:none; transition:transform .2s; }
+  .pack:hover { transform:translateY(-2px); } .pack img { width:46px; height:46px; } .pack b { display:block; font-size:14.5px; } .pack small { color:var(--muted); font-size:12px; }
+  #stk-grid section { margin-bottom:38px; scroll-margin-top:16px; }
+  .pack-head { display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:14px; }
+  .pack-head h3 { font-size:24px; letter-spacing:-.6px; margin:0 0 2px; }
+  .get { display:flex; gap:8px; flex-wrap:wrap; } .get a { font-size:12.5px; font-weight:700; color:var(--ink); text-decoration:none; background:#fff; border:1px solid var(--edge2); border-radius:999px; padding:7px 13px; } .get a:hover { border-color:var(--ink); }
   .stk-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:14px; }
   .stk { border-radius:24px; padding:14px; background:linear-gradient(170deg, rgba(255,255,255,.95), rgba(255,255,255,.6)); border:1px solid rgba(255,255,255,.95);
     box-shadow:var(--shadow); backdrop-filter:blur(10px); display:flex; flex-direction:column; align-items:center; gap:10px; transition:transform .2s, box-shadow .2s; }
   .stk:hover { transform:translateY(-4px) rotate(-1deg); box-shadow:0 20px 40px rgba(15,27,42,.12); }
-  .stk img { width:100%; aspect-ratio:1; }
+  .stk img { width:100%; height:auto; aspect-ratio:1; }
   .stk .row { display:flex; gap:6px; width:100%; }
-  .stk button { flex:1; border:1px solid var(--edge2); background:#fff; color:var(--ink); border-radius:10px; padding:7px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .stk button { flex:1; border:1px solid var(--edge2); background:#fff; color:var(--ink); border-radius:10px; padding:7px 4px; font:inherit; font-size:12px; white-space:nowrap; font-weight:700; cursor:pointer; }
   .stk button:hover { border-color:var(--ink); }
   .soon { margin-top:26px; padding:18px 20px; border-radius:20px; border:1px dashed var(--edge2); background:rgba(255,255,255,.5); color:var(--ink2); display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap; }
 
@@ -168,7 +175,7 @@
     .search { flex-wrap:wrap; } .field { flex-basis:100%; } .cta { margin-left:auto; }
     .cells { grid-template-columns:repeat(auto-fill, minmax(86px, 1fr)); gap:8px; }
     #detail { left:10px; right:10px; bottom:10px; width:auto; max-height:72vh; }
-    .stk-grid { grid-template-columns:repeat(2, 1fr); }
+    .stk-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; } .stk { padding:10px; } .stk .row { gap:4px; } .stk button { padding:7px 2px; font-size:11px; }
   }
   /* ---------- Motion ---------- */
   :root { --spring:cubic-bezier(.34,1.45,.64,1); --ease:cubic-bezier(.22,1,.36,1); }
@@ -279,11 +286,12 @@
 
 <div id="stickers" class="wrap" hidden>
   <div class="intro">
-    <div><h2>TeqMoji</h2><p>Stickers for how we really talk. Meet Teq, our mascot, in a starter pack of Nigerian chat reactions. Free to use under CC BY 4.0.</p></div>
-    <div class="chan"><span>WhatsApp</span><span>Telegram</span><span>Signal</span><span>iMessage</span><span>GIPHY</span></div>
+    <div><h2>TeqMoji</h2><p>Stickers for how we really talk, with Teq, our mascot. Every sticker comes still and moving. Free to use under CC BY 4.0.</p></div>
+    <div class="seg" id="stk-move"><button data-v="move">Moving</button><button data-v="still">Still</button></div>
   </div>
-  <div class="stk-grid" id="stk-grid"></div>
-  <div class="soon"><span>Store-ready packs for WhatsApp, Telegram and Signal are on the way. Want a phrase in the next pack?</span>
+  <div id="packs"></div>
+  <div id="stk-grid"></div>
+  <div class="soon"><span><b>Use one on WhatsApp now:</b> save its PNG, open the stickers panel in any chat, choose Create, and pick the picture. The WhatsApp files are for sticker apps and WhatsApp Business tools.</span>
     <a class="cta" style="text-decoration:none" href="https://github.com/teqpace-services/teqons/issues/new?template=sticker-request.yml" target="_blank" rel="noopener">Request a sticker</a></div>
 </div>
 

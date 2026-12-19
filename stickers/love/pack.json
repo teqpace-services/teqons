@@ -1,0 +1,166 @@
+{
+ "id": "love",
+ "name": "Love",
+ "about": "For your person. Teq brings a friend.",
+ "publisher": "Teqpace",
+ "licence": "CC BY 4.0",
+ "tray": "tray.svg",
+ "stickers": [
+  {
+   "id": "love-you",
+   "phrase": "Love you",
+   "emoji": [
+    "❤️",
+    "😍"
+   ],
+   "fit": [
+    0.92,
+    23.202,
+    20.441
+   ]
+  },
+  {
+   "id": "miss-you",
+   "phrase": "Miss you",
+   "emoji": [
+    "🥺",
+    "💌"
+   ],
+   "fit": [
+    0.915,
+    24.979,
+    21.777
+   ]
+  },
+  {
+   "id": "hugs",
+   "phrase": "Hugs!",
+   "emoji": [
+    "🤗",
+    "💞"
+   ],
+   "fit": [
+    0.942,
+    14.942,
+    13.058
+   ]
+  },
+  {
+   "id": "kisses",
+   "phrase": "Kisses",
+   "emoji": [
+    "😘",
+    "💋"
+   ],
+   "fit": [
+    1,
+    3,
+    0
+   ]
+  },
+  {
+   "id": "forgive-me",
+   "phrase": "Forgive me",
+   "emoji": [
+    "🙇",
+    "💐"
+   ],
+   "fit": [
+    0.934,
+    19.606,
+    16.803
+   ]
+  },
+  {
+   "id": "heartbroken",
+   "phrase": "Heartbroken",
+   "emoji": [
+    "💔",
+    "😭"
+   ],
+   "fit": [
+    0.957,
+    13.043,
+    11.13
+   ]
+  },
+  {
+   "id": "my-person",
+   "phrase": "My person",
+   "emoji": [
+    "🫶",
+    "💑"
+   ],
+   "fit": [
+    0.931,
+    20.515,
+    17.723
+   ]
+  },
+  {
+   "id": "i-do",
+   "phrase": "I do!",
+   "emoji": [
+    "💍",
+    "👰"
+   ],
+   "fit": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "id": "my-baby",
+   "phrase": "My baby",
+   "emoji": [
+    "🥰",
+    "👶"
+   ],
+   "fit": [
+    0.915,
+    25.894,
+    21.777
+   ]
+  },
+  {
+   "id": "thinking-of-you",
+   "phrase": "Thinking of you",
+   "emoji": [
+    "💭",
+    "❤️"
+   ],
+   "fit": [
+    0.955,
+    13.045,
+    11.613
+   ]
+  },
+  {
+   "id": "date-night",
+   "phrase": "Date night",
+   "emoji": [
+    "🍝",
+    "🕯️"
+   ],
+   "fit": [
+    0.925,
+    21.403,
+    19.09
+   ]
+  },
+  {
+   "id": "you-and-me",
+   "phrase": "You & me",
+   "emoji": [
+    "👫",
+    "💕"
+   ],
+   "fit": [
+    0.924,
+    23.237,
+    19.542
+   ]
+  }
+ ]
+}

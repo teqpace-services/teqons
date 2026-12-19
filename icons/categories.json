@@ -41,7 +41,8 @@
 ],
  "Time": ["clock", "history", "calendar", "cal-check", "cal-repeat", "hourglass", "timer", "timer-start", "stopwatch", "alarm-clock", "clock-fast", "calendar-add", "calendar-remove", "calendar-edit", "calendar-search", "calendar-time", "calendar-day", "calendar-2", "watch", "time-off", "time-zone"
 ],
- "Devices": ["mobile", "phone", "print", "laptop", "monitor", "monitor-mobile", "tablet", "watch-smart", "keyboard", "mouse", "cpu", "memory", "hard-drive", "usb", "sd-card", "gamepad", "tv", "projector", "router", "wifi", "bluetooth", "nfc", "earbuds", "plug", "power", "drone", "vr-headset", "lamp", "mobile-off", "devices", "screen-share", "torch", "offline", "satellite"
+ "Devices": ["mobile", "phone", "print", "laptop", "monitor", "monitor-mobile", "tablet", "watch-smart", "keyboard", "mouse", "cpu", "memory", "hard-drive", "usb", "sd-card", "gamepad", "tv", "projector", "router", "wifi", "bluetooth",
+    "bluetooth-alt", "nfc", "earbuds", "plug", "power", "drone", "vr-headset", "lamp", "mobile-off", "devices", "screen-share", "torch", "offline", "satellite"
 ],
  "Call": ["call-add", "call-remove", "call-incoming", "call-outgoing", "call-missed", "call-ring", "call-slash", "call-end", "call-voicemail", "dialpad"
 ],
