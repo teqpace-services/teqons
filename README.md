@@ -106,7 +106,7 @@ Can't find an icon? [Request one](../../issues/new?template=icon-request.yml). W
 - **Figma, Canva and others:** use the SVG for Line and Mono. The other styles use masks, gradients or blur, which some apps drop, so use a PNG there if the SVG looks different.
 
 ## Stickers
-92 TeqMoji stickers in five packs (Naija, Every Day, Love, Hustle, Party), each still and moving. See [stickers/](stickers/).
+102 TeqMoji stickers in six packs (Naija, Teqpace, Every Day, Love, Hustle, Party), each still and moving. See [stickers/](stickers/).
 
 ## Licence
 Code and icons are [MIT](LICENSE). The TeqMoji sticker art (in `stickers/`) is CC BY 4.0. The Bluetooth symbol in `bluetooth` is a trademark of the Bluetooth SIG, so follow their rules when you use it. `bluetooth-alt` is our own neutral version.

@@ -7,7 +7,9 @@ const r = (p) => readFileSync(join(root, p), 'utf8');
 // The renderer gets its own scope, so its helper names can't clash with the page's.
 const render = `const { renderTeqon, STYLES } = (() => {\n${r('packages/core/src/render.js').replace(/^export /gm, '')}\nreturn { renderTeqon, STYLES };\n})();`;
 const plain = (p) => r(p).replace(/^import .*;\n/gm, '').replace(/^export /gm, '');
-const stickers = `const { PACKS, FITS } = (() => {\n${['letters', 'kit', 'props', 'packs', 'fits'].map((f) => plain(`stickers/draw/${f}.mjs`)).join('\n')}\nreturn { PACKS, FITS };\n})();`;
+// glow.mjs reuses some helper names from kit.mjs, so it gets its own scope too.
+const draw = (f) => plain(`stickers/draw/${f}.mjs`);
+const stickers = `const { PACKS, FITS } = (() => {\n${['letters', 'kit', 'props'].map(draw).join('\n')}\nconst { Glow } = (() => {\n${draw('glow')}\nreturn { Glow };\n})();\n${['packs', 'fits'].map(draw).join('\n')}\nreturn { PACKS, FITS };\n})();`;
 const app = r('site/app.js').replace(/^import .*;\n/gm, '');
 let html = r('site/index.html')
   .replace('<script src="./icons.js"></script>', () => `<script>${r('site/icons.js')}</script>`)

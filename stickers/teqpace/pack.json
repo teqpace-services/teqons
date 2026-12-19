@@ -1,0 +1,141 @@
+{
+ "id": "teqpace",
+ "name": "Teqpace",
+ "about": "Teq in our own navy, red and white.",
+ "publisher": "Teqpace",
+ "licence": "CC BY 4.0",
+ "tray": "tray.svg",
+ "stickers": [
+  {
+   "id": "teqpace-no-wahala",
+   "phrase": "No wahala",
+   "emoji": [
+    "😌",
+    "👍"
+   ],
+   "fit": [
+    0.866,
+    36.945,
+    53.828
+   ]
+  },
+  {
+   "id": "teqpace-e-don-happen",
+   "phrase": "E don happen",
+   "emoji": [
+    "😱",
+    "😮"
+   ],
+   "fit": [
+    0.864,
+    35.175,
+    70.179
+   ]
+  },
+  {
+   "id": "teqpace-abeg",
+   "phrase": "Abeg",
+   "emoji": [
+    "🥺",
+    "🙏"
+   ],
+   "fit": [
+    0.812,
+    43.235,
+    58.664
+   ]
+  },
+  {
+   "id": "teqpace-wetin",
+   "phrase": "Wetin?",
+   "emoji": [
+    "🤨",
+    "❓"
+   ],
+   "fit": [
+    0.837,
+    46.657,
+    46.657
+   ]
+  },
+  {
+   "id": "teqpace-na-so",
+   "phrase": "Na so",
+   "emoji": [
+    "😏",
+    "👉"
+   ],
+   "fit": [
+    0.872,
+    29.261,
+    38.418
+   ]
+  },
+  {
+   "id": "teqpace-god-abeg",
+   "phrase": "God abeg",
+   "emoji": [
+    "🙏",
+    "😰"
+   ],
+   "fit": [
+    0.861,
+    35.961,
+    42.42
+   ]
+  },
+  {
+   "id": "teqpace-oya",
+   "phrase": "Oya!",
+   "emoji": [
+    "💪",
+    "🔥"
+   ],
+   "fit": [
+    0.777,
+    68.382,
+    65.274
+   ]
+  },
+  {
+   "id": "teqpace-sharp-sharp",
+   "phrase": "Sharp sharp",
+   "emoji": [
+    "🏃",
+    "⚡"
+   ],
+   "fit": [
+    0.843,
+    56.16,
+    59.111
+   ]
+  },
+  {
+   "id": "teqpace-i-no-fit-shout",
+   "phrase": "I no fit shout",
+   "emoji": [
+    "🙄",
+    "😒"
+   ],
+   "fit": [
+    0.929,
+    20.503,
+    36.296
+   ]
+  },
+  {
+   "id": "teqpace-chop-life",
+   "phrase": "Chop life",
+   "emoji": [
+    "😎",
+    "🎉",
+    "✌️"
+   ],
+   "fit": [
+    0.854,
+    30.646,
+    38.755
+   ]
+  }
+ ]
+}

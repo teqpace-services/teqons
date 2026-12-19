@@ -90,6 +90,14 @@ test('every sticker draws still, as a frame and moving, and fits WhatsApp packs'
     }
   }
 });
+test('the one-file site can draw every sticker', async () => {
+  const { execFileSync } = await import('node:child_process'), { readFileSync } = await import('node:fs');
+  execFileSync(process.execPath, [new URL('./bundle-site.mjs', import.meta.url).pathname]);
+  const html = readFileSync(new URL('../dist/site/index.html', import.meta.url), 'utf8'), end = 'return { PACKS, FITS };\n})();';
+  const code = html.slice(html.indexOf('const { PACKS, FITS } = '), html.indexOf(end) + end.length);
+  const { PACKS, FITS } = new Function(`${code}\nreturn { PACKS, FITS };`)(), real = (await import('../stickers/draw/packs.mjs')).PACKS;
+  PACKS.forEach((p, i) => p.stickers.forEach((s, j) => assert.equal(s.scene().svg(s.phrase, 'css', FITS[p.id][s.id]), real[i].stickers[j].scene().svg(s.phrase, 'css', FITS[p.id][s.id]), s.id)));
+});
 test('classes on <i> pick the icon and its look', async () => {
   const { renderTeqonElement } = await import('../packages/core/src/index.js');
   const el = (cls, attrs = {}) => ({ localName: 'i', classList: cls.split(' '), style: {}, hasAttribute: (n) => n in attrs, getAttribute: (n) => attrs[n] ?? null });

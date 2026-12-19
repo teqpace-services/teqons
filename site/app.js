@@ -170,8 +170,16 @@ const dataUrl = (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
 const stickerSvg = (s, t) => s.scene().svg(s.phrase, t, s.fit);
 function paintPack(el) {
   const key = stk.still ? 'still' : 'move'; if (el.dataset.drawn === key) return; el.dataset.drawn = key;
-  el.querySelectorAll('img').forEach((img) => { img.src = dataUrl(stickerSvg(stickers[+img.dataset.i], stk.still ? null : 'css')); });
+  el.querySelectorAll('img').forEach((img) => {
+    const s = stickers[+img.dataset.i], svg = () => dataUrl(stickerSvg(s, stk.still ? null : 'css'));
+    // Teq's glow is heavy to draw live, so the page uses ready-made moving pictures; without those files, draw them after all.
+    img.onerror = () => { img.onerror = null; img.src = svg(); };
+    previewIo.unobserve(img);
+    if (!stk.still) previewIo.observe(img); else img.src = svg();
+  });
 }
+// Moving pictures load one by one as they come near the screen, to save mobile data.
+const previewIo = new IntersectionObserver((es) => { for (const { isIntersecting, target } of es) if (isIntersecting) { previewIo.unobserve(target); target.src = `${FILES}/preview/${stickers[+target.dataset.i].id}.webp`; } }, { rootMargin: '250px 0px' });
 const packIo = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting) { stk.near.add(e.target); paintPack(e.target); } else stk.near.delete(e.target); } }, { rootMargin: '300px 0px' });
 function stickerView() {
   $('#packs').innerHTML = PACKS.map((p) => `<a class="pack" href="#pack-${p.id}"><img alt="" src="${dataUrl(p.tray.svg(p.name, null, [.9, 25, 12]))}"><span><b>${p.name}</b><small>${p.stickers.length} stickers</small></span></a>`).join('');

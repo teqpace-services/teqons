@@ -7,7 +7,7 @@ npm run build
 remote=$(git remote get-url origin)
 tmp=$(mktemp -d)
 cp dist/site/index.html "$tmp/"
-mkdir "$tmp/stickers" && cp dist/stickers/*.zip "$tmp/stickers/"
+mkdir "$tmp/stickers" && cp dist/stickers/*.zip "$tmp/stickers/" && cp -R dist/stickers/preview "$tmp/stickers/"
 # Own address: point its DNS at teqpace-services.github.io first, then put the name in site/CNAME.
 [ -f site/CNAME ] && cp site/CNAME "$tmp/"
 touch "$tmp/.nojekyll"
