@@ -1,34 +1,16 @@
-// Build every Teqons output from the master SVGs in /icons.
-// Masters: 24x24, stroke-based. Root stroke = primary; <g stroke="ACCENT"> = secondary layer.
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync } from 'node:fs';
+// Build every Teqons output from the drawings in /icons/draw.
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderTeqon, STYLES } from '../packages/core/src/render.js';
+import { loadDrawings } from './drawings.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MASTER_PRIMARY = /#023047/gi;
-const MASTER_ACCENT = /#FB8500/gi;
-
 const pascal = (s) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
 const camel = (s) => { const p = pascal(s); return p[0].toLowerCase() + p.slice(1); };
 const write = (rel, text) => { const p = join(root, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, text); };
 
-function tokenise(svg, file) {
-  const m = svg.match(/<svg[^>]*>([\s\S]*)<\/svg>/);
-  if (!m) throw new Error(`${file}: no <svg> root`);
-  const inner = m[1]
-    .replace(/stroke-width="([\d.]+)"/g, 'stroke-width="{W:$1}"')
-    .replace(MASTER_ACCENT, '{S}')
-    .replace(MASTER_PRIMARY, '{P}')
-    .trim();
-  const left = inner.replace(/\{[PSW][^}]*\}/g, '');
-  if (/#[0-9a-f]{3,6}\b/i.test(left)) throw new Error(`${file}: unexpected hard-coded colour`);
-  return inner;
-}
-
-const names = readdirSync(join(root, 'icons')).filter((f) => f.endsWith('.svg')).sort();
-const icons = {};
-for (const f of names) icons[f.slice(0, -4)] = tokenise(readFileSync(join(root, 'icons', f), 'utf8'), f);
+const { icons } = await loadDrawings();
 const list = Object.keys(icons);
 
 // Sections: icons/categories.json lists every icon under exactly one section.
@@ -36,7 +18,7 @@ const categories = JSON.parse(readFileSync(join(root, 'icons/categories.json'), 
 const placed = new Map();
 for (const [cat, members] of Object.entries(categories))
   for (const n of members) {
-    if (!icons[n]) throw new Error(`categories.json: "${n}" (${cat}) has no master SVG`);
+    if (!icons[n]) throw new Error(`categories.json: "${n}" (${cat}) has no drawing`);
     if (placed.has(n)) throw new Error(`categories.json: "${n}" is in both ${placed.get(n)} and ${cat}`);
     placed.set(n, cat);
   }
@@ -50,11 +32,11 @@ write('packages/core/src/icons.js', `export const icons = ${JSON.stringify(icons
 // 2. Static SVGs per style + sprite
 rmSync(join(root, 'dist/svg'), { recursive: true, force: true });
 for (const style of STYLES) for (const tile of [false, true])
-  for (const n of list) write(`dist/svg/${style}${tile ? '-tile' : ''}/${n}.svg`, renderTeqon(icons[n], { style, tile }) + '\n');
+  for (const n of list) write(`dist/svg/${style}${tile ? '-tile' : ''}/${n}.svg`, renderTeqon(icons[n], { style, tile, id: `tq-${n}-${style}${tile ? '-tile' : ''}` }) + '\n');
 const symbols = list.map((n) => {
-  const body = renderTeqon(icons[n], { style: 'line', primary: 'currentColor', secondary: 'var(--teqon-secondary, currentColor)' })
+  const body = renderTeqon(icons[n], { style: 'line', primary: 'currentColor', secondary: 'var(--teqon-secondary, currentColor)', id: `tqs-${n}` })
     .replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-  return `<symbol id="teqon-${n}" viewBox="0 0 24 24">${body}</symbol>`;
+  return `<symbol id="teqon-${n}" viewBox="-1 -1 26 26">${body}</symbol>`;
 });
 write('dist/teqons-sprite.svg', `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">${symbols.join('')}</svg>\n`);
 
@@ -66,11 +48,15 @@ write('packages/react/src/generated.js', `import { make } from './make.js';\n${r
 write('packages/react/src/generated.d.ts',
   `import type { TeqonComponent } from './make';\n` + list.map((n) => `export declare const ${pascal(n)}Teqon: TeqonComponent;`).join('\n') + '\n');
 
-// 4. Flutter: raw markup map + typed names
-const dartEsc = (s) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\$/g, '\\$');
+// 4. Flutter: the same drawings as typed constants
+const dartStr = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\$/g, '\\$')}'`;
+// flutter_svg fades a path's fill and stroke separately, which shows the overlap; fading a group avoids that.
+const fadeGroups = (m) => m.replace(/<path ([^>]*?)opacity="([\d.]+)" ([^>]*)\/>/g, (all, x, a, y) => (/-$/.test(x) ? all : `<g opacity="${a}"><path ${x}${y}/></g>`));
+const dartIcon = (d) => `_D(${[d.b, d.i, d.o].map((x) => dartStr(fadeGroups(x))).join(', ')}${['l', 'lo', 'li', 'c', 'lc'].filter((k) => d[k] !== undefined).map((k) => `, ${k}: ${dartStr(d[k])}`).join('')}` +
+  `${['w', 'a'].filter((k) => d[k]).map((k) => `, ${k}: ${d[k]}`).join('')}${['m', 'k', 't', 'g'].filter((k) => d[k]).map((k) => `, ${k}: true`).join('')}${d.f ? `, f: [${d.f.join(', ')}]` : ''})`;
 write('packages/flutter/lib/src/icons.g.dart',
   `// GENERATED by scripts/build.mjs — do not edit.\n// ignore_for_file: constant_identifier_names\npart of '../teqons.dart';\n\n` +
-  `const Map<String, String> _teqonMarkup = {\n${list.map((n) => `  '${n}': '${dartEsc(icons[n])}',`).join('\n')}\n};\n\n` +
+  `const Map<String, _D> _teqonData = {\n${list.map((n) => `  '${n}': ${dartIcon(icons[n])},`).join('\n')}\n};\n\n` +
   `/// All ${list.length} Teqons, as typed names.\nabstract final class Teqons {\n${list.map((n) => `  static const ${camel(n).replace(/^(new|switch|default|in|is)$/, '$1Icon')} = '${n}';`).join('\n')}\n}\n`);
 
 // 5. Catalogue for the site

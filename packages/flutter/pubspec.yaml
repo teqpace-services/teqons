@@ -1,6 +1,6 @@
 name: teqons
-description: Open-source duotone icons by Teqpace, with duotone, mono, badge and soft-3D styles, any two colours, three weights and round or sharp corners.
-version: 0.1.0
+description: 982 open-source icons by Teqpace in 7 styles (line, mono, solid, duo, aurora, frost, gel 3D), any two colours, three weights and round or sharp corners.
+version: 0.3.0
 homepage: https://github.com/teqpace-services/teqons
 environment:
   sdk: ">=3.6.0 <4.0.0"
@@ -9,3 +9,6 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_svg: ^2.0.10
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

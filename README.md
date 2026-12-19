@@ -1,14 +1,20 @@
 # Teqons
 
-**Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 982 icons in 30 sections (media, arrows, money with the naira sign, messages, devices and more), with two colours you choose, three styles (each with an optional tile), three weights and round or sharp corners, all from one source and on every platform.
+**Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 982 original icons in 30 sections (media, arrows, money with the naira sign, messages, devices and more), in seven styles, with two colours you choose, three weights, round or sharp corners and an optional tile, all from one drawing and on every platform.
 
-| Style | What it is |
-|---|---|
-| `line` (default) | Two-colour outline: primary line with a secondary accent (default: Teqpace navy `#011B33` and red `#BC2229`) |
-| `mono` | Single colour line, ideal with `currentColor` |
-| `soft3d` | The icon itself as a soft, clay-like 3D object in the secondary colour family |
+| Style | Short | What it is |
+|---|---|---|
+| `line` (default) | `l` | Two-colour outline: primary line with a secondary accent (default: Teqpace navy `#011B33` and red `#BC2229`) |
+| `mono` | `m` | One-colour outline, ideal with `currentColor` |
+| `solid` | `s` | Filled, with a coloured accent |
+| `duo` | `d` | Soft tinted body with a coloured accent |
+| `aurora` | `a` | Filled with a three-colour gradient made from your secondary colour |
+| `frost` | `f` | Frosted glass over a coloured disc |
+| `gel` | `g` | Glossy 3D |
 
-Add `tile` to any style to put it on a rounded tile (`soft3d` + `tile` gives a dark glass app-style tile). The 0.1 names still work: `duotone` means `line`, and `badge` means `line` + `tile`.
+Add `tile` to any style to put it on a rounded tile: a soft tint for most styles, the full gradient for `aurora`, dark glass for `gel`.
+
+Names from earlier versions still work: `soft3d` and `3d` mean `gel`, `duotone` means `line`, and `badge` means `line` + `tile`.
 
 Options: see the long and short names under **Use it**.
 
@@ -23,7 +29,7 @@ Everything has two names, a long one and a short one. Use either; if you give bo
 | Flutter | `TeqIcon(…)` | `Ti(…)` |
 | JS function | `teqon()` | `ti()` |
 | icon name | `name` | `n` |
-| look | `variant`: `line` · `mono` · `soft3d` | `v`: (default) · `m` · `3d` |
+| look | `variant`: `line` · `mono` · `solid` · `duo` · `aurora` · `frost` · `gel` | `v`: `l` · `m` · `s` · `d` · `a` · `f` · `g` |
 | tile | `tile` | `t` |
 | size | `size` | `sz` |
 | colours | `primary`, `secondary` | `p`, `s` |
@@ -38,12 +44,12 @@ Everything has two names, a long one and a short one. Use either; if you give bo
   defineTeqonElement(); // turns on <teq> and <ti> for the whole page
 </script>
 <ti n="wallet"></ti>
-<ti n="wallet" v="3d" t sz="40"></ti>
-<teq name="wallet" variant="soft3d" tile size="40"></teq>
+<ti n="wallet" v="g" t sz="40"></ti>
+<teq name="wallet" variant="gel" tile size="40"></teq>
 
 <!-- or on the familiar <i> tag -->
-<i ti="wallet" v="3d" t></i>
-<i teq="wallet" variant="soft3d" tile></i>
+<i ti="wallet" v="g" t></i>
+<i teq="wallet" variant="gel" tile></i>
 <i class="ti ti-wallet"></i> <!-- class only, for editors that strip attributes -->
 ```
 Always close the tag: `<ti n="wallet"></ti>`, `<i ti="wallet"></i>`. Teqons only draws into an `<i>` marked with `ti`, `teq` or the `ti` class; every other `<i>` (italic text, other icon sets) is left alone. Browsers only register custom tags with a hyphen in the name, so `<teq>` and `<ti>` are drawn by a small page watcher instead: any `<teq>` or `<ti>` on the page, added later, or whose attributes change, is drawn automatically. For TypeScript JSX, add `/// <reference types="@teqons/core/tags" />`. The 0.1 tag `<teq-on>` still works.
@@ -55,16 +61,18 @@ el.innerHTML = ti('bank', { p: '#123524', s: '#3FA34D', w: 'b' });
 **React**
 ```jsx
 import { Ti, Teqon, WalletTeqon } from '@teqons/react';
-<Ti n="wallet" v="3d" t />
-<Teqon name="wallet" variant="soft3d" tile />
-<WalletTeqon variant="soft3d" tile size={32} secondary="#3FA34D" />
+<Ti n="wallet" v="g" t />
+<Teqon name="wallet" variant="gel" tile />
+<WalletTeqon variant="gel" tile size={32} secondary="#3FA34D" />
 ```
+With server rendering, use React 18 or later so the ids inside the icons match between server and browser.
 
 **Flutter**
 ```dart
-Ti(Teqons.wallet, v: TeqonStyle.soft3d, t: true, sz: 40)
-TeqIcon(Teqons.wallet, style: TeqonStyle.soft3d, tile: true, size: 40)
+Ti(Teqons.wallet, v: TeqonStyle.gel, t: true, sz: 40)
+TeqIcon(Teqons.wallet, style: TeqonStyle.gel, tile: true, size: 40)
 ```
+The soft shadows in `gel` and the blur in `frost` need Flutter 3.44 or later (`flutter_svg` 2.6). Older versions draw them crisp.
 
 **Plain files**: `dist/svg/<style>/<name>.svg` (and `<style>-tile/`) and a `dist/teqons-sprite.svg` that follows `currentColor`.
 
@@ -72,9 +80,9 @@ TeqIcon(Teqons.wallet, style: TeqonStyle.soft3d, tile: true, size: 40)
 
 | Platform | Package | Status |
 |---|---|---|
-| Web / JS / Web Component | `@teqons/core` (npm) | ✅ 0.1 |
-| React | `@teqons/react` (npm) | ✅ 0.1 |
-| Flutter | `teqons` (pub.dev) | ✅ 0.1 |
+| Web / JS / Web Component | `@teqons/core` (npm) | ✅ 0.3 |
+| React | `@teqons/react` (npm) | ✅ 0.3 |
+| Flutter | `teqons` (pub.dev) | ✅ 0.3 |
 | Vue, Svelte, Angular | `@teqons/vue` … | planned |
 | Android (Compose `ImageVector`) | Maven Central | planned |
 | iOS / macOS (custom SF Symbols, palette mode) | Swift Package | planned |
@@ -84,7 +92,8 @@ TeqIcon(Teqons.wallet, style: TeqonStyle.soft3d, tile: true, size: 40)
 
 ## Build
 ```
-npm run build   # icons → core data, static SVGs (4 styles), sprite, React, Flutter, website
+npm run build   # drawings → core data, static SVGs (7 styles, with and without a tile), sprite, React, Flutter, website
+npm test
 ```
 
 ## Requests

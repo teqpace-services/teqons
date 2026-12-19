@@ -5,12 +5,12 @@ export { icons, names, categories, renderTeqon, normalise, DEFAULTS, STYLES, WEI
 
 /** Render a Teqon by name to an SVG string. */
 export function teqon(name, options) {
-  const markup = icons[name];
-  if (!markup) throw new Error(`Unknown Teqon "${name}". See names for the full list.`);
-  return renderTeqon(markup, options);
+  const drawing = Object.hasOwn(icons, name) && icons[name];
+  if (!drawing) throw new Error(`Unknown Teqon "${name}". See names for the full list.`);
+  return renderTeqon(drawing, options);
 }
 
-/** Short alias: ti('wallet', { v: '3d', t: true }) */
+/** Short alias: ti('wallet', { v: 'g', t: true }) */
 export const ti = teqon;
 
 // Each attribute has a long and a short name. 'style-name' is the 0.1 spelling of 'variant'.
@@ -46,8 +46,8 @@ export function renderTeqonElement(el) {
 
 /**
  * Turns on the HTML tags, long and short:
- *   <teq name="wallet" variant="soft3d" tile size="40"></teq>   <i teq="wallet" variant="soft3d" tile></i>
- *   <ti n="wallet" v="3d" t sz="40"></ti>                        <i ti="wallet" v="3d" t></i>
+ *   <teq name="wallet" variant="gel" tile size="40"></teq>   <i teq="wallet" variant="gel" tile></i>
+ *   <ti n="wallet" v="g" t sz="40"></ti>                        <i ti="wallet" v="g" t></i>
  *   <i class="ti ti-wallet"></i>  (class only, for editors that strip attributes)
  * Browsers only register custom tags that contain a hyphen, so <teq> and <ti> are drawn by a page watcher:
  * every one on the page, added later, or whose attributes change, is drawn automatically.

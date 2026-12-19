@@ -1,7 +1,7 @@
 {
   "name": "@teqons/core",
-  "version": "0.1.0",
-  "description": "Teqons \u2014 open-source line, mono and soft 3D icons by Teqpace. Framework-free renderer, <teq>/<ti> tags and data.",
+  "version": "0.3.0",
+  "description": "Teqons — 982 open-source icons in 7 styles (line, mono, solid, duo, aurora, frost, gel 3D) by Teqpace. Framework-free renderer, <teq>/<ti> tags and data.",
   "type": "module",
   "main": "src/index.js",
   "exports": {
@@ -16,7 +16,8 @@
   "repository": "github:teqpace-services/teqons",
   "keywords": [
     "icons",
-    "duotone",
+    "gradient",
+    "glass",
     "svg",
     "web-component",
     "teqpace",

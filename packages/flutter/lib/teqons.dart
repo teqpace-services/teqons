@@ -1,5 +1,7 @@
-/// Teqons — open-source icons by Teqpace: line, mono and soft 3D, with an optional tile.
-library teqons;
+/// Teqons — 982 open-source icons by Teqpace in 7 styles: line, mono, solid, duo, aurora, frost and gel 3D.
+library;
+
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -7,23 +9,45 @@ import 'package:flutter_svg/flutter_svg.dart';
 part 'src/icons.g.dart';
 
 enum TeqonStyle {
+  /// Two-colour outline (the default).
   line,
+
+  /// One-colour outline.
   mono,
+
+  /// Filled, with a coloured accent.
+  solid,
+
+  /// Soft grey body with a coloured accent.
+  duo,
+
+  /// Filled with a three-colour gradient.
+  aurora,
+
+  /// Frosted glass over a coloured disc.
+  frost,
+
+  /// Glossy 3D.
+  gel,
+  @Deprecated('Use TeqonStyle.gel')
   soft3d,
-  @Deprecated('Use TeqonStyle.line') duotone,
-  @Deprecated('Use TeqonStyle.line with tile: true') badge,
+  @Deprecated('Use TeqonStyle.line')
+  duotone,
+  @Deprecated('Use TeqonStyle.line with tile: true')
+  badge,
 }
+
 enum TeqonCorners { round, sharp }
 
 /// `TeqIcon(Teqons.wallet)` (short: `Ti(Teqons.wallet)`) — line by default;
-/// `style: TeqonStyle.soft3d, tile: true` for a 3D app-style tile.
+/// `style: TeqonStyle.gel, tile: true` for a 3D app-style tile.
 class TeqIcon extends StatelessWidget {
   const TeqIcon(
     this.name, {
     super.key,
     this.size = 24,
-    this.primary = const Color(0xFF011B33),
-    this.secondary = const Color(0xFFBC2229),
+    this.primary = _navy,
+    this.secondary = _red,
     this.style = TeqonStyle.line,
     this.tile = false,
     this.weight = 2,
@@ -37,32 +61,33 @@ class TeqIcon extends StatelessWidget {
   final Color secondary;
   final TeqonStyle style;
   final bool tile;
-  final double weight; // 1.5 thin, 2 regular, 2.5 bold
+
+  /// 1.5 thin, 2 regular, 2.5 bold.
+  final double weight;
   final TeqonCorners corners;
   final String? semanticLabel;
 
-  static List<String> get names => _teqonMarkup.keys.toList(growable: false);
+  static List<String> get names => _teqonData.keys.toList(growable: false);
 
   @override
   Widget build(BuildContext context) {
-    final markup = _teqonMarkup[name];
-    if (markup == null) return SizedBox.square(dimension: size);
-    final svg = renderTeqon(markup,
+    if (!_teqonData.containsKey(name)) return SizedBox.square(dimension: size);
+    final svg = teqonSvg(name,
         primary: primary, secondary: secondary, style: style, tile: tile, weight: weight, corners: corners);
     return SvgPicture.string(svg,
         width: size, height: size, semanticsLabel: semanticLabel, excludeFromSemantics: semanticLabel == null);
   }
 }
 
-/// Short form of [TeqIcon]: `Ti(Teqons.wallet, v: TeqonStyle.soft3d, t: true, sz: 40)`.
+/// Short form of [TeqIcon]: `Ti(Teqons.wallet, v: TeqonStyle.gel, t: true, sz: 40)`.
 /// sz size · p primary · s secondary · v style · t tile · w weight · c corners · l label.
 class Ti extends TeqIcon {
   const Ti(
     super.name, {
     super.key,
     double sz = 24,
-    Color p = const Color(0xFF011B33),
-    Color s = const Color(0xFFBC2229),
+    Color p = _navy,
+    Color s = _red,
     TeqonStyle v = TeqonStyle.line,
     bool t = false,
     double w = 2,
@@ -75,67 +100,168 @@ class Ti extends TeqIcon {
 @Deprecated('Use TeqIcon, or the short Ti')
 typedef TeqonIcon = TeqIcon;
 
-String _hex(Color c) => '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
-String _mix(Color a, Color b, double t) => _hex(Color.lerp(a, b, t)!);
-const _white = Color(0xFFFFFFFF), _black = Color(0xFF000000);
-
-/// Closed shapes of the primary layer: the body a 3D style fills.
-String _bodies(String markup) {
-  final i = markup.indexOf('<g stroke="{S}">');
-  final primary = i < 0 ? markup : markup.substring(0, i);
-  return RegExp(r'<(rect|circle|ellipse)\b[^>]*/>|<path d="[^"]*[zZ]"[^>]*/>')
-      .allMatches(primary)
-      .map((m) => m[0]!)
-      .join()
-      .replaceAll(RegExp(r'\s(stroke|stroke-width|fill)="[^"]*"'), '');
+/// One drawing. The fields are explained at the top of packages/core/src/render.js.
+class _D {
+  const _D(this.b, this.i, this.o,
+      {this.l, this.lo, this.li, this.c, this.lc, this.w, this.a, this.m = false, this.k = false, this.t = false, this.g = false, this.f});
+  final String b, i, o;
+  final String? l, lo, li, c, lc;
+  final double? w, a;
+  final bool m, k, t, g;
+  final List<double>? f;
 }
 
-/// Same look as packages/core/src/render.js. flutter_svg has no SVG filters, so the soft 3D lighting
-/// is approximated with a shadow copy below and a thin highlight copy above.
-String renderTeqon(String markup,
-    {required Color primary,
-    required Color secondary,
+const _navy = Color(0xFF011B33), _red = Color(0xFFBC2229), _white = Color(0xFFFFFFFF), _black = Color(0xFF000000);
+const _strokeWidth = 1.75; // stroke width of the drawings at regular weight
+
+String _hex(Color c) => '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+String _mix(Color a, Color b, double t) => _hex(Color.lerp(a, b, t)!);
+
+List<double> _hsl(Color c) {
+  final r = c.r, g = c.g, b = c.b;
+  final x = math.max(r, math.max(g, b)), n = math.min(r, math.min(g, b)), d = x - n, l = (x + n) / 2;
+  if (d == 0) return [0, 0, l];
+  final h = x == r ? ((g - b) / d + 6) % 6 : (x == g ? (b - r) / d + 2 : (r - g) / d + 4);
+  return [h * 60, d / (1 - (2 * l - 1).abs()), l];
+}
+
+/// Moves a shade tuned for Teqpace navy or red to any other colour, by the same step in hue, saturation and lightness.
+String _tone(Color colour, Color base, int shade) {
+  final h = _hsl(colour), b = _hsl(base), s = _hsl(Color(0xFF000000 | shade));
+  final hue = (h[0] + s[0] - b[0]) % 360;
+  final sat = (h[1] * (s[1] / b[1])).clamp(0.0, 1.0), l = (s[2] + (h[2] - b[2]) * .4).clamp(0.0, 1.0);
+  int f(int n) {
+    final k = (n + hue / 30) % 12;
+    return (255 * (l - sat * math.min(l, 1 - l) * math.max(-1, math.min(math.min(k - 3, 9 - k), 1)))).round().clamp(0, 255);
+  }
+
+  return _hex(Color.fromARGB(255, f(0), f(8), f(4)));
+}
+
+String _n(num v) => v.toStringAsFixed(3).replaceFirst(RegExp(r'\.?0+$'), '');
+
+const _all = 'x="-1" y="-1" width="26" height="26"';
+const _diagonal = 'x1="4" y1="2" x2="20" y2="22"';
+
+/// The SVG of an icon. Same look as packages/core/src/render.js: change both together.
+/// Soft shadows and glass use SVG blur, which flutter_svg draws from 2.6 (Flutter 3.44); before that they are crisp.
+String teqonSvg(String name,
+    {Color primary = _navy,
+    Color secondary = _red,
     TeqonStyle style = TeqonStyle.line,
     bool tile = false,
     double weight = 2,
     TeqonCorners corners = TeqonCorners.round}) {
-  // ignore: deprecated_member_use_from_same_package
+  final d = _teqonData[name];
+  if (d == null) throw ArgumentError.value(name, 'name', 'Unknown Teqon');
+  // ignore_for_file: deprecated_member_use_from_same_package
   if (style == TeqonStyle.badge) tile = true;
-  // ignore: deprecated_member_use_from_same_package
   if (style == TeqonStyle.badge || style == TeqonStyle.duotone) style = TeqonStyle.line;
-  final cap = corners == TeqonCorners.sharp ? 'butt' : 'round';
-  final join = corners == TeqonCorners.sharp ? 'miter' : 'round';
-  String strokes(String p, String s, double w, [String extra = '']) {
-    final body = markup
-        .replaceAll('{P}', p)
-        .replaceAll('{S}', s)
-        .replaceAllMapped(RegExp(r'\{W:([\d.]+)\}'), (m) => (double.parse(m[1]!) * w / 2).toStringAsFixed(3));
-    return '<g fill="none" stroke="$p" stroke-width="$w" stroke-linecap="$cap" stroke-linejoin="$join"$extra>$body</g>';
-  }
+  if (style == TeqonStyle.soft3d) style = TeqonStyle.gel;
 
-  String lit(String inner, double w, String shadow) =>
-      '<g transform="translate(0 1)" opacity=".28">${strokes(shadow, shadow, w)}</g>$inner'
-      '<g transform="translate(-.3 -.4)" opacity=".45">${strokes('#ffffff', '#ffffff', w * .35)}</g>';
+  final k = (weight > 0 ? weight : 2) / 2;
+  final sharp = corners == TeqonCorners.sharp;
+  final ends = sharp ? 'stroke-linecap="square" stroke-linejoin="miter"' : 'stroke-linecap="round" stroke-linejoin="round"';
+  final P = _hex(primary), S = _hex(secondary);
+  String p(int shade) => _tone(primary, _navy, shade);
+  String s(int shade) => _tone(secondary, _red, shade);
 
-  String glyph;
-  if (style == TeqonStyle.soft3d) {
-    final w = weight * 1.4;
-    final body = tile ? '#ffffff' : _mix(secondary, _white, .75);
-    final line = tile ? '#ffffff' : _mix(secondary, _white, .15);
-    final accent = tile ? _mix(secondary, _white, .25) : _mix(secondary, _black, .12);
-    glyph = lit('<g fill="$body" fill-opacity="${tile ? .2 : 1}">${_bodies(markup)}</g>${strokes(line, accent, w)}', w,
-        _mix(secondary, _black, .55));
+  String grad(String id, List<(double, String, double)> stops, [String v = _diagonal]) =>
+      '<linearGradient id="$id" gradientUnits="userSpaceOnUse" $v>'
+      '${stops.map((x) => '<stop offset="${x.$1}" stop-color="${x.$2}" stop-opacity="${x.$3}"/>').join()}</linearGradient>';
+  // flutter_svg needs the black ground: without it the mask's outer edge is jagged.
+  String mask(String id, String inner) =>
+      '<mask id="$id" maskUnits="userSpaceOnUse" $_all><rect $_all fill="#000000"/>$inner</mask>';
+  String blur(String id, double sigma) => '<filter id="$id"><feGaussianBlur stdDeviation="$sigma"/></filter>';
+  String paint(String fill, String m) => '<rect $_all fill="$fill" mask="url(#$m)"/>';
+
+  String scaled(String m) => k == 1
+      ? m
+      : m.replaceAllMapped(RegExp(r'stroke-width="([\d.]+)"'), (x) => 'stroke-width="${_n(double.parse(x[1]!) * k)}"');
+  String ln(String m, String c, [double w = _strokeWidth]) => m.isEmpty
+      ? ''
+      : '<g fill="none" stroke="$c" stroke-width="${_n(w * k)}" $ends>'
+          '${scaled(m).replaceAll(RegExp(r'data-solid="\d"'), 'fill="$c"')}</g>';
+  final aw = d.a ?? (d.t ? d.w ?? 2.1 : _strokeWidth);
+  String shape(String c, double w) => d.w != null
+      ? '<path d="${d.l}" fill="none" stroke="$c" stroke-width="${_n(d.w! * k + w - _strokeWidth)}" $ends/>'
+      : '<path d="${d.b}" fill="$c" stroke="$c" stroke-width="${_n(w)}" stroke-linejoin="${sharp ? 'miter' : 'round'}"/>';
+  final cut = d.c ?? '';
+  String body([String extra = '']) => mask('m', shape('#ffffff', _strokeWidth) + cut + extra);
+  String outer(String c) => ln(d.o, c, aw);
+  String inner([String c = '#ffffff']) => d.m && d.i.isNotEmpty ? '<g mask="url(#m)">${ln(d.i, c)}</g>' : ln(d.i, c);
+  String stack(String under, String over, String top) => d.k ? over + under + top : under + top + over;
+  // A soft shadow is a blurred copy underneath.
+  String shadow(String art, double dy, double opacity, String filter) =>
+      '<g opacity="$opacity"><g transform="translate(0 $dy)"><g filter="url(#$filter)">$art</g></g></g>';
+
+  var defs = '', art = '';
+  final aurora = [(0.0, s(0xFF4D5E), 1.0), (.5, s(0x8B5CF6), 1.0), (1.0, s(0x22B8FF), 1.0)];
+  final accent = tile ? [(0.0, p(0xE3EEFA), 1.0), (1.0, p(0x8FB4DC), 1.0)] : null;
+  if (style == TeqonStyle.line || style == TeqonStyle.mono) {
+    final ac = style == TeqonStyle.mono ? P : S, cuts = d.m && cut.isNotEmpty;
+    final main = '<path d="${d.l ?? d.b}" fill="none" stroke="$P" stroke-width="${_n(_strokeWidth * k)}" $ends${cuts ? ' mask="url(#m)"' : ''}/>';
+    final acc = ln((d.lo ?? d.o).replaceAll('data-solid="1"', ''), ac), det = ln(d.li ?? d.i, ac);
+    if (cuts) defs = mask('m', '<rect $_all fill="#ffffff"/>${d.lc ?? cut}');
+    final inside = cuts && det.isNotEmpty ? '<g mask="url(#m)">$det</g>' : det;
+    art = d.k ? acc + main + det : main + inside + acc;
+  } else if (style == TeqonStyle.solid) {
+    defs = body();
+    art = stack(paint(P, 'm'), outer(S), inner());
+  } else if (style == TeqonStyle.duo) {
+    defs = body();
+    art = stack(paint(p(0xC9D3E0), 'm'), outer(S), inner(S));
+  } else if (style == TeqonStyle.aurora) {
+    final u = tile ? '#ffffff' : 'url(#g)';
+    defs = body(d.t && !d.g ? ln(d.o, '#000000', aw + (d.w != null ? 1.5 : .8)) : '') + (tile ? '' : grad('g', aurora));
+    art = stack(paint(u, 'm'), outer(u), inner(tile ? s(0x8B5CF6) : '#ffffff'));
+  } else if (style == TeqonStyle.frost) {
+    final deep = p(0x2E5C92), warm = grad('b', [(0, s(0xFF6B74), 1), (1, S, 1)]);
+    if (d.t) {
+      defs = body() + mask('r', '<rect $_all fill="#ffffff"/>${shape('#000000', _strokeWidth - .55)}') + warm +
+          grad('g', [(0, p(0xA9C8EA), .8), (1, deep, .88)]) + grad('h', [(0, '#ffffff', .85), (1, '#ffffff', .1)]);
+      art = '<g mask="url(#m)"><rect $_all fill="url(#g)"/>${paint('url(#h)', 'r')}</g><g opacity=".88">${outer('url(#b)')}</g>';
+    } else {
+      final f = d.f ?? const [17.2, 7.0, 5.9], acc = outer(deep);
+      final disc = '<circle cx="${f[0]}" cy="${f[1]}" r="${f[2]}" fill="url(#b)"/>';
+      defs = body() + mask('e', shape('#ffffff', _strokeWidth) + cut + shape('#000000', _strokeWidth - 1.1)) + warm +
+          grad('g', [(0, p(0x8FB4DC), .62), (1, deep, .78)]) + grad('w', [(0, '#ffffff', .9), (1, '#ffffff', .15)]) + blur('s', 1.5);
+      art = '$disc${d.k ? acc : ''}<g mask="url(#m)"><rect $_all fill="${p(0xEAF1F9)}"/><g filter="url(#s)">$disc</g>'
+          '<rect $_all fill="url(#g)"/></g>${paint('url(#w)', 'e')}${inner()}${d.k ? '' : acc}';
+    }
+  } else if (d.t) {
+    // gel, thin sign
+    final q = d.w != null ? 1.25 : 1.0, ow = d.w != null ? aw : 2.3, dark = p(0x0B1526);
+    defs = body() + grad('g', [(0, s(0xFF6570), 1), (.5, s(0xE5303B), 1), (1, s(0xB3141F), 1)]) +
+        grad('n', accent ?? [(0, p(0x3F74AE), 1), (1, p(0x0B2C50), 1)]) + blur('s', .6) + blur('b', .28);
+    art = '${shadow(shape(dark, _strokeWidth), .7, .35, 's')}${paint('url(#g)', 'm')}'
+        '<g mask="url(#m)"><g filter="url(#b)"><g transform="translate(${_n(-.45 * q)} ${_n(-.45 * q)})">'
+        '<path d="${d.l}" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="${_n(.7 * q * k)}" $ends/></g></g></g>'
+        '${shadow(ln(d.o, dark, ow), .7, .35, 's')}${ln(d.o, 'url(#n)', ow)}'
+        '<g opacity=".5"><g transform="translate(${d.w != null ? -.4 : 0} -.5)"><g filter="url(#b)">${ln(d.o, '#ffffff', .5 * q)}</g></g></g>';
   } else {
-    glyph = strokes(_hex(primary), style == TeqonStyle.mono ? _hex(primary) : _hex(secondary), weight);
+    // gel
+    String edge(String c, double w, String at) =>
+        '<g filter="url(#b)"><g transform="translate($at)"><path d="${d.b}" fill="none" stroke="$c" stroke-width="$w" stroke-linejoin="round"/></g></g>';
+    final acc = outer('url(#n)'), dark = s(0x7A0B14);
+    defs = body() + grad('g', [(0, s(0xFF9297), 1), (.45, s(0xE5303B), 1), (1, s(0xA3121D), 1)]) +
+        grad('n', accent ?? [(0, p(0x5E8FC4), 1), (1, p(0x0B2C50), 1)]) +
+        grad('h', [(0, '#ffffff', .8), (1, '#ffffff', 0)], 'x1="12" y1="3" x2="12" y2="14"') +
+        blur('b', .65) + blur('s', 1) + blur('d', .35) + (cut.isEmpty ? '' : mask('k', '<rect $_all fill="#ffffff"/>$cut'));
+    art = '${d.k ? acc : ''}<g${cut.isEmpty ? '' : ' mask="url(#k)"'}>${shadow(shape(s(0xA3121D), _strokeWidth), 1.2, .38, 's')}${paint('url(#g)', 'm')}</g>'
+        '<g mask="url(#m)"><g opacity=".533">${edge(dark, 2.6, '-.3 -.8')}</g>${edge('url(#h)', 2.4, '.3 .7')}</g>'
+        '${d.i.isEmpty ? '' : shadow(inner(dark), .5, .55, 'd') + inner()}${d.k ? '' : acc}';
   }
 
   const open = '<svg xmlns="http://www.w3.org/2000/svg" viewBox=';
-  if (!tile) return '$open"0 0 24 24">$glyph</svg>';
-  final r = corners == TeqonCorners.sharp ? 7 : 10;
-  final back = style == TeqonStyle.soft3d
-      ? '<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${_mix(primary, _white, .18)}"/>'
-          '<stop offset="1" stop-color="${_mix(primary, _black, .25)}"/></linearGradient></defs>'
-          '<rect width="32" height="32" rx="$r" fill="url(#t)"/><rect x=".75" y=".75" width="30.5" height="14" rx="${r - 1}" fill="#fff" fill-opacity=".08"/>'
-      : '<rect width="32" height="32" rx="$r" fill="${_mix(secondary, _white, .86)}"/>';
-  return '$open"0 0 32 32">$back<g transform="translate(5 5) scale(0.9167)">$glyph</g></svg>';
+  if (!tile) return '$open"-1 -1 26 26"><defs>$defs</defs>$art</svg>';
+  final rx = sharp ? 7 : 10, back = '<rect width="32" height="32" rx="$rx" fill="';
+  const corner = 'x1="2" y1="0" x2="30" y2="32"';
+  final sheen = '<rect x=".75" y=".75" width="30.5" height="14" rx="${rx - 1}" fill="#ffffff" fill-opacity=".1"/>';
+  var ground = '$back${_mix(secondary, _white, .86)}"/>';
+  if (style == TeqonStyle.aurora || style == TeqonStyle.gel) {
+    defs += grad('t', style == TeqonStyle.aurora ? aurora : [(0, _mix(primary, _white, .18), 1), (1, _mix(primary, _black, .25), 1)], corner);
+    ground = '${back}url(#t)"/>$sheen';
+  }
+  return '$open"0 0 32 32"><defs>$defs</defs>$ground<g transform="translate(5 5) scale(.9167)">$art</g></svg>';
 }

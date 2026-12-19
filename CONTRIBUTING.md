@@ -3,17 +3,25 @@
 ## Requesting an icon
 Open an **Icon request** issue, or 👍 an existing one. Each month we draw the most-voted requests and release them together.
 
-## Drawing an icon (master rules)
-Every style, weight and corner option is generated from one master SVG, so masters must follow these rules:
+## Drawing an icon
+Every style, weight and corner option is generated from one drawing. Drawings live in `icons/draw/`, one file per section, and shared shapes (file, folder, bell, shield, badges…) in `icons/draw/parts.mjs`.
 
-- 24 × 24 canvas, `viewBox="0 0 24 24"`, about 2px padding.
-- **Strokes only** with `stroke-width="2"`, `stroke-linecap="round"`, `stroke-linejoin="round"`, `fill="none"` on the root.
-- Root stroke colour `#023047` is the **primary** layer.
-- Wrap the accent parts in `<g stroke="#FB8500">…</g>`. That's the **secondary** layer. Keep it to the one or two details that carry the meaning.
-- Small solid dots may use `fill="#023047"`. Don't add any other colours, gradients, masks or text.
-- Use lowercase kebab-case file names: `pos-terminal.svg`.
-- Add the name to its section in `icons/categories.json`. Every icon belongs to exactly one section.
-- Shared marks: `-add`, `-remove`, `-tick`, `-search`, `-time` sit as a small accent badge at the bottom right, with the base shape cut back around it; `-off` is an accent slash with the shape broken where it crosses; `-circle` and `-square` put the glyph inside a circle (r 9) or a rounded square (3,3 18×18, r 4).
-- Check your drawing: `node scripts/sheet.mjs out.png name1 name2` renders a contact sheet.
+```js
+// icons/draw/weather.mjs
+drop: [DROP, p('M8 14.200C8 16.300 9.300 17.800 11.400 18.100'), ''],
+//     body  inner details                                      outer parts
+```
 
-Run `npm run build`. The build fails if a master uses an unexpected colour.
+- **Body**: the main closed shape, one path. **Inner details**: marks on the body (accent colour in Line, white when filled). **Outer parts**: accent parts outside the body.
+- 24 × 24 canvas with about 2px of padding, lines 1.75 wide. No colours: the styles add them.
+- Draw it yourself. Never trace or copy another icon set, and no company logos.
+- Keep one accent idea per icon, soft full corners, curved ticks and arrowheads. Plain signs get a circle or square only if the name says so.
+- Shared marks: `badge(drawing, 'add')` puts a small mark at the bottom right with a gap around it (`add`, `remove`, `tick`, `search`, `time`…); `slash(drawing)` makes the `-off` version.
+- Open signs with no body (arrows, letters) use `sign(main, accent)`.
+- The fourth item holds optional hints such as `f`, the place of the Frost disc. They are listed at the top of `packages/core/src/render.js`.
+- Use lowercase kebab-case names: `pos-terminal`. Add the name to `GROUPS` in its file and to its section in `icons/categories.json`.
+- Check your drawing: `node scripts/sheet.mjs out.png name1 name2` draws it in all seven styles (needs `rsvg-convert`).
+
+Then run `npm run build` and `npm test`. The build fails on a hard-coded colour, a broken number, a repeated name or an icon with no section.
+
+`packages/core/src/render.js` and `packages/flutter/lib/teqons.dart` draw the same styles. If you change one, change the other.

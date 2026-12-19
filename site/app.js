@@ -8,7 +8,7 @@ const catOf = {};
 for (const [c, ms] of Object.entries(cats)) for (const n of ms) catOf[n] = c;
 const $ = (s) => document.querySelector(s);
 const state = { primary: '#011B33', secondary: '#BC2229', style: 'line', tile: false, weight: 'regular', corners: 'round', canvas: 'light', q: '', cat: null, picked: null };
-const STYLE_LABEL = { line: 'Line', mono: 'Mono', soft3d: 'Soft 3D' };
+const STYLE_LABEL = { line: 'Line', mono: 'Mono', solid: 'Solid', duo: 'Duo', aurora: 'Aurora', frost: 'Frost', gel: 'Gel 3D' };
 
 const PRESETS = [
   ['Teqpace', '#011B33', '#BC2229'], ['Forest', '#123524', '#3FA34D'], ['Ocean', '#0B2545', '#13A8D6'],
@@ -19,12 +19,13 @@ function opts(extra = {}) {
   return { primary: state.primary, secondary: state.secondary, style: state.style, tile: state.tile, weight: state.weight, corners: state.corners, ...extra };
 }
 
-// Hero: a few large soft 3D tiles floating on the right.
+// Hero: a few large glass tiles floating on the right, one for each style.
+const HERO_STYLES = ['gel', 'line', 'frost', 'aurora', 'gel', 'solid', 'duo'];
 function stage() {
   const picks = [['wallet', 108, 18, 8, -6], ['naira-circle', 86, 58, 2, 5], ['chat', 74, 70, 58, -4], ['shield-tick', 92, 12, 60, 6],
     ['camera', 64, 44, 40, -3], ['heart', 58, 82, 30, 4], ['bell', 52, 4, 36, -5]];
   $('#stage').insertAdjacentHTML('beforeend', picks.filter(([n]) => icons[n]).map(([n, size, x, y, r], i) =>
-    `<div class="float" style="left:${x}%;top:${y}%;--r:${r}deg;--d:${(size / 40).toFixed(2)};width:${size}px;height:${size}px">${renderTeqon(icons[n], { style: i % 3 === 1 ? 'line' : 'soft3d', size: Math.round(size * 0.58) })}</div>`).join(''));
+    `<div class="float" style="left:${x}%;top:${y}%;--r:${r}deg;--d:${(size / 40).toFixed(2)};width:${size}px;height:${size}px">${renderTeqon(icons[n], { style: HERO_STYLES[i], size: Math.round(size * 0.62) })}</div>`).join(''));
   const st = $('#stage');
   addEventListener('pointermove', (e) => {
     const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
@@ -107,12 +108,12 @@ function detail() {
   $('#d-name').textContent = n;
   $('#d-cat').textContent = catOf[n];
   $('#d-big').innerHTML = renderTeqon(icons[n], opts({ size: 120 }));
-  $('#d-row').innerHTML = STYLES.map((s) => `<div>${renderTeqon(icons[n], opts({ style: s, size: 44 }))}<small>${STYLE_LABEL[s]}</small></div>`).join('');
+  $('#d-row').innerHTML = STYLES.map((s) => `<div>${renderTeqon(icons[n], opts({ style: s, size: 36 }))}<small>${STYLE_LABEL[s]}</small></div>`).join('');
   // Snippets leave out anything that is already the default, so they stay as short as possible.
   const D = { primary: '#011B33', secondary: '#BC2229' };
   const pc = state.primary.toUpperCase() !== D.primary ? state.primary : null;
   const sc = state.secondary.toUpperCase() !== D.secondary ? state.secondary : null;
-  const vShort = { line: null, mono: 'm', soft3d: '3d' }[state.style];
+  const vShort = state.style === 'line' ? null : state.style[0];
   const wShort = { thin: 't', regular: null, bold: 'b' }[state.weight];
   const attrs = (pairs) => pairs.filter(([, v]) => v !== null && v !== false).map(([k, v]) => (v === true ? ` ${k}` : ` ${k}="${v}"`)).join('');
   const short = attrs([['n', n], ['v', vShort], ['t', state.tile], ['p', pc], ['s', sc], ['w', wShort], ['c', state.corners === 'sharp' ? 's' : null]]);

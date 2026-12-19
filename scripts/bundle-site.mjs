@@ -4,7 +4,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const r = (p) => readFileSync(join(root, p), 'utf8');
-const render = r('packages/core/src/render.js');
+// The renderer gets its own scope, so its helper names can't clash with the page's.
+const render = `const { renderTeqon, STYLES } = (() => {\n${r('packages/core/src/render.js').replace(/^export /gm, '')}\nreturn { renderTeqon, STYLES };\n})();`;
 const app = r('site/app.js').replace(/^import .*render\.js';\n/m, '');
 let html = r('site/index.html')
   .replace('<script src="./icons.js"></script>', () => `<script>${r('site/icons.js')}</script>`)

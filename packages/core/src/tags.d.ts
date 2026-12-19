@@ -1,6 +1,6 @@
 // Types for the <teq> and <ti> tags and the <i ti> / <i teq> forms, so TypeScript accepts them in JSX:
 //   /// <reference types="@teqons/core/tags" />
-type TeqVariant = 'line' | 'mono' | 'soft3d' | '3d' | 'l' | 'm';
+type TeqVariant = 'line' | 'mono' | 'solid' | 'duo' | 'aurora' | 'frost' | 'gel' | 'l' | 'm' | 's' | 'd' | 'a' | 'f' | 'g' | '3d' | 'soft3d';
 type TeqWeight = 'thin' | 'regular' | 'bold' | 't' | 'r' | 'b' | number | `${number}`;
 type TeqCorners = 'round' | 'sharp' | 'r' | 's';
 export interface TeqTagAttributes {
@@ -18,7 +18,7 @@ export interface TeqTagAttributes {
 declare global {
   namespace JSX { interface IntrinsicElements { teq: TeqTagAttributes; ti: TeqTagAttributes; } }
 }
-/** Extra attributes on <i>: <i ti="wallet" v="3d" t></i> or <i teq="wallet" variant="soft3d" tile></i> */
+/** Extra attributes on <i>: <i ti="wallet" v="g" t></i> or <i teq="wallet" variant="gel" tile></i> */
 export interface TeqIAttributes {
   ti?: string; teq?: string;
   variant?: TeqVariant; v?: TeqVariant; tile?: boolean | ''; t?: boolean | '';
