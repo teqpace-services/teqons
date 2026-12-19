@@ -1,6 +1,6 @@
 # Teqons
 
-**Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 983 original icons in 30 sections (media, arrows, money with the naira sign, messages, devices and more), in ten styles, with two colours you choose, three weights, round or sharp corners and an optional tile, all from one drawing and on every platform.
+**Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 986 original icons in 30 sections (media, arrows, money with the naira sign, messages, devices and more), in ten styles, with two colours you choose, three weights, round or sharp corners and an optional tile, all from one drawing and on every platform.
 
 | Style | Short | What it is |
 |---|---|---|

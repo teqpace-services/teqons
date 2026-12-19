@@ -1,10 +1,11 @@
-import {p,dot,fillp,gap,soft,turn,ring,rev,arc,head,size,box,mirX,CIRCLE,SQUARE,HEX,CORNERS,badge,sign,shape,solid,cutShape,hole,sp4,DROPLET,PEN} from './parts.mjs';
+import {p,dot,fillp,gap,soft,turn,ring,rev,arc,head,size,box,mirX,CIRCLE,SQUARE,HEX,CORNERS,badge,slash,sign,shape,solid,cutShape,hole,sp4,DROPLET,PEN} from './parts.mjs';
 const T=d=>turn(d,45,12,12),R4=d=>turn(d,90,12,12);
 const DIA=soft([[12,2.400],[21.800,7.600],[12,12.800],[2.200,7.600]],[2.400,1.600,2.400,1.600]),LY=y=>`M3 ${y}L10.700 ${y+4.100}C11.600 ${y+4.600} 12.400 ${y+4.600} 13.300 ${y+4.100}L21 ${y}`,ly=[DIA,'',p(LY(12.400)),{f:[18.500,4.200,3.700]}];
 const A=[[2.600,2.600],[15,2.600],[15,9],[21.400,9],[21.400,21.400],[9,21.400],[9,15],[2.600,15]],UNI=soft(A,[3.400,3.400,1,3.400,3.400,3.400,1,3.400]),EL=[[2.600,2.600],[15,2.600],[15,6.600],[6.600,6.600],[6.600,15],[2.600,15]],ELL=soft(EL,[3.200,1.800,1.800,1.400,1.800,1.800]);
 const TRI=soft([[8.600,3],[8.600,21],[1.800,21]],[1.600,1.600,1.600]),AX='M12 2.600L12 4.600M12 11L12 13M12 19.400L12 21.400';
 const GL=p('M7 10C7.100 8.200 8.100 7.200 9.900 7.100');
 export const ICONS={
+ cursor:['M5.300 6.200C4.800 4.700 5.700 3.800 7.200 4.300L18.900 8.500C20.600 9.100 20.600 10.700 19 11.300L14.300 13.100C13.700 13.300 13.300 13.700 13.100 14.300L11.300 19C10.700 20.600 9.100 20.600 8.500 18.900Z','',p('M16.400 16.400L20.400 20.400'),{f:[18.500,15.500,3.800]}],
  'pen-tool':[T(soft([[8,6.400],[16,6.400],[18.800,13],[12,23.400],[5.200,13]],[1.600,1.600,2.600,1.600,2.600])),p(T('M12 20.600L12 14.600'+arc(12,12.700,1.700,90,450))),shape(T(box(7.600,.200,16.400,3.200,1.200))),{f:[19.500,14,3.500]}],
  pencil:[T(PEN),p(T('M12 9.200L12 14')),shape(T(box(8.800,-.600,15.200,2.800,1.300))),{f:[8,9,3.500]}],
  edit:[size(T(PEN),.880,11.600,10.400,11,13),p(size(T('M9.400 9.200L14.600 9.200'),.880,11.600,10.400,11,13)),p('M12.400 21.200h8.600'),{f:[7,7,3.700]}],
@@ -32,6 +33,7 @@ export const ICONS={
  gradient:[SQUARE,p('M7.400 16.400h9.200','stroke-width="2.800" ')+p('M7.400 12.200h9.200','stroke-width="1.900" ')+p('M7.400 8.400h9.200','stroke-width="1.100" '),''],transparency:[SQUARE,fillp([[8,8],[16,8],[12,12],[8,16],[16,16]].map(c=>box(c[0]-1.500,c[1]-1.500,c[0]+1.500,c[1]+1.500,.500)).join(''),.800),''],
  artboard:[box(6,6,18,18,2.800),'',p([0,90,180,270].map(a=>turn('M6 1.800L6 2.800M18 1.800L18 2.800',a,12,12)).join('')),{f:[17,8,3.600]}],focus:[ring(12,12,4.300),'',p(CORNERS),{f:[15.500,8.800,3]}],
  bezier:['','',p('M7 6.800h2.200M14.800 6.800h2.200')+shape(box(10.300,5.100,13.700,8.500,.900))+dot(3.600,6.800,3.200)+dot(20.400,6.800,3.200),{line:'M4 20.400C4.200 14.600 5.800 10.800 8.600 9.400M20 20.400C19.800 14.600 18.200 10.800 15.400 9.400',st:2.600,aw:1.750,thin:1}],
+ 'line-tool':[ring(5.600,18.400,2.700)+ring(18.400,5.600,2.700),'',p('M9.200 14.800L14.800 9.200'),{f:[14.500,16,3.800]}],
  'path-nodes':[box(2.400,15,9,21.600,2)+box(15,2.400,21.600,9,2),'',p('M12 18.300H14.200C17.200 18.300 18.300 17.200 18.300 14.200V12M12 5.700H9.800C6.800 5.700 5.700 6.800 5.700 9.800V12'),{f:[14.500,9,3.300]}],
  'flip-horizontal':[TRI,'',shape(mirX(TRI))+p(AX),{f:[4.500,12,3.300]}],'flip-vertical':[R4(TRI),'',shape(R4(mirX(TRI)))+p(R4(AX)),{f:[12,4.500,3.300]}],
  'rotate-shape':[box(2.800,9.600,14.400,21.200,3.600),'',p('M10.400 4.400C15.800 3.600 19.400 6.800 19.600 12'+head(19.600,13.600,90,.560)),{f:[13.500,11.500,3.700]}],
@@ -44,4 +46,5 @@ export const ICONS={
  drill:[soft([[7,3.400],[21.200,3.400],[21.200,10.400],[18.200,11.200],[18.800,21],[12.400,21],[12,11.200],[7,11.200]],[2,2.800,2,1.200,2.200,2.200,1.600,2]),p('M10.600 7.300h5'),p('M1.600 7.300h2.600','stroke-width="2.400" '),{f:[19.500,5,3.700]}],
 };
 export const TITLE='Design';
-export const GROUPS=[['Drawing',['pen-tool','pencil','edit','marker','eraser','ruler','scissors','magic-wand','color-picker','stamp','sticker']],['Paint and colour',['paint-brush','brush','paint-roller','paint-bucket','spray','palette','color-swatch','gradient','transparency','blend']],['Shapes and paths',['square','circle','triangle','hexagon','shapes','bezier','path-nodes','union','subtract','intersect','exclude','join','mask']],['Arrange',['layers','layer-add','layers-x','flip-horizontal','flip-vertical','rotate-shape','artboard','focus']],['Tools',['hammer','wrench','screwdriver','toolbox','tape-measure','level-tool','saw','drill']]];
+ICONS['mask-off']=slash([SQUARE,ICONS.mask[1],'']);
+export const GROUPS=[['Drawing',['cursor','pen-tool','pencil','edit','marker','eraser','ruler','scissors','magic-wand','color-picker','stamp','sticker']],['Paint and colour',['paint-brush','brush','paint-roller','paint-bucket','spray','palette','color-swatch','gradient','transparency','blend']],['Shapes and paths',['square','circle','triangle','hexagon','shapes','line-tool','bezier','path-nodes','union','subtract','intersect','exclude','join','mask','mask-off']],['Arrange',['layers','layer-add','layers-x','flip-horizontal','flip-vertical','rotate-shape','artboard','focus']],['Tools',['hammer','wrench','screwdriver','toolbox','tape-measure','level-tool','saw','drill']]];
