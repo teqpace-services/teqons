@@ -15,7 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..'), run = promisif
 const tmp = mkdtempSync(join(tmpdir(), 'teqmoji-')), chat = process.argv.includes('--chat');
 const FPS = 15, N = FPS * SECONDS, SAFE = [14, 498];
 const LIMIT = { still: 100e3, anim: 500e3, tray: 50e3, webm: 256e3 };
-const REDRAWN = { naija: 2, 'every-day': 2, hustle: 2 }; // raise a pack's number when its drawings change, or WhatsApp keeps the old ones
+const REDRAWN = { naija: 2, teqpace: 2, 'every-day': 2, hustle: 2 }; // raise a pack's number when its drawings change, or WhatsApp keeps the old ones
 const LICENCE = 'TeqMoji stickers by Teqpace. Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). https://github.com/teqpace-services/teqons\n';
 
 async function pool(items, fn) { const q = [...items]; await Promise.all(cpus().map(async () => { while (q.length) await fn(q.shift()); })); }
