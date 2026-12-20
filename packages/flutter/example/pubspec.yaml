@@ -1,12 +1,26 @@
 name: teqons_example
-description: Shows Teqons icons in a few styles.
+description: A playground for Teqons icons, and everyday app parts that use them.
 publish_to: none
+version: 1.0.0
 environment:
   sdk: ">=3.6.0 <4.0.0"
 dependencies:
   flutter:
     sdk: flutter
+  # In your own app, write `teqons: ^0.4.0` here. This example uses the copy in the folder above.
   teqons:
     path: ../
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
 flutter:
   uses-material-design: true
+  fonts:
+    - family: Bricolage
+      fonts:
+        - asset: fonts/bricolage.ttf
+    - family: PublicSans
+      fonts:
+        - asset: fonts/public_sans.ttf
+        - asset: fonts/public_sans_bold.ttf
+          weight: 700

@@ -1,6 +1,7 @@
 import { renderTeqon, STYLES, STYLE_SHORT } from '../packages/core/src/render.js';
 import { PACKS } from '../stickers/draw/packs.mjs';
 import { FITS } from '../stickers/draw/fits.mjs';
+import { examplesView } from './examples.js';
 
 const icons = window.TEQONS;
 const names = Object.keys(icons);
@@ -269,17 +270,24 @@ function bind() {
     download(`teqons-${state.style}${state.tile ? '-tile' : ''}-sprite.svg`, `<svg xmlns="http://www.w3.org/2000/svg">${sprite.join('')}</svg>`, 'image/svg+xml');
   };
 
-  document.querySelector('.tabs').onclick = (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
-    pill(document.querySelector('.tabs'));
-    const s = b.dataset.tab === 'stickers';
-    const show = s ? $('#stickers') : $('#icons-view'), hide = s ? $('#icons-view') : $('#stickers');
-    hide.hidden = true; show.hidden = false;
+  const VIEWS = { icons: $('#icons-view'), examples: $('#examples'), stickers: $('#stickers') };
+  const open = (tab) => {
+    document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x.dataset.tab === tab));
+    for (const [name, view] of Object.entries(VIEWS)) view.hidden = name !== tab;
+    const show = VIEWS[tab];
     show.classList.remove('enter'); void show.offsetWidth; show.classList.add('enter');
-    if (s) pick(null);
+    if (tab === 'examples') examplesView(show);
+    if (tab !== 'icons') pick(null);
     pills();
   };
+  document.querySelector('.tabs').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    open(b.dataset.tab);
+    try { history.replaceState(null, '', b.dataset.tab === 'icons' ? location.pathname + location.search : `#${b.dataset.tab}`); } catch {}
+  };
+  // A link such as …/#examples opens that tab and goes straight to it.
+  const follow = () => { const tab = location.hash.slice(1); if (tab !== 'icons' && Object.hasOwn(VIEWS, tab)) { open(tab); VIEWS[tab].scrollIntoView({ behavior: 'instant' }); } };
+  addEventListener('hashchange', follow); setTimeout(follow, 60);
   $('#stk-grid').onclick = async (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const s = stickers[+b.dataset.i];

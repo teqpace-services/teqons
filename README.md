@@ -1,6 +1,10 @@
+<img src="./brand/banner.gif" width="100%" alt="Teqons">
+
 # Teqons
 
 **Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 2,545 original icons in 53 sections (media, arrows, money with the naira sign, food, health, devices and more), in ten styles, with two colours you choose, three weights, round or sharp corners and an optional tile, all from one drawing and on every platform.
+
+**[See and search every icon](https://icons.teqpace.com)**
 
 | Style | Short | What it is |
 |---|---|---|
@@ -114,3 +118,7 @@ Can't find an icon? [Request one](../../issues/new?template=icon-request.yml). W
 
 ## Licence
 Code and icons are [MIT](LICENSE). The TeqMoji sticker art (in `stickers/`) is CC BY 4.0. The Bluetooth symbol in `bluetooth` is a trademark of the Bluetooth SIG, so follow their rules when you use it. `bluetooth-alt` is our own neutral version.
+
+## Logo
+
+The Teqons logo is in [`brand/`](brand): the full name, the T alone, the app icon, moving versions (`-moving`), and versions for dark pages and one colour. `node scripts/logo.mjs` draws them all again. The icons are free to use under MIT; please use the logo only to point to Teqons, not as your own.

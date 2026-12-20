@@ -1,8 +1,10 @@
+<img src="https://raw.githubusercontent.com/teqpace-services/teqons/main/brand/banner.gif" width="100%" alt="Teqons">
+
 # @teqons/core
 
 2,545 open-source icons by [Teqpace](https://teqpace.com) in 10 styles: line, mono, solid, duo, duo outline, sticker, sticker duo, aurora, frost and gel 3D.
 
-**[See every icon](https://teqpace-services.github.io/teqons/)** · [GitHub](https://github.com/teqpace-services/teqons)
+**[See every icon](https://icons.teqpace.com)** · [GitHub](https://github.com/teqpace-services/teqons)
 
 ```sh
 npm install @teqons/core

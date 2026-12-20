@@ -131,3 +131,12 @@ test('every path is complete, so strict readers such as Flutter can draw it', ()
 test('icon names start with a letter, so every language can use them', () => {
   for (const n of names) assert.match(n, /^[a-z][a-z0-9-]*$/);
 });
+
+test('the duo body never fades into a white page', () => {
+  const body = (primary) => [...teqon('airplane', { style: 'duo', primary }).matchAll(/fill="(#[0-9a-f]{6})"/gi)].map((m) => m[1].toUpperCase()).find((c) => c !== '#FFFFFF' && c !== '#000000');
+  assert.equal(body('#011B33'), '#C9D3E0'); // the tuned shade
+  for (const c of ['#5B3DF0', '#0B6E4F', '#0A4DA2', '#FFB020', '#EAF0F7', '#FFFFFF']) {
+    const hex = body(c), rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    assert.ok((Math.max(...rgb) + Math.min(...rgb)) / 510 < 0.84, `${c} gives ${hex}`);
+  }
+});

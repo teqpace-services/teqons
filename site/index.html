@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teqons — 2,545 open-source icons in 10 styles, by Teqpace</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F5F7FB">
 <meta name="claude:search" content="A light, futuristic gallery of open-source icons with a live customizer. Over 2,500 icons in 53 sections (media, arrows, money with the naira sign, messages, devices and more) in ten styles: line, mono, solid, duo, duo outline, sticker, two-colour sticker, aurora, frost and gel 3D, each with an optional tile. Pick two colours, a weight and corners, then copy code for web, React or Flutter. Also the TeqMoji sticker pack of Nigerian chat reactions.">
 <style>
   :root {
@@ -32,9 +35,8 @@
 
   /* Top nav */
   nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
-  .logo { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.3px; font-size:18px; }
-  .logo i { width:32px; height:32px; display:grid; place-items:center; border-radius:10px; color:#fff; font-style:normal; font-size:15px;
-    background:linear-gradient(135deg, #FF5A64, var(--red2) 55%, #6A1BB0); box-shadow:0 8px 20px rgba(224,49,59,.3), inset 0 1px 0 rgba(255,255,255,.45); }
+  .logo { display:block; line-height:0; } .logo svg { height:54px; margin:-6px 0 2px; width:auto; overflow:visible; } .logo svg + svg { display:none; }
+  .logo:hover .face { animation-duration:1.6s; }
   .tabs { display:flex; gap:4px; padding:4px; border:1px solid rgba(255,255,255,.9); background:var(--glass); border-radius:999px; backdrop-filter:blur(16px); box-shadow:var(--shadow); }
   .tabs button { border:0; background:transparent; color:var(--muted); font:inherit; font-weight:600; font-size:14px; padding:8px 18px; border-radius:999px; cursor:pointer; }
   .tabs button.on { color:#fff; background:var(--ink); box-shadow:0 6px 16px rgba(11,21,38,.25); }
@@ -158,6 +160,31 @@
   .stk button:hover { border-color:var(--ink); }
   .soon { margin-top:26px; padding:18px 20px; border-radius:20px; border:1px dashed var(--edge2); background:rgba(255,255,255,.5); color:var(--ink2); display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap; }
 
+  /* Examples: the live demo stands on the page's own light, its code beside it */
+  #examples .intro { margin:10px 0 8px; }
+  #examples h2 { font-size:36px; letter-spacing:-1.2px; margin:0 0 6px; }
+  #examples .intro p { color:var(--ink2); margin:0; max-width:620px; font-size:16.5px; }
+  .example { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); gap:40px; align-items:center; padding:44px 0; scroll-margin-top:10px; }
+  .example h3 { font-size:26px; letter-spacing:-.8px; margin:0 0 4px; }
+  .example .stage-side p { color:var(--ink2); margin:0; font-size:16px; }
+  .demo { position:relative; display:grid; place-items:center; min-height:380px; margin-top:8px; border-radius:40px; cursor:default;
+    background:radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0)); }
+  .finger { position:absolute; left:-17px; top:-17px; width:34px; height:34px; border-radius:50%; border:2px solid #fff; background:rgba(11,21,38,.16); box-shadow:0 4px 14px rgba(11,21,38,.2);
+    opacity:0; pointer-events:none; translate:150px 340px; transition:translate .65s var(--ease), scale .14s, opacity .4s, background .14s; }
+  .auto .finger { opacity:1; } .finger.down { scale:.78; background:rgba(11,21,38,.36); }
+  .code { border-radius:26px; background:#0B1526; color:#D6E0EC; overflow:hidden; box-shadow:0 30px 70px rgba(11,21,38,.22); }
+  .code header { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 12px 4px; }
+  .code button { border:0; background:transparent; color:#A9B7C9; font:inherit; font-size:14px; font-weight:600; padding:10px 14px; border-radius:12px; cursor:pointer; transition:background .25s, color .25s; }
+  .code button:hover { color:#fff; } .code button[aria-pressed=true] { color:#fff; background:rgba(255,255,255,.12); }
+  .code .copy { color:#fff; background:rgba(123,97,255,.55); } .code .copy:hover { background:rgba(123,97,255,.8); }
+  .code button:focus-visible, .code pre:focus-visible { outline:2px solid var(--sky); outline-offset:-2px; }
+  .code pre { border-radius:0; padding:12px 20px 22px; height:420px; overflow:auto; white-space:pre; word-break:normal; font-size:13px; line-height:1.65; tab-size:2; }
+  .code .c { color:#8396AD; } .code .s { color:#8BE0B4; } .code .t { color:#7CC7FF; } .code .k { color:#FF8FA6; } .code .n { color:#C4B5FF; } .code .d { color:#FFC98A; }
+  @media (max-width: 900px) {
+    .example { grid-template-columns:minmax(0, 1fr); gap:14px; padding:28px 0; }
+    .demo { min-height:360px; } .code pre { height:320px; }
+  }
+
   footer { color:var(--muted); font-size:13px; padding:40px 0 70px; text-align:center; }
   footer a { color:var(--red); }
 
@@ -167,6 +194,8 @@
   @media (max-width: 640px) {
     .wrap { padding:0 14px; }
     nav .gh { display:none; }
+    .tabs button { padding:8px 11px; font-size:13.5px; white-space:nowrap; }
+    .logo svg { display:none; } .logo svg + svg { display:block; height:46px; }
     .bar { position:static; }
     .group { flex-wrap:wrap; width:100%; }
     .group > label { width:66px; }
@@ -229,8 +258,8 @@
 <body>
 <div class="wrap">
   <nav>
-    <div class="logo"><i>✦</i> Teqons</div>
-    <div class="tabs" role="tablist"><button class="on" data-tab="icons" role="tab">Icons</button><button data-tab="stickers" role="tab">Chat stickers</button></div>
+    <a class="logo" href="./" aria-label="Teqons, home"><!--wordmark--><!--mark--></a>
+    <div class="tabs" role="tablist"><button class="on" data-tab="icons" role="tab">Icons</button><button data-tab="examples" role="tab">Examples</button><button data-tab="stickers" role="tab">Chat stickers</button></div>
     <a class="gh" href="https://github.com/teqpace-services/teqons" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
 
@@ -284,6 +313,11 @@
   </div>
 </div>
 
+<div id="examples" class="wrap" hidden>
+  <div class="intro"><h2>See them in action</h2><p>Real app parts made with Teqons. Every one is live, so tap it. Then copy the code for Flutter, React or the web.</p></div>
+  <div id="example-list"></div>
+</div>
+
 <div id="stickers" class="wrap" hidden>
   <div class="intro">
     <div><h2>TeqMoji</h2><p>Stickers for how we really talk, with Teq, our mascot. Every sticker comes still and moving. Free to use under CC BY 4.0.</p></div>
@@ -306,6 +340,7 @@
 </aside>
 
 <script src="./icons.js"></script>
+<script src="./example-code.js"></script>
 <script type="module" src="./app.js"></script>
 </body>
 </html>

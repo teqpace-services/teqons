@@ -25,7 +25,7 @@
     "url": "git+https://github.com/teqpace-services/teqons.git",
     "directory": "packages/react"
   },
-  "homepage": "https://teqpace-services.github.io/teqons/",
+  "homepage": "https://icons.teqpace.com",
   "bugs": "https://github.com/teqpace-services/teqons/issues",
   "author": "Teqpace Services Ltd.",
   "keywords": [

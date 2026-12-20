@@ -1,0 +1,5 @@
+build/
+pubspec.lock
+# Only for GitHub: the moving pictures (the guide links to them) and the tool that films them
+doc/*.gif
+example/tool/

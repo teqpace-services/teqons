@@ -74,11 +74,12 @@ function fromHsl([h, s, l]) {
 const clamp = (v) => Math.max(0, Math.min(1, v));
 // The styles are tuned in Teqpace navy and red. tone() moves a tuned shade to any other colour:
 // same step in hue, saturation and lightness, so the default colours give back exactly the tuned shade.
-function tone(colour, base, shade) {
+// 'lightest' stops a pale shade from fading into a white page.
+function tone(colour, base, shade, lightest = 1) {
   const c = hexToRgb(colour), b = toHsl(hexToRgb(base)), s = toHsl(hexToRgb(shade));
   if (!c) return s[2] >= b[2] ? mix(colour, '#ffffff', (s[2] - b[2]) / (1 - b[2])) : mix(colour, '#000000', 1 - s[2] / b[2]);
   const h = toHsl(c);
-  return fromHsl([h[0] + s[0] - b[0], clamp(h[1] * (s[1] / b[1])), clamp(s[2] + (h[2] - b[2]) * 0.4)]);
+  return fromHsl([h[0] + s[0] - b[0], clamp(h[1] * (s[1] / b[1])), Math.min(lightest, clamp(s[2] + (h[2] - b[2]) * 0.4))]);
 }
 
 // Sticker colours. 'n' is the outline colour (primary).
@@ -137,7 +138,7 @@ export function renderTeqon(d, options = {}) {
   } else if (style === 'solid') {
     defs = body(); art = stack(paint(P, id), outer(S), inner());
   } else if (style === 'duo') {
-    defs = body(); art = stack(paint(p('#C9D3E0'), id), outer(S), inner(S));
+    defs = body(); art = stack(paint(tone(P, DEFAULTS.primary, '#C9D3E0', 0.834), id), outer(S), inner(S));
   } else if (style === 'duo-outline' || style === 'sticker' || style === 'sticker-duo') {
     const [xb, xa, xi, xt, xm] = d.x || 'tohk', pick = (c) => PAL[c] || P, full = style === 'sticker';
     // grow (or shrink) every stroke in a piece of markup by g, whatever the weight

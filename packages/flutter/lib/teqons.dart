@@ -66,18 +66,34 @@ class TeqIcon extends StatelessWidget {
     this.semanticLabel,
   });
 
+  /// Which icon to draw, such as `Teqons.wallet` or the plain name `'wallet'`. A name that doesn't exist leaves an empty space.
   final String name;
+
+  /// Width and height. 24 if you leave it out.
   final double size;
+
+  /// The main colour. Dark navy if you leave it out, so choose a light one on dark backgrounds.
   final Color primary;
+
+  /// The second colour, for the small details. Red if you leave it out.
   final Color secondary;
+
+  /// Which of the ten looks to use. [TeqonStyle.line] if you leave it out.
   final TeqonStyle style;
+
+  /// Puts the icon on a rounded square, like an app icon.
   final bool tile;
 
   /// 1.5 thin, 2 regular, 2.5 bold.
   final double weight;
+
+  /// Round or sharp corners.
   final TeqonCorners corners;
+
+  /// Words a screen reader says for people who can't see the icon. Leave it out when text beside the icon already says it.
   final String? semanticLabel;
 
+  /// The plain name of every icon, useful for a search page.
   static List<String> get names => _teqonData.keys.toList(growable: false);
 
   @override
@@ -139,10 +155,11 @@ List<double> _hsl(Color c) {
 }
 
 /// Moves a shade tuned for Teqpace navy or red to any other colour, by the same step in hue, saturation and lightness.
-String _tone(Color colour, Color base, int shade) {
+/// [lightest] stops a pale shade from fading into a white page.
+String _tone(Color colour, Color base, int shade, [double lightest = 1]) {
   final h = _hsl(colour), b = _hsl(base), s = _hsl(Color(0xFF000000 | shade));
   final hue = (h[0] + s[0] - b[0]) % 360;
-  final sat = (h[1] * (s[1] / b[1])).clamp(0.0, 1.0), l = (s[2] + (h[2] - b[2]) * .4).clamp(0.0, 1.0);
+  final sat = (h[1] * (s[1] / b[1])).clamp(0.0, 1.0), l = (s[2] + (h[2] - b[2]) * .4).clamp(0.0, lightest);
   int f(int n) {
     final k = (n + hue / 30) % 12;
     return (255 * (l - sat * math.min(l, 1 - l) * math.max(-1, math.min(math.min(k - 3, 9 - k), 1)))).round().clamp(0, 255);
@@ -229,7 +246,7 @@ String teqonSvg(String name,
     art = stack(paint(P, 'm'), outer(S), inner());
   } else if (style == TeqonStyle.duo) {
     defs = body();
-    art = stack(paint(p(0xC9D3E0), 'm'), outer(S), inner(S));
+    art = stack(paint(_tone(primary, _navy, 0xC9D3E0, .834), 'm'), outer(S), inner(S));
   } else if (style == TeqonStyle.duoOutline || style == TeqonStyle.sticker || style == TeqonStyle.stickerDuo) {
     final full = style == TeqonStyle.sticker, tint = _tints[d.x[3]]!;
     String pick(String c) => _pal[c] ?? P;

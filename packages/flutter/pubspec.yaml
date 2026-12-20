@@ -1,7 +1,7 @@
 name: teqons
 description: 2,545 open-source icons by Teqpace in 10 styles, from a crisp line to stickers, frosted glass and glossy 3D. Any two colours, three weights, round or sharp corners.
-version: 0.4.0
-homepage: https://teqpace-services.github.io/teqons/
+version: 0.4.1
+homepage: https://icons.teqpace.com
 repository: https://github.com/teqpace-services/teqons
 issue_tracker: https://github.com/teqpace-services/teqons/issues
 topics:
@@ -9,6 +9,11 @@ topics:
   - svg
   - design
   - ui
+screenshots:
+  - description: Pick an icon and see it in all ten styles.
+    path: doc/playground.jpg
+  - description: The icons in an everyday app.
+    path: doc/everyday.jpg
 environment:
   sdk: ">=3.6.0 <4.0.0"
   flutter: ">=3.27.0"

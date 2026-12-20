@@ -1,0 +1,32 @@
+<style>
+  .switches { display: flex; gap: 22px; }
+  .switches button { position: relative; width: 84px; height: 84px; border: 0; border-radius: 28px; display: grid; place-items: center; background: #fff; cursor: pointer; box-shadow: 0 10px 28px #011b331f; transition: transform .2s; }
+  .switches button:active { transform: scale(.92); }
+  .switches .on .icon { animation: pop .55s cubic-bezier(.34, 1.6, .5, 1); }
+  .switches .on::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--colour); animation: ring .6s ease-out forwards; }
+  @keyframes pop { from { transform: scale(.4) rotate(-20deg); } }
+  @keyframes ring { to { transform: scale(1.5); opacity: 0; } }
+</style>
+
+<div class="switches">
+  <button style="--colour: #e8476a" aria-label="Like"><span class="icon"><ti n="heart" sz="46"></ti></span></button>
+  <button style="--colour: #f5a623" aria-label="Favourite"><span class="icon"><ti n="star" sz="46"></ti></span></button>
+  <button style="--colour: #6a4df5" aria-label="Remind me"><span class="icon"><ti n="bell" sz="46"></ti></span></button>
+</div>
+
+<script>
+  document.querySelectorAll('.switches button').forEach((button) => {
+    const icon = button.querySelector('ti'), colour = button.style.getPropertyValue('--colour').trim();
+
+    function set(on) {
+      button.classList.toggle('on', on);
+      button.setAttribute('aria-pressed', on);
+      icon.setAttribute('v', on ? 'gel' : 'mono'); // an outline when off, shiny when on
+      icon.setAttribute('p', on ? colour : '#0b1526');
+      icon.setAttribute('s', colour);
+    }
+
+    button.onclick = () => set(!button.classList.contains('on'));
+    set(false);
+  });
+</script>
