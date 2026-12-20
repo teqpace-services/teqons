@@ -23,7 +23,7 @@ export default function Order() {
         const done = i < passed;
         return (
           <div className={done ? 'stop done' : 'stop'} key={title}>
-            <span className="icon"><Icon variant={done ? 'aurora' : 'line'} tile size={52} primary="#6a4df5" secondary="#e8476a" /></span>
+            <span className="icon"><Icon variant={done ? 'aurora' : 'line'} tile size={52} primary="#6a4df5" secondary="#ff7a5c" /></span>
             <span><b>{title}</b><small>{note}</small></span>
             {i < 2 && <i className="line" />}
           </div>

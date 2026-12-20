@@ -6,7 +6,7 @@
 
 You add one package, write one short line, and an icon appears. You can change its style, its two colours, its size and its thickness without downloading any picture files.
 
-**[See and search every icon](https://icons.teqpace.com)**
+**[See and search every icon](https://teqons.teqpace.com)**
 
 <img src="https://raw.githubusercontent.com/teqpace-services/teqons/main/packages/flutter/doc/playground.gif" width="270" alt="The example app in action: choosing styles and colours for a wallet icon on a ring, then picking an airplane"> <img src="https://raw.githubusercontent.com/teqpace-services/teqons/main/packages/flutter/doc/everyday.gif" width="270" alt="The example app in action: adding food to a basket, paying, and watching the order move along its path">
 
@@ -53,7 +53,7 @@ TeqIcon(
 | `size` | How wide and tall the icon is | `24` |
 | `style` | Which of the 10 looks to use | `TeqonStyle.line` |
 | `primary` | The main colour | Dark navy |
-| `secondary` | The second colour, for the small details | Red |
+| `secondary` | The second colour, for the small details | Coral |
 | `weight` | How thick the lines are: `1.5` thin, `2` regular, `2.5` bold | `2` |
 | `corners` | `TeqonCorners.round` or `TeqonCorners.sharp` | Round |
 | `tile` | `true` puts the icon on a rounded square, like an app icon | `false` |
@@ -78,7 +78,7 @@ In the `sticker` style only the outline uses your main colour. The other colours
 
 ## Find the icon you want
 
-1. Search on the [icon page](https://icons.teqpace.com) and note the name, for example `arrow-right`.
+1. Search on the [icon page](https://teqons.teqpace.com) and note the name, for example `arrow-right`.
 2. In your code, write it after `Teqons.` with no dashes and a capital letter after each dash: `Teqons.arrowRight`.
 
 You can also type `Teqons.` in your editor and let it suggest names as you type.
@@ -163,7 +163,7 @@ Ti(Teqons.wallet, v: TeqonStyle.gel, sz: 48, p: Colors.indigo, s: Colors.orange)
 
 ## Try the example app
 
-This is the app in the moving pictures at the top. Smaller examples, with their code beside them, are on the [examples page](https://icons.teqpace.com/#examples).
+This is the app in the moving pictures at the top. Smaller examples, with their code beside them, are on the [examples page](https://teqons.teqpace.com/#examples).
 
 The example lets you pick any icon, change its look and copy the code for it. A second screen shows the icons inside a pretend food app.
 

@@ -3,7 +3,7 @@
  "name": "Hustle",
  "about": "Work, money and Monday.",
  "publisher": "Teqpace",
- "licence": "CC BY 4.0",
+ "licence": "https://github.com/teqpace-services/teqons/blob/main/stickers/LICENCE.md",
  "tray": "tray.svg",
  "stickers": [
   {

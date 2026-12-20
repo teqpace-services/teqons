@@ -22,10 +22,10 @@ const styleNames = {
 
 // The first pair is what you get when you choose no colours.
 const colourPairs = [
-  (Color(0xFF011B33), Color(0xFFBC2229)),
-  (Color(0xFF5B3DF0), Color(0xFFFF5C8A)),
+  (Color(0xFF011B33), Color(0xFFFF7A5C)),
+  (Color(0xFF5B3DF0), Color(0xFF22C1E8)),
   (Color(0xFF0B6E4F), Color(0xFFF5A623)),
-  (Color(0xFF0A4DA2), Color(0xFF22C1E8)),
+  (Color(0xFF0A4DA2), Color(0xFFFFB020)),
   (Color(0xFFB4371F), Color(0xFFFFB020)),
 ];
 
@@ -169,7 +169,7 @@ class _PlaygroundState extends State<Playground> {
           padding: const EdgeInsets.all(32),
           sliver: SliverToBoxAdapter(
             child: Column(children: [
-              const Ti(Teqons.search, v: TeqonStyle.frost, p: violet, s: pink, sz: 72),
+              const Ti(Teqons.search, v: TeqonStyle.frost, p: violet, s: coral, sz: 72),
               const SizedBox(height: 12),
               Text('Nothing called "$search" yet. Try a simpler word.', textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, color: quiet)),
             ]),

@@ -43,12 +43,12 @@ test('every icon has sticker colours that stand apart', () => {
   }
 });
 test('mono uses one colour', () => {
-  for (const n of names) assert.doesNotMatch(teqon(n, { style: 'mono' }), /#BC2229/i);
+  for (const n of names) assert.doesNotMatch(teqon(n, { style: 'mono' }), /#FF7A5C/i);
 });
-test('custom colours replace Teqpace navy and red in every style', () => {
+test('custom colours replace Teqpace navy and coral in every style', () => {
   for (const style of STYLES) for (const tile of [false, true]) {
     const s = teqon('wallet', { style, tile, p: '#123524', s: '#3FA34D' });
-    for (const c of ['#011B33', '#BC2229', '#FF4D5E', '#E5303B', '#2E5C92', '#C9D3E0', '#A3121D', '#DCE6F1']) assert.ok(!s.toUpperCase().includes(c), `${style}: ${c}`);
+    for (const c of ['#011B33', '#FF7A5C', '#FF6F55', '#FF7253', '#2E5C92', '#C9D3E0', '#DB4B2B', '#DCE6F1']) assert.ok(!s.toUpperCase().includes(c), `${style}: ${c}`);
   }
 });
 test('CSS colours work in every style', () => {

@@ -51,12 +51,12 @@ class _HomeState extends State<Home> {
           destinations: const [
             NavigationDestination(
               icon: Ti(Teqons.palette, v: TeqonStyle.mono, p: quiet),
-              selectedIcon: Ti(Teqons.palette, v: TeqonStyle.aurora, p: violet, s: pink),
+              selectedIcon: Ti(Teqons.palette, v: TeqonStyle.aurora, p: violet, s: coral),
               label: 'Playground',
             ),
             NavigationDestination(
               icon: Ti(Teqons.mobile, v: TeqonStyle.mono, p: quiet),
-              selectedIcon: Ti(Teqons.mobile, v: TeqonStyle.aurora, p: violet, s: pink),
+              selectedIcon: Ti(Teqons.mobile, v: TeqonStyle.aurora, p: violet, s: coral),
               label: 'In an app',
             ),
           ],

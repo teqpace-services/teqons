@@ -1,5 +1,7 @@
 # Contributing to Teqons
 
+Icons and code you add are shared under the [MIT licence](LICENSE). The [stickers](stickers/LICENCE.md) and the [logo](brand/LICENCE.md) have their own rules.
+
 ## Requesting an icon
 Open an **Icon request** issue, or 👍 an existing one. Each month we draw the most-voted requests and release them together.
 

@@ -2,7 +2,8 @@
 # Builds the site and publishes dist/site to the gh-pages branch (GitHub Pages).
 set -e
 cd "$(dirname "$0")/.."
-node scripts/stickers.mjs --chat
+# --quick: keep the sticker files already in dist/stickers, for when no sticker has changed.
+[ "$1" = --quick ] || node scripts/stickers.mjs --chat
 npm run build
 remote=$(git remote get-url origin)
 tmp=$(mktemp -d)

@@ -75,7 +75,7 @@ class _EverydayState extends State<Everyday> {
                     duration: const Duration(milliseconds: 250),
                     transitionBuilder: (child, a) => ScaleTransition(scale: a, child: child),
                     child: liked
-                        ? const Ti(Teqons.heart, key: ValueKey(true), v: TeqonStyle.gel, p: pink, s: violet, sz: 34)
+                        ? const Ti(Teqons.heart, key: ValueKey(true), v: TeqonStyle.gel, p: coral, s: violet, sz: 34)
                         : const Ti(Teqons.heart, key: ValueKey(false), v: TeqonStyle.mono, p: ink, sz: 34),
                   ),
                 ),
@@ -170,7 +170,7 @@ class Stop extends StatelessWidget {
                 opacity: a,
                 child: ScaleTransition(scale: a.drive(Tween(begin: .6, end: 1.0).chain(CurveTween(curve: Curves.easeOutBack))), child: child),
               ),
-              child: Ti(icon, key: ValueKey(done), t: true, v: done ? TeqonStyle.aurora : TeqonStyle.line, p: violet, s: pink, sz: 52),
+              child: Ti(icon, key: ValueKey(done), t: true, v: done ? TeqonStyle.aurora : TeqonStyle.line, p: violet, s: coral, sz: 52),
             ),
             if (!last)
               Expanded(
@@ -188,7 +188,7 @@ class Stop extends StatelessWidget {
                       child: const DecoratedBox(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.all(Radius.circular(2)),
-                          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [violet, pink]),
+                          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [violet, coral]),
                         ),
                       ),
                     ),

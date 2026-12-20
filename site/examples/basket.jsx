@@ -25,7 +25,7 @@ export default function Basket() {
       </div>
       {/* A new key makes the bump play again */}
       <div className={items ? 'basket bump' : 'basket'} key={items}>
-        <CartTeqon variant="gel" size={96} primary="#6a4df5" secondary="#e8476a" />
+        <CartTeqon variant="gel" size={96} primary="#6a4df5" secondary="#ff7a5c" />
         <span className="count">{items}</span>
       </div>
     </div>

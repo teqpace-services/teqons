@@ -11,7 +11,7 @@
 export const DEFAULTS = Object.freeze({
   size: 24,
   primary: '#011B33',   // Teqpace navy
-  secondary: '#BC2229', // Teqpace red
+  secondary: '#FF7A5C', // Teqpace coral
   style: 'line',        // line | mono | solid | duo | duo-outline | sticker | sticker-duo | aurora | frost | gel  (old names still work, see VALUES)
   tile: false,          // put the icon on a rounded tile
   weight: 'regular',    // thin | regular | bold, or a number (2 = regular)
@@ -72,14 +72,14 @@ function fromHsl([h, s, l]) {
   return toHex([f(0), f(8), f(4)]);
 }
 const clamp = (v) => Math.max(0, Math.min(1, v));
-// The styles are tuned in Teqpace navy and red. tone() moves a tuned shade to any other colour:
+// The styles are tuned in Teqpace navy and coral. tone() moves a tuned shade to any other colour:
 // same step in hue, saturation and lightness, so the default colours give back exactly the tuned shade.
-// 'lightest' stops a pale shade from fading into a white page.
-function tone(colour, base, shade, lightest = 1) {
+// 'lightest' stops a pale shade from fading into a white page. 'vivid' below 1 keeps calmer colours lively.
+function tone(colour, base, shade, lightest = 1, vivid = 1) {
   const c = hexToRgb(colour), b = toHsl(hexToRgb(base)), s = toHsl(hexToRgb(shade));
   if (!c) return s[2] >= b[2] ? mix(colour, '#ffffff', (s[2] - b[2]) / (1 - b[2])) : mix(colour, '#000000', 1 - s[2] / b[2]);
   const h = toHsl(c);
-  return fromHsl([h[0] + s[0] - b[0], clamp(h[1] * (s[1] / b[1])), Math.min(lightest, clamp(s[2] + (h[2] - b[2]) * 0.4))]);
+  return fromHsl([h[0] + s[0] - b[0], clamp(h[1] ** vivid * (s[1] / b[1])), Math.min(lightest, clamp(s[2] + (h[2] - b[2]) * 0.4))]);
 }
 
 // Sticker colours. 'n' is the outline colour (primary).
@@ -113,7 +113,7 @@ export function renderTeqon(d, options = {}) {
   const k = (given > 0 ? given : 2) / 2;
   const ends = o.corners === 'sharp' ? 'stroke-linecap="square" stroke-linejoin="miter"' : 'stroke-linecap="round" stroke-linejoin="round"';
   const P = esc(o.primary), S = esc(o.secondary), id = o.id ? esc(o.id) : `tq${++uid}`;
-  const p = (shade) => tone(P, DEFAULTS.primary, shade), s = (shade) => tone(S, DEFAULTS.secondary, shade);
+  const p = (shade) => tone(P, DEFAULTS.primary, shade), s = (shade) => tone(S, DEFAULTS.secondary, shade, 1, 0.65);
 
   const scaled = (m) => (k === 1 ? m : m.replace(/stroke-width="([\d.]+)"/g, (_, v) => `stroke-width="${n(v * k)}"`));
   // strokes, with the parts marked data-solid also filled
@@ -158,7 +158,7 @@ export function renderTeqon(d, options = {}) {
       // Every part is a wide stroke in the outline colour with its own colour on top.
       const line = 1.5 * k, rim = line + 2.5, sil = (c) => round(c, rim) + part(d.o, c, rim);
       const piece = (m, c) => part(m, P, line) + part(m, c, -0.1), cutAt = xm && d.y ? d.y : 0;
-      const acc = full ? (cutAt ? piece(d.o.slice(0, cutAt), pick(xa)) : '') + piece(d.o.slice(cutAt), pick(xm || xa)) : piece(d.o, s('#E23A41'));
+      const acc = full ? (cutAt ? piece(d.o.slice(0, cutAt), pick(xa)) : '') + piece(d.o.slice(cutAt), pick(xm || xa)) : piece(d.o, s('#FF7A5C'));
       defs = mask(id, round('#fff', -0.1) + `<g transform="translate(-1.1 -1.3)">${round('#000', -0.1)}</g>`);
       const main = round(P, line) + round(full ? pick(xb) : p('#DCE6F1'), -0.1) + `<g opacity=".16">${paint(P, id)}</g>`;
       // A cut with no accent in it (a crack, a hole) is drawn dark.
@@ -170,10 +170,10 @@ export function renderTeqon(d, options = {}) {
   } else if (style === 'aurora') {
     const u = tile ? '#fff' : `url(#${id}g)`;
     defs = body(d.t && !d.g ? ln(d.o, '#000', aw + (d.w ? 1.5 : 0.8)) : '');
-    if (!tile) defs += grad(`${id}g`, [[0, s('#FF4D5E')], [0.5, s('#8B5CF6')], [1, s('#22B8FF')]]);
+    if (!tile) defs += grad(`${id}g`, [[0, s('#FF6F55')], [0.5, s('#8B5CF6')], [1, s('#22B8FF')]]);
     art = stack(paint(u, id), outer(u), inner(tile ? s('#8B5CF6') : '#fff'));
   } else if (style === 'frost') {
-    const deep = p('#2E5C92'), warm = grad(`${id}b`, [[0, s('#FF6B74')], [1, S]]);
+    const deep = p('#2E5C92'), warm = grad(`${id}b`, [[0, s('#FF9A82')], [1, s('#F5623F')]]);
     if (d.t) {
       defs = body() + mask(`${id}r`, `<rect ${ALL} fill="#fff"/>${shape('#000', W - 0.55)}`) + warm +
         grad(`${id}g`, [[0, p('#A9C8EA'), 0.8], [1, deep, 0.88]]) + grad(`${id}h`, [[0, '#fff', 0.85], [1, '#fff', 0.1]]);
@@ -187,7 +187,7 @@ export function renderTeqon(d, options = {}) {
     }
   } else if (d.t) { // gel, thin sign
     const q = d.w ? 1.25 : 1, shine = n(0.7 * q * k);
-    defs = body() + grad(`${id}g`, [[0, s('#FF6570')], [0.5, s('#E5303B')], [1, s('#B3141F')]]) +
+    defs = body() + grad(`${id}g`, [[0, s('#FF9E85')], [0.5, s('#FF7253')], [1, s('#D9482A')]]) +
       grad(`${id}n`, tile ? [[0, p('#E3EEFA')], [1, p('#8FB4DC')]] : [[0, p('#3F74AE')], [1, p('#0B2C50')]]) + drop(`${id}s`, 0.7, 0.6, p('#0B1526'), 0.35) + blur(`${id}b`, 0.28);
     art = `<g filter="url(#${id}s)">${paint(`url(#${id}g)`, id)}</g>` +
       `<g mask="url(#${id})"><g filter="url(#${id}b)"><path d="${d.l}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="${shine}" ${ends} transform="translate(${n(-0.45 * q)} ${n(-0.45 * q)})"/></g></g>` +
@@ -195,11 +195,11 @@ export function renderTeqon(d, options = {}) {
       `<g opacity=".5" transform="translate(${d.w ? -0.4 : 0} -.5)" filter="url(#${id}b)">${ln(d.o, '#fff', 0.5 * q)}</g>`;
   } else { // gel
     const edge = (c, w, at) => `<path d="${d.b}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" transform="translate(${at})" filter="url(#${id}b)"/>`;
-    const acc = outer(`url(#${id}n)`), dark = s('#7A0B14');
-    defs = body() + grad(`${id}g`, [[0, s('#FF9297')], [0.45, s('#E5303B')], [1, s('#A3121D')]]) +
+    const acc = outer(`url(#${id}n)`), dark = s('#86240F');
+    defs = body() + grad(`${id}g`, [[0, s('#FFB7A3')], [0.45, s('#FF7253')], [1, s('#DB4B2B')]]) +
       grad(`${id}n`, tile ? [[0, p('#E3EEFA')], [1, p('#8FB4DC')]] : [[0, p('#5E8FC4')], [1, p('#0B2C50')]]) +
       grad(`${id}h`, [[0, '#fff', 0.8], [1, '#fff', 0]], 'x1="12" y1="3" x2="12" y2="14"') +
-      blur(`${id}b`, 0.65) + drop(`${id}s`, 1.2, 1, s('#A3121D'), 0.38) + drop(`${id}d`, 0.5, 0.35, dark, 0.55) +
+      blur(`${id}b`, 0.65) + drop(`${id}s`, 1.2, 1, s('#DB4B2B'), 0.38) + drop(`${id}d`, 0.5, 0.35, dark, 0.55) +
       (cut ? mask(`${id}k`, `<rect ${ALL} fill="#fff"/>${cut}`) : '');
     art = `${d.k ? acc : ''}<g${cut ? ` mask="url(#${id}k)"` : ''}><g filter="url(#${id}s)">${paint(`url(#${id}g)`, id)}</g></g>` +
       `<g mask="url(#${id})">${edge(`${dark}" stroke-opacity=".533`, 2.6, '-.3 -.8')}${edge(`url(#${id}h)`, 2.4, '.3 .7')}</g>` +
@@ -217,7 +217,7 @@ export function renderTeqon(d, options = {}) {
   const sheen = `<rect x=".75" y=".75" width="30.5" height="14" rx="${rx - 1}" fill="#fff" fill-opacity=".1"/>`;
   let ground;
   if (style === 'aurora') {
-    defs += grad(`${id}t`, [[0, s('#FF4D5E')], [0.5, s('#8B5CF6')], [1, s('#22B8FF')]], corner); ground = `${back}${t}"/>${sheen}`;
+    defs += grad(`${id}t`, [[0, s('#FF6F55')], [0.5, s('#8B5CF6')], [1, s('#22B8FF')]], corner); ground = `${back}${t}"/>${sheen}`;
   } else if (style === 'gel') {
     defs += grad(`${id}t`, [[0, mix(P, '#ffffff', 0.18)], [1, mix(P, '#000000', 0.25)]], corner); ground = `${back}${t}"/>${sheen}`;
   } else if (style === 'duo-outline' || style === 'sticker') ground = `${back}${TINTS[(d.x || 'tohk')[3]]}"/>`;

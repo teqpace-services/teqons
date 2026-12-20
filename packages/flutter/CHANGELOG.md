@@ -2,11 +2,12 @@
 
 ## 0.4.1
 
+- New default second colour: coral `#FF7A5C`, to match our new logo. It was red. To keep the red, set `secondary: Color(0xFFBC2229)`
 - A full example app: pick an icon, change its look, copy the code, and see icons in everyday app parts
 - A step-by-step guide for people new to Flutter, with answers to common problems
 - Every setting is now explained in your editor when you point at it
 - Fixed: in the `duo` style, the body could fade into a white page when the main colour was bright
-- The icon page is now at icons.teqpace.com
+- The icon page is now at teqons.teqpace.com
 
 ## 0.4.0
 

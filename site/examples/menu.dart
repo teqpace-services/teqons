@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:teqons/teqons.dart';
 
-const violet = Color(0xFF6A4DF5), pink = Color(0xFFE8476A), quiet = Color(0xFF5F6E84);
+const violet = Color(0xFF6A4DF5), coral = Color(0xFFFF7A5C), quiet = Color(0xFF5F6E84);
 
 class Menu extends StatefulWidget {
   const Menu({super.key});
@@ -25,7 +25,7 @@ class _MenuState extends State<Menu> {
             NavigationDestination(
               label: name,
               icon: TeqIcon(icon, style: TeqonStyle.mono, primary: quiet), // quiet when off
-              selectedIcon: TeqIcon(icon, style: TeqonStyle.aurora, primary: violet, secondary: pink), // colourful when on
+              selectedIcon: TeqIcon(icon, style: TeqonStyle.aurora, primary: violet, secondary: coral), // colourful when on
             ),
         ],
       );

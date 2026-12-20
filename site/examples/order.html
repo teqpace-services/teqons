@@ -4,7 +4,7 @@
   .stop b { display: block; margin-top: 5px; font-size: 17px; }
   .stop small { font-size: 14px; color: #5f6e84; }
   .line { position: absolute; left: 25px; top: 58px; bottom: 6px; width: 3px; border-radius: 2px; background: #6a4df526; }
-  .line::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(#6a4df5, #e8476a);
+  .line::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(#6a4df5, #ff7a5c);
     transform: scaleY(0); transform-origin: top; transition: transform .7s ease-in-out; }
   .done .line::after { transform: none; }
   .done .icon { animation: pop .5s cubic-bezier(.34, 1.45, .64, 1); }
@@ -15,11 +15,11 @@
 </style>
 
 <div class="order">
-  <div class="stop"><span class="icon"><ti n="receipt" sz="52" t p="#6a4df5" s="#e8476a"></ti></span>
+  <div class="stop"><span class="icon"><ti n="receipt" sz="52" t p="#6a4df5" s="#ff7a5c"></ti></span>
     <span><b>Order received</b><small>We have told the kitchen</small></span><i class="line"></i></div>
-  <div class="stop"><span class="icon"><ti n="fire" sz="52" t p="#6a4df5" s="#e8476a"></ti></span>
+  <div class="stop"><span class="icon"><ti n="fire" sz="52" t p="#6a4df5" s="#ff7a5c"></ti></span>
     <span><b>Being cooked</b><small>About 10 minutes left</small></span><i class="line"></i></div>
-  <div class="stop"><span class="icon"><ti n="truck" sz="52" t p="#6a4df5" s="#e8476a"></ti></span>
+  <div class="stop"><span class="icon"><ti n="truck" sz="52" t p="#6a4df5" s="#ff7a5c"></ti></span>
     <span><b>On the road</b><small>You can watch the rider here</small></span></div>
   <button class="pay"><ti n="wallet" p="#ffffff" s="#38b6ff"></ti> Pay now</button>
 </div>

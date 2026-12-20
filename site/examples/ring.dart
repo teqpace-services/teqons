@@ -35,7 +35,7 @@ class _StyleRingState extends State<StyleRing> {
                 child: IconButton.filled(
                   style: IconButton.styleFrom(
                     backgroundColor: Colors.white,
-                    side: BorderSide(color: i == on ? Colors.pink : Colors.white, width: 2),
+                    side: BorderSide(color: i == on ? Colors.coral : Colors.white, width: 2),
                   ),
                   tooltip: looks[i].name,
                   onPressed: () => pick(i),

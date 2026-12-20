@@ -12,7 +12,7 @@
   :root {
     --bg:#F5F7FB; --ink:#0B1526; --ink2:#33415A; --muted:#6B7A90;
     --glass:rgba(255,255,255,.62); --glass2:rgba(255,255,255,.82); --edge:rgba(15,27,42,.08); --edge2:rgba(15,27,42,.14);
-    --red:#E0313B; --red2:#BC2229; --navy:#011B33; --violet:#7B61FF; --sky:#38B6FF;
+    --coral:#FF7A5C; --coral-text:#C2431F; --navy:#011B33; --violet:#7B61FF; --sky:#38B6FF;
     --shadow:0 1px 2px rgba(15,27,42,.04), 0 10px 30px rgba(15,27,42,.07);
     --card:#FFFFFF; --card-ink:#0F1B2A;
   }
@@ -23,7 +23,7 @@
   /* Soft aurora light and a fine dot grid */
   body::before { content:""; position:fixed; inset:-10%; z-index:-2; pointer-events:none; filter:blur(10px);
     background:
-      radial-gradient(620px 420px at 8% 4%, rgba(255,120,128,.30), transparent 65%),
+      radial-gradient(620px 420px at 8% 4%, rgba(255,122,92,.30), transparent 65%),
       radial-gradient(620px 460px at 92% 0%, rgba(56,182,255,.26), transparent 65%),
       radial-gradient(700px 520px at 70% 55%, rgba(123,97,255,.14), transparent 65%),
       radial-gradient(600px 500px at 0% 90%, rgba(56,182,255,.12), transparent 65%); }
@@ -47,9 +47,9 @@
   .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; padding:42px 0 36px; }
   .eyebrow { display:inline-flex; gap:8px; align-items:center; font-size:12.5px; font-weight:600; letter-spacing:.02em; color:var(--ink2);
     border:1px solid rgba(255,255,255,.9); background:var(--glass2); padding:6px 13px; border-radius:999px; box-shadow:var(--shadow); }
-  .eyebrow b { width:7px; height:7px; border-radius:50%; background:linear-gradient(135deg, var(--red), var(--violet)); box-shadow:0 0 0 3px rgba(224,49,59,.15); }
+  .eyebrow b { width:7px; height:7px; border-radius:50%; background:linear-gradient(135deg, var(--coral), var(--violet)); box-shadow:0 0 0 3px rgba(255,122,92,.15); }
   h1 { font-size:clamp(42px, 6.2vw, 76px); line-height:1; letter-spacing:-2.8px; margin:20px 0 18px; font-weight:800; }
-  h1 em { font-style:normal; background:linear-gradient(100deg, var(--navy) 0%, var(--red) 45%, var(--violet) 80%, var(--sky));
+  h1 em { font-style:normal; background:linear-gradient(100deg, var(--navy) 0%, var(--coral) 45%, var(--violet) 80%, var(--sky));
     -webkit-background-clip:text; background-clip:text; color:transparent; }
   .lede { color:var(--ink2); font-size:17.5px; max-width:520px; margin:0 0 26px; }
   .stats { display:flex; gap:10px; flex-wrap:wrap; }
@@ -87,12 +87,12 @@
   .search { flex:1 1 260px; display:flex; gap:10px; align-items:center; }
   .field { flex:1; position:relative; }
   #q { width:100%; border:1px solid var(--edge2); background:#fff; color:var(--ink); border-radius:12px; padding:9px 12px 9px 36px; font:inherit; outline:none; }
-  #q:focus { border-color:rgba(224,49,59,.55); box-shadow:0 0 0 4px rgba(224,49,59,.12); }
+  #q:focus { border-color:rgba(255,122,92,.55); box-shadow:0 0 0 4px rgba(255,122,92,.12); }
   .field svg { position:absolute; left:11px; top:50%; transform:translateY(-50%); opacity:.5; }
   .field kbd { position:absolute; right:10px; top:50%; transform:translateY(-50%); font:11px ui-monospace, monospace; color:var(--muted); border:1px solid var(--edge2); border-radius:6px; padding:1px 6px; background:#fff; }
   #count { color:var(--muted); font-size:13px; white-space:nowrap; }
-  .cta { border:0; color:#fff; border-radius:12px; padding:9px 15px; font:inherit; font-weight:700; cursor:pointer;
-    background:linear-gradient(135deg, #FF5A64, var(--red2)); box-shadow:0 8px 20px rgba(224,49,59,.28), inset 0 1px 0 rgba(255,255,255,.3); }
+  .cta { border:0; color:#2B0E07; border-radius:12px; padding:9px 15px; font:inherit; font-weight:700; cursor:pointer;
+    background:linear-gradient(135deg, #FF9A82, var(--coral)); box-shadow:0 8px 20px rgba(255,122,92,.28), inset 0 1px 0 rgba(255,255,255,.3); }
   .cta:hover { filter:brightness(1.06); }
   #cats { display:flex; gap:6px; overflow-x:auto; padding-top:12px; scrollbar-width:none; }
   #cats::-webkit-scrollbar { display:none; }
@@ -111,12 +111,12 @@
   .cell { position:relative; border-radius:18px; padding:18px 6px 10px; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer; font:inherit;
     border:1px solid var(--edge); background:var(--card); color:var(--card-ink); box-shadow:0 1px 2px rgba(15,27,42,.03);
     transition:transform .18s, box-shadow .18s, border-color .18s; }
-  .cell:hover { transform:translateY(-3px); border-color:rgba(224,49,59,.25); box-shadow:0 14px 30px rgba(15,27,42,.10), 0 0 0 4px rgba(224,49,59,.06); }
-  .cell.on { border-color:var(--red); box-shadow:0 0 0 3px rgba(224,49,59,.18), 0 14px 30px rgba(224,49,59,.14); }
+  .cell:hover { transform:translateY(-3px); border-color:rgba(255,122,92,.25); box-shadow:0 14px 30px rgba(15,27,42,.10), 0 0 0 4px rgba(255,122,92,.06); }
+  .cell.on { border-color:var(--coral); box-shadow:0 0 0 3px rgba(255,122,92,.18), 0 14px 30px rgba(255,122,92,.14); }
   .cell span { font-size:11.5px; color:var(--muted); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   body.dark-canvas .cell { background:linear-gradient(180deg, #13203A, #0B1526); border-color:#0B1526; }
   body.dark-canvas .cell span { color:#8C9AAD; }
-  .empty { color:var(--muted); text-align:center; padding:60px 0; } .empty a { color:var(--red); }
+  .empty { color:var(--muted); text-align:center; padding:60px 0; } .empty a { color:var(--coral-text); }
 
   /* Detail panel */
   #detail { position:fixed; right:18px; bottom:18px; width:min(430px, calc(100vw - 36px)); max-height:calc(100vh - 36px); overflow:auto; z-index:30;
@@ -186,7 +186,7 @@
   }
 
   footer { color:var(--muted); font-size:13px; padding:40px 0 70px; text-align:center; }
-  footer a { color:var(--red); }
+  footer a { color:var(--coral-text); }
 
   @media (max-width: 860px) {
     .hero { grid-template-columns:1fr; padding-top:20px; } .stage { height:240px; }
@@ -295,7 +295,7 @@
         </div>
         <div class="group"><label>Colours</label>
           <span class="swatch" title="Primary colour"><input type="color" id="primary" value="#011B33" aria-label="Primary colour"></span>
-          <span class="swatch" title="Secondary colour"><input type="color" id="secondary" value="#BC2229" aria-label="Secondary colour"></span>
+          <span class="swatch" title="Secondary colour"><input type="color" id="secondary" value="#FF7A5C" aria-label="Secondary colour"></span>
           <div id="presets"></div>
         </div>
         <div class="search">
@@ -320,7 +320,7 @@
 
 <div id="stickers" class="wrap" hidden>
   <div class="intro">
-    <div><h2>TeqMoji</h2><p>Stickers for how we really talk, with Teq, our mascot. Every sticker comes still and moving. Free to use under CC BY 4.0.</p></div>
+    <div><h2>TeqMoji</h2><p>Stickers for how we really talk, with Teq, our mascot. Every sticker comes still and moving. Free to chat with and share. <a href="https://github.com/teqpace-services/teqons/blob/main/stickers/LICENCE.md" target="_blank" rel="noopener">What you can do</a></p></div>
     <div class="seg" id="stk-move"><button data-v="move">Moving</button><button data-v="still">Still</button></div>
   </div>
   <div id="packs"></div>
@@ -329,7 +329,7 @@
     <a class="cta" style="text-decoration:none" href="https://github.com/teqpace-services/teqons/issues/new?template=sticker-request.yml" target="_blank" rel="noopener">Request a sticker</a></div>
 </div>
 
-<div class="wrap"><footer>Icons and code MIT · TeqMoji stickers CC BY 4.0 · Can't find an icon? <a href="https://github.com/teqpace-services/teqons/issues/new?template=icon-request.yml" target="_blank" rel="noopener">Request one</a></footer></div>
+<div class="wrap"><footer>Icons and code MIT · <a href="https://github.com/teqpace-services/teqons/blob/main/stickers/LICENCE.md" target="_blank" rel="noopener">Sticker rules</a> · Can't find an icon? <a href="https://github.com/teqpace-services/teqons/issues/new?template=icon-request.yml" target="_blank" rel="noopener">Request one</a></footer></div>
 
 <aside id="detail" aria-hidden="true">
   <header><div><div id="d-name"></div><div id="d-cat"></div></div><button id="d-close" aria-label="Close">×</button></header>

@@ -14,7 +14,7 @@ export default function Menu() {
         <button key={name} className={i === on ? 'on' : ''} onClick={() => setOn(i)}>
           {/* Quiet when off, colourful when on */}
           <span className="icon">
-            <Icon size={28} variant={i === on ? 'aurora' : 'mono'} primary={i === on ? '#6a4df5' : '#5f6e84'} secondary="#e8476a" />
+            <Icon size={28} variant={i === on ? 'aurora' : 'mono'} primary={i === on ? '#6a4df5' : '#5f6e84'} secondary="#ff7a5c" />
           </span>
           {name}
         </button>

@@ -6,7 +6,7 @@ class Switches extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Row(mainAxisSize: MainAxisSize.min, children: [
-        IconSwitch(Teqons.heart, Color(0xFFE8476A), 'Like'),
+        IconSwitch(Teqons.heart, Color(0xFFFF7A5C), 'Like'),
         IconSwitch(Teqons.star, Color(0xFFF5A623), 'Favourite'),
         IconSwitch(Teqons.bell, Color(0xFF6A4DF5), 'Remind me'),
       ]);

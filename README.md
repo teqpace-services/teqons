@@ -4,11 +4,11 @@
 
 **Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 2,545 original icons in 53 sections (media, arrows, money with the naira sign, food, health, devices and more), in ten styles, with two colours you choose, three weights, round or sharp corners and an optional tile, all from one drawing and on every platform.
 
-**[See and search every icon](https://icons.teqpace.com)**
+**[See and search every icon](https://teqons.teqpace.com)**
 
 | Style | Short | What it is |
 |---|---|---|
-| `line` (default) | `l` | Two-colour outline: primary line with a secondary accent (default: Teqpace navy `#011B33` and red `#BC2229`) |
+| `line` (default) | `l` | Two-colour outline: primary line with a secondary accent (default: Teqpace navy `#011B33` and coral `#FF7A5C`) |
 | `mono` | `m` | One-colour outline, ideal with `currentColor` |
 | `solid` | `s` | Filled, with a coloured accent |
 | `duo` | `d` | Soft tinted body with a coloured accent |
@@ -117,8 +117,14 @@ Can't find an icon? [Request one](../../issues/new?template=icon-request.yml). W
 142 TeqMoji stickers in eight packs (Naija, Teqpace, Every Day, Love, Hustle, Party, Guys, Ladies), each still and moving. See [stickers/](stickers/).
 
 ## Licence
-Code and icons are [MIT](LICENSE). The TeqMoji sticker art (in `stickers/`) is CC BY 4.0. The Bluetooth symbol in `bluetooth` is a trademark of the Bluetooth SIG, so follow their rules when you use it. `bluetooth-alt` is our own neutral version.
+| What | Licence |
+|---|---|
+| Icons in all ten styles, and the code | [MIT](LICENSE): free and open source, also in paid products |
+| TeqMoji chat stickers and their characters (`stickers/`) | [Free to chat with and share](stickers/LICENCE.md), not to sell or use as a brand |
+| Teqons name, logo and coral face (`brand/`) | [Only to point to Teqons](brand/LICENCE.md) |
+
+The Bluetooth symbol in `bluetooth` is a trademark of the Bluetooth SIG, so follow their rules when you use it. `bluetooth-alt` is our own neutral version.
 
 ## Logo
 
-The Teqons logo is in [`brand/`](brand): the full name, the T alone, the app icon, moving versions (`-moving`), and versions for dark pages and one colour. `node scripts/logo.mjs` draws them all again. The icons are free to use under MIT; please use the logo only to point to Teqons, not as your own.
+The Teqons logo is in [`brand/`](brand): the full name, the T alone, the app icon, moving versions (`-moving`), and versions for dark pages and one colour. `node scripts/logo.mjs` draws them all again. Please read [how you can use it](brand/LICENCE.md).

@@ -3,7 +3,7 @@
  "name": "Love",
  "about": "For your person. Teq brings a friend.",
  "publisher": "Teqpace",
- "licence": "CC BY 4.0",
+ "licence": "https://github.com/teqpace-services/teqons/blob/main/stickers/LICENCE.md",
  "tray": "tray.svg",
  "stickers": [
   {

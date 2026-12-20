@@ -17,7 +17,7 @@ function Switch({ icon: Icon, colour, label }) {
 export default function Switches() {
   return (
     <div className="switches">
-      <Switch icon={HeartTeqon} colour="#e8476a" label="Like" />
+      <Switch icon={HeartTeqon} colour="#ff7a5c" label="Like" />
       <Switch icon={StarTeqon} colour="#f5a623" label="Favourite" />
       <Switch icon={BellTeqon} colour="#6a4df5" label="Remind me" />
     </div>

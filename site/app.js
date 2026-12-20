@@ -10,12 +10,12 @@ const stickers = PACKS.flatMap((p) => p.stickers.map((s, i) => ({ ...s, pack: p.
 const catOf = {};
 for (const [c, ms] of Object.entries(cats)) for (const n of ms) catOf[n] = c;
 const $ = (s) => document.querySelector(s);
-const state = { primary: '#011B33', secondary: '#BC2229', style: 'line', tile: false, weight: 'regular', corners: 'round', canvas: 'light', q: '', cat: null, picked: null };
+const state = { primary: '#011B33', secondary: '#FF7A5C', style: 'line', tile: false, weight: 'regular', corners: 'round', canvas: 'light', q: '', cat: null, picked: null };
 const STYLE_LABEL = { line: 'Line', mono: 'Mono', solid: 'Solid', duo: 'Duo', 'duo-outline': 'Duo outline', sticker: 'Sticker', 'sticker-duo': 'Sticker duo', aurora: 'Aurora', frost: 'Frost', gel: 'Gel 3D' };
 
 const PRESETS = [
-  ['Teqpace', '#011B33', '#BC2229'], ['Forest', '#123524', '#3FA34D'], ['Ocean', '#0B2545', '#13A8D6'],
-  ['Sunset', '#3D0C11', '#F28C28'], ['Violet', '#1E1035', '#8B5CF6'], ['Snow', '#EAF0F7', '#FF4A55'], ['Mono', '#1A1A1A', '#1A1A1A'],
+  ['Teqpace', '#011B33', '#FF7A5C'], ['Forest', '#123524', '#3FA34D'], ['Ocean', '#0B2545', '#13A8D6'],
+  ['Sunset', '#3D0C11', '#F28C28'], ['Violet', '#1E1035', '#8B5CF6'], ['Snow', '#EAF0F7', '#FF7A5C'], ['Mono', '#1A1A1A', '#1A1A1A'],
 ];
 
 function opts(extra = {}) {
@@ -113,7 +113,7 @@ function detail() {
   $('#d-big').innerHTML = renderTeqon(icons[n], opts({ size: 120 }));
   $('#d-row').innerHTML = STYLES.map((s) => `<div>${renderTeqon(icons[n], opts({ style: s, size: 36 }))}<small>${STYLE_LABEL[s]}</small></div>`).join('');
   // Snippets leave out anything that is already the default, so they stay as short as possible.
-  const D = { primary: '#011B33', secondary: '#BC2229' };
+  const D = { primary: '#011B33', secondary: '#FF7A5C' };
   const pc = state.primary.toUpperCase() !== D.primary ? state.primary : null;
   const sc = state.secondary.toUpperCase() !== D.secondary ? state.secondary : null;
   const vShort = state.style === 'line' ? null : STYLE_SHORT[state.style];

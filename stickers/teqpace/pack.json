@@ -3,7 +3,7 @@
  "name": "Teqpace",
  "about": "Teq in our own navy, red and white.",
  "publisher": "Teqpace",
- "licence": "CC BY 4.0",
+ "licence": "https://github.com/teqpace-services/teqons/blob/main/stickers/LICENCE.md",
  "tray": "tray.svg",
  "stickers": [
   {

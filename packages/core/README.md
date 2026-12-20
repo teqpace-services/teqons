@@ -4,7 +4,7 @@
 
 2,545 open-source icons by [Teqpace](https://teqpace.com) in 10 styles: line, mono, solid, duo, duo outline, sticker, sticker duo, aurora, frost and gel 3D.
 
-**[See every icon](https://icons.teqpace.com)** · [GitHub](https://github.com/teqpace-services/teqons)
+**[See every icon](https://teqons.teqpace.com)** · [GitHub](https://github.com/teqpace-services/teqons)
 
 ```sh
 npm install @teqons/core

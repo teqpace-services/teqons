@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:teqons/teqons.dart';
 
-const violet = Color(0xFF6A4DF5), pink = Color(0xFFE8476A);
+const violet = Color(0xFF6A4DF5), coral = Color(0xFFFF7A5C);
 
 class Basket extends StatefulWidget {
   const Basket({super.key});
@@ -38,7 +38,7 @@ class _BasketState extends State<Basket> {
           child: Badge(
             label: Text('$items'),
             backgroundColor: violet,
-            child: const TeqIcon(Teqons.cart, style: TeqonStyle.gel, size: 96, primary: violet, secondary: pink),
+            child: const TeqIcon(Teqons.cart, style: TeqonStyle.gel, size: 96, primary: violet, secondary: coral),
           ),
         ),
       ]);

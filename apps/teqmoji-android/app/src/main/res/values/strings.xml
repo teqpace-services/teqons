@@ -17,7 +17,7 @@
     <string name="node_added">%1$s pack, added to WhatsApp</string>
     <plurals name="count_moving"><item quantity="one">%d moving sticker</item><item quantity="other">%d moving stickers</item></plurals>
     <plurals name="count_still"><item quantity="one">%d still sticker</item><item quantity="other">%d still stickers</item></plurals>
-    <string name="footer">Free to use under CC BY 4.0. Made by Teqpace. Not affiliated with WhatsApp.</string>
+    <string name="footer">Free to chat with and share. Made by Teqpace. Not affiliated with WhatsApp.</string>
     <string name="none_title">WhatsApp is not on this phone</string>
     <string name="none_text">Install WhatsApp or WhatsApp Business first, then add the pack.</string>
     <string name="none_get">Get WhatsApp</string>

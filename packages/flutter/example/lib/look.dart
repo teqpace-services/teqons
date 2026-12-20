@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 const ground = Color(0xFFF5F7FB), ink = Color(0xFF0B1526), quiet = Color(0xFF5F6E84);
-const violet = Color(0xFF6A4DF5), pink = Color(0xFFE8476A), sky = Color(0xFF38B6FF);
+const violet = Color(0xFF6A4DF5), coral = Color(0xFFFF7A5C), sky = Color(0xFF38B6FF);
 
 const headline = TextStyle(fontFamily: 'Bricolage', fontWeight: FontWeight.w800, color: ink, height: 1.05, letterSpacing: -.6);
 
@@ -24,7 +24,7 @@ class _GlowPainter extends CustomPainter {
         Paint()
           ..shader = RadialGradient(colors: [colour, colour.withValues(alpha: 0)])
               .createShader(Rect.fromCircle(center: at, radius: radius)));
-    light(Offset(size.width * .02, 0), 360, pink.withValues(alpha: .20));
+    light(Offset(size.width * .02, 0), 360, coral.withValues(alpha: .20));
     light(Offset(size.width, size.height * .12), 400, sky.withValues(alpha: .24));
     light(Offset(size.width * .6, size.height * .62), 440, violet.withValues(alpha: .13));
   }

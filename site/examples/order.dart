@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:teqons/teqons.dart';
 
-const violet = Color(0xFF6A4DF5), pink = Color(0xFFE8476A);
+const violet = Color(0xFF6A4DF5), coral = Color(0xFFFF7A5C);
 
 class Order extends StatefulWidget {
   const Order({super.key});
@@ -50,7 +50,7 @@ class _OrderState extends State<Order> {
                 tile: true,
                 size: 52,
                 primary: violet,
-                secondary: pink,
+                secondary: coral,
               ),
             ),
             title: Text(title),
