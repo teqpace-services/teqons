@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2
+
+- Every icon now has a short description in your editor: what it is and which section it is in
+- The code follows the standard Dart layout. The icons look exactly the same
+
 ## 0.4.1
 
 - New default second colour: coral `#FF7A5C`, to match our new logo. It was red. To keep the red, set `secondary: Color(0xFFBC2229)`

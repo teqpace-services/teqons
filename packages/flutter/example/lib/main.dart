@@ -40,7 +40,9 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: Glow(child: IndexedStack(index: screen, children: const [Playground(), Everyday()])),
+        body: Glow(
+            child: IndexedStack(
+                index: screen, children: const [Playground(), Everyday()])),
         // A bottom menu made with Teqons: quiet lines when off, full colour when on.
         bottomNavigationBar: NavigationBar(
           height: 68,
@@ -51,12 +53,14 @@ class _HomeState extends State<Home> {
           destinations: const [
             NavigationDestination(
               icon: Ti(Teqons.palette, v: TeqonStyle.mono, p: quiet),
-              selectedIcon: Ti(Teqons.palette, v: TeqonStyle.aurora, p: violet, s: coral),
+              selectedIcon:
+                  Ti(Teqons.palette, v: TeqonStyle.aurora, p: violet, s: coral),
               label: 'Playground',
             ),
             NavigationDestination(
               icon: Ti(Teqons.mobile, v: TeqonStyle.mono, p: quiet),
-              selectedIcon: Ti(Teqons.mobile, v: TeqonStyle.aurora, p: violet, s: coral),
+              selectedIcon:
+                  Ti(Teqons.mobile, v: TeqonStyle.aurora, p: violet, s: coral),
               label: 'In an app',
             ),
           ],

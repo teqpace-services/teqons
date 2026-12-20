@@ -6,7 +6,11 @@ import 'package:teqons_example/main.dart';
 import 'package:teqons_example/playground.dart';
 
 void main() {
-  for (final (device, size) in [('small phone', const Size(320, 640)), ('phone', const Size(390, 844)), ('laptop', const Size(1280, 800))]) {
+  for (final (device, size) in [
+    ('small phone', const Size(320, 640)),
+    ('phone', const Size(390, 844)),
+    ('laptop', const Size(1280, 800))
+  ]) {
     testWidgets('both screens fit on a $device', (tester) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
@@ -16,18 +20,22 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.tap(find.text('In an app'));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('Pay now'), 100, scrollable: find.byType(Scrollable).last);
+      await tester.scrollUntilVisible(find.text('Pay now'), 100,
+          scrollable: find.byType(Scrollable).last);
       expect(tester.takeException(), isNull);
     });
   }
 
-  testWidgets('the code follows what you pick, search finds icons, copy works', (tester) async {
+  testWidgets('the code follows what you pick, search finds icons, copy works',
+      (tester) async {
     tester.view.physicalSize = const Size(1280, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     String? copied;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String;
+    tester.binding.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData')
+        copied = (call.arguments as Map)['text'] as String;
       return null;
     });
     await tester.pumpWidget(const ExampleApp());
@@ -41,7 +49,8 @@ void main() {
     await tester.tap(find.byTooltip('arrow-right'));
     await tester.tap(find.text('Bold'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('TeqIcon(Teqons.arrowRight, weight: 2.5, size: 48)'));
+    await tester
+        .tap(find.text('TeqIcon(Teqons.arrowRight, weight: 2.5, size: 48)'));
     await tester.pumpAndSettle();
     expect(copied, 'TeqIcon(Teqons.arrowRight, weight: 2.5, size: 48)');
 
@@ -50,7 +59,8 @@ void main() {
     expect(find.textContaining('Nothing called'), findsOneWidget);
   });
 
-  testWidgets('paying empties the basket and moves the order along', (tester) async {
+  testWidgets('paying empties the basket and moves the order along',
+      (tester) async {
     tester.view.physicalSize = const Size(800, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
