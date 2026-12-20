@@ -200,7 +200,6 @@
   #docs button:focus-visible, #docs summary:focus-visible, #docs a:focus-visible, .go a:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }
   #docs .lead { margin:22px 0 6px; font-size:17px; }
   #docs section { padding:44px 0 0; } #docs section h2 { font-size:27px; letter-spacing:-.8px; margin:0 0 4px; }
-  #docs .wait { margin:14px 0 8px; padding:14px 18px; border-radius:18px; background:#FFE9E2; color:#5A2413; max-width:none; }
   .steps { list-style:none; margin:0; padding:0; } .step { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:36px; align-items:center; padding:22px 0 22px 62px; }
   .step::before { content:""; position:absolute; left:20px; top:0; bottom:0; width:2px; background:linear-gradient(var(--coral), var(--violet)); opacity:.35; } .step:first-child::before { top:50%; } .step:last-child::before { bottom:50%; }
   .step .no { position:absolute; left:0; top:50%; translate:0 -50%; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:#fff; font-size:17px; box-shadow:0 0 0 6px var(--bg); }
@@ -1325,11 +1324,8 @@ function defineTeqonElement(root = typeof document !== 'undefined' ? document : 
 
 return { defineTeqonElement };
 })({ icons: window.TEQONS, names: Object.keys(window.TEQONS), categories: window.TEQON_CATEGORIES }, { renderTeqon, normalise, DEFAULTS, STYLES, STYLE_SHORT, WEIGHTS });
-const { DOCS, ON_NPM } = (() => {
+const { DOCS } = (() => {
 // The words and code on the Docs page. scripts/docs.test.mjs checks every icon name and style used here.
-// Change to true once @teqons/core and @teqons/react are on npm: it takes the note off the Website and React steps.
-const ON_NPM = false;
-
 const STYLE_USE = [
   ['line', 'Line', 'Most screens'], ['mono', 'Mono', 'One colour. Menus, and things that are off'], ['solid', 'Solid', 'Filled. Menus, and things that are on'],
   ['duo', 'Duo', 'Calm pages and settings'], ['duo-outline', 'Duo outline', 'Lists and categories'], ['sticker', 'Sticker', 'Fun screens. Best at 40 or bigger'],
@@ -1449,7 +1445,7 @@ const DOCS = {
   },
 };
 
-return { DOCS, ON_NPM };
+return { DOCS };
 })();
 const { examplesView, colour } = (() => {
 // The Examples page. Each example is three files in site/examples: web.html, jsx and dart.
@@ -1578,7 +1574,6 @@ function page() {
   const step = (s, i) => `<li class="step${s.code ? '' : ' wide'}"><div><b class="no">${i + 1}</b><h3>${s.title}</h3><p>${text(s.text)}</p>${s.go ? `<a class="cta" href="${s.go[1]}">${s.go[0]}</a>` : ''}</div>
     <div>${s.code ? block(s.code) : ''}${s.show ? `<div class="result">${s.code ? '<small>You get</small>' : ''}${s.show.map(([n, o]) => icon(n, o)).join('')}</div>` : ''}${s.rows ? `<dl>${s.rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : ''}</div></li>`;
   return `<p class="lead">${text(d.lead)}</p>
-  ${!ON_NPM && (place === 'web' || place === 'react') ? '<p class="wait"><b>Almost ready.</b> This package is not on npm yet, so step 1 will not work today. Until then, download the icons you need from the <a href="#icons">Icons page</a>.</p>' : ''}
   <ol class="steps">${d.steps.map(step).join('')}</ol>
   <section><h2>Choose a look</h2><p>Every icon comes in these ten styles. Tap one to see ${coded ? 'the code for it' : 'where to find it'}.</p>
     <div class="looks">${DOCS.styles.map(([id, name, use]) => `<button data-style="${id}" aria-pressed="${id === style}">${icon('wallet', { style: id, size: 52 })}<b>${name}</b><small>${use}</small></button>`).join('')}</div>
