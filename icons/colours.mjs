@@ -71,13 +71,14 @@ const EXACT = {
 // icons whose accent is part of the object, not the mark, so the ending must not colour it
 const OWN = /^(cart|clipboard|archive|delivery|trash|inbox-empty|mic|location|cloud-(sun|moon)|search|money-(add|remove|tick))/;
 
-export function colourOf(name, section, badge) {
+// own: body and accent letters (and details, if not the usual white or dark) set next to the drawing (COLOURS in its file)
+export function colourOf(name, section, badge, own) {
   if (EXACT[name]) return EXACT[name];
-  const rule = RULES.find(([re]) => re.test(name));
+  const rule = own ? [0, own] : RULES.find(([re]) => re.test(name));
   let [body, accent] = (rule ? rule[1] : SECTIONS[section] || 'to');
   let mark = ENDINGS.find(([re]) => re.test(name))?.[1];
-  if (!badge && rule && mark && !OWN.test(name)) accent = mark;
+  if (!badge && !own && rule && mark && !OWN.test(name)) accent = mark;
   if (accent === body) accent = FLIP[body];
   mark = badge ? (mark && mark !== body ? mark : FLIP[body]) : '';
-  return body + accent + (LIGHT.includes(body) ? 'n' : 'h') + TINT[body] + mark;
+  return body + accent + (own?.[2] || (LIGHT.includes(body) ? 'n' : 'h')) + TINT[body] + mark;
 }

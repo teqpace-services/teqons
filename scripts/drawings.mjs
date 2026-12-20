@@ -14,8 +14,8 @@ const FLAGS = { lm: 'm', back: 'k', thin: 't', nogap: 'g' };
 export async function loadDrawings() {
   const icons = {}, sections = {};
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.mjs') && f !== 'parts.mjs').sort()) {
-    const { ICONS, TITLE, GROUPS } = await import(join(dir, file));
-    sections[TITLE] = GROUPS.flatMap(([, names]) => names);
+    const { ICONS, TITLE, GROUPS, COLOURS = {} } = await import(join(dir, file));
+    for (const [, names, title = TITLE] of GROUPS) (sections[title] ??= []).push(...names);
     for (const [name, [b, i, o, extra = {}]] of Object.entries(ICONS)) {
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) throw new Error(`${file}: bad icon name "${name}"`);
       if (icons[name]) throw new Error(`"${name}" is drawn twice (second time in ${file})`);
@@ -30,7 +30,7 @@ export async function loadDrawings() {
       if (/undefined|NaN/.test(text)) throw new Error(`${file}: "${name}" has a broken number`);
       if (/#(?!000\b|fff\b)[0-9a-f]{3,8}\b/i.test(text)) throw new Error(`${file}: "${name}" has a hard-coded colour`);
       if (!d.b && !d.l) throw new Error(`${file}: "${name}" has no body`);
-      d.x = colourOf(name, SECTION[name], 'badge' in extra);
+      d.x = colourOf(name, SECTION[name], 'badge' in extra, COLOURS[name]);
       icons[name] = d;
     }
   }

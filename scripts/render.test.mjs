@@ -116,3 +116,18 @@ test('classes on <i> pick the icon and its look', async () => {
   assert.equal(draw('ti ti-wallet ti-gel ti-32', { v: 'm', sz: '20' }), clean(teqon('wallet', { style: 'mono', size: 20 }))); // attributes win
   assert.equal(draw('ti ti-wallet'), clean(teqon('wallet')));
 });
+test('every path is complete, so strict readers such as Flutter can draw it', () => {
+  const NEED = { M: 2, L: 2, T: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, A: 7, Z: 0 };
+  const bad = [];
+  for (const n of names) for (const [, d] of teqon(n, { style: 'duo' }).concat(teqon(n, { style: 'line' })).matchAll(/ d="([^"]*)"/g)) {
+    if (d && !/^\s*[Mm]/.test(d)) bad.push(`${n}: ${d.slice(0, 60)}`);
+    for (const [, c, args] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
+      const k = NEED[c.toUpperCase()], got = c.toUpperCase() === 'A' ? null : (args.match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).length;
+      if (k === undefined || (got !== null && (k ? !got || got % k : got))) bad.push(`${n}: ${c}${args.slice(0, 60)}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+test('icon names start with a letter, so every language can use them', () => {
+  for (const n of names) assert.match(n, /^[a-z][a-z0-9-]*$/);
+});

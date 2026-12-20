@@ -12,7 +12,7 @@ const wallet=(notes,ln,d=0,body=wbody(d),top=12.4)=>{const tab=`M17.300 ${12.5+d
 const LOCKED=wallet('<path data-solid="1" opacity=".6" stroke-width=".8" d="M5.400 6.300 13.700 2.500c.7-.3 1.200-.1 1.600.5Z"/><path data-solid="1" stroke-width=".8" d="M10.200 6.300 16.400 4.200c.7-.2 1.200 0 1.400.7l.5 1.400Z"/>',p('M5.300 6.200 13.200 2.400M11 6.200 16 4.200c.8-.3 1.300 0 1.500.7l.3 1.300'));
 LOCKED[3].line='M19.600 12.400c0-2.400-1.200-3.600-3.600-3.600H6.400c-2.400 0-3.600 1.200-3.600 3.600v4.800c0 2.400 1.200 3.600 3.600 3.600H16c2.400 0 3.600-1.200 3.600-3.600';LOCKED[3].lm=0;delete LOCKED[3].lcut;
 const oneNote='<path data-solid="1" stroke-width=".8" d="M5.200 6.300 9.900 3.900c.6-.3 1-.1 1.300.5l.8 1.900Z"/>',oneL=p('M5.200 6.200 9.500 3.900c.7-.3 1.200-.1 1.500.6l.5 1.500');
-const wb=k=>badge(wallet(oneNote,oneL),k,{},.3,-12.9);
+export const wb=k=>badge(wallet(oneNote,oneL),k,{},.3,-12.9);
 const NOTE=box(2.6,6,21.4,18,3.4),NOTE2=box(2.6,4.800,21.4,16.600,3.400),LOW=box(2.8,11.400,21.2,20.600,3);
 const note2=[NOTE2,p(ring(10.500,10.700,2.100)),''];const CARD=box(2.6,4.800,21.4,19.200,3.700),CARD2=box(2.6,4.200,21.4,17.400,3.600);
 const card2=[CARD2,p('M3.500 8.700h17M6.400 13.300h3.200'),''];

@@ -7,7 +7,7 @@ const f=v=>+v.toFixed(3);
 // polygon with rounded corners
 export const soft=(pts,r)=>{let d='';const n=pts.length;pts.forEach((q,i)=>{const a=pts[(i+n-1)%n],b=pts[(i+1)%n],R=Array.isArray(r)?r[i%r.length]:r,t=(m)=>{const L=Math.hypot(m[0]-q[0],m[1]-q[1]),k=Math.min(R/L,.5);return[q[0]+(m[0]-q[0])*k,q[1]+(m[1]-q[1])*k]};const s=t(a),e=t(b);d+=`${i?'L':'M'}${f(s[0])} ${f(s[1])}Q${f(q[0])} ${f(q[1])} ${f(e[0])} ${f(e[1])}`});return d+'Z'};
 // turn an absolute M/L/C path round a point
-export const turn=(d,deg,cx,cy)=>{const a=deg*Math.PI/180;let k=0,x;return d.replace(/-?\d+(\.\d+)?/g,v=>{if(k++%2===0){x=+v;return'\u0001'}const X=x-cx,Y=+v-cy;return`${f(cx+X*Math.cos(a)-Y*Math.sin(a))} ${f(cy+X*Math.sin(a)+Y*Math.cos(a))}`}).replace(/\u0001\s*/g,'')};
+export const turn=(d,deg,cx,cy)=>{const a=deg*Math.PI/180;let k=0,x;return d.replace(/-?(?:\d+\.?\d*|\.\d+)/g,v=>{if(k++%2===0){x=+v;return'\u0001'}const X=x-cx,Y=+v-cy;return`${f(cx+X*Math.cos(a)-Y*Math.sin(a))} ${f(cy+X*Math.sin(a)+Y*Math.cos(a))}`}).replace(/\u0001\s*/g,'')};
 export const ring=(x,y,r)=>`M${x} ${f(y-r)}a${r} ${r} 0 1 1 0 ${2*r}a${r} ${r} 0 1 1 0-${2*r}Z`;
 export const CIRCLE=ring(12,12,9);
 export const SQUARE='M8.300 3.200c2.400-.3 5-.3 7.400 0 3.300.4 4.700 1.800 5.100 5.100.3 2.400.3 5 0 7.400-.4 3.300-1.800 4.700-5.100 5.100-2.400.3-5 .3-7.400 0-3.300-.4-4.700-1.800-5.100-5.100-.3-2.400-.3-5 0-7.400.4-3.300 1.800-4.700 5.100-5.100Z';
@@ -56,7 +56,7 @@ export const slash=(b,d=SLASH)=>[b[0],b[1],(b[2]||'')+p(d,'stroke-width="2" '),{
 export const sign=(line,acc,o={})=>['','',p(acc),{line,st:3.4,thin:1,...o}];
 
 // ---- path maths: every helper works on absolute M L C paths ----
-const pts=(d,fn)=>{let k=0,x;return d.replace(/-?\d+(\.\d+)?/g,v=>{if(k++%2===0){x=+v;return'\u0001'}const[X,Y]=fn(x,+v);return`${f(X)} ${f(Y)}`}).replace(/\u0001\s*/g,'')};
+const pts=(d,fn)=>{let k=0,x;return d.replace(/-?(?:\d+\.?\d*|\.\d+)/g,v=>{if(k++%2===0){x=+v;return'\u0001'}const[X,Y]=fn(x,+v);return`${f(X)} ${f(Y)}`}).replace(/\u0001\s*/g,'')};
 export const mirX=d=>pts(d,(x,y)=>[24-x,y]), mirY=d=>pts(d,(x,y)=>[x,24-y]);
 export const size=(d,k,cx=12,cy=12,ox=12,oy=12)=>pts(d,(x,y)=>[cx+(x-ox)*k,cy+(y-oy)*k]);
 // the Teqons arrowhead: two curves meeting at the tip. deg 0 points right
@@ -105,3 +105,14 @@ export const DOOR=(x,y,w,h)=>`M${f(x-w/2)} ${y}L${f(x-w/2)} ${f(y-h+w/2)}C${f(x-
 export const sp4=(x,y,r)=>{const q=(u,v)=>`${f(x+r*u)} ${f(y+r*v)}`;return`M${q(0,-1)}C${q(.14,-.42)} ${q(.42,-.14)} ${q(1,0)}C${q(.42,.14)} ${q(.14,.42)} ${q(0,1)}C${q(-.14,.42)} ${q(-.42,.14)} ${q(-1,0)}C${q(-.42,-.14)} ${q(-.14,-.42)} ${q(0,-1)}Z`};
 export const DROPLET='M12 2.600C13 2.600 13.800 3.700 14.800 5C17.300 8.200 19.400 11.200 19.400 14.200C19.400 18.400 16.300 21.400 12 21.400C7.700 21.400 4.600 18.400 4.600 14.200C4.600 11.200 6.700 8.200 9.200 5C10.200 3.700 11 2.600 12 2.600Z';
 export const PEN=soft([[8.800,5.600],[15.200,5.600],[15.200,17],[12,22.800],[8.800,17]],[1,1,1.200,1.400,1.200]);
+// ---- labels, leaves, jars ----
+Object.assign(BM,{warn:p('M18.300 14.800v3.500')+dot(18.300,21.200,2.400),bolt:so('M19.400 14.200L15.200 18.700C14.900 19 15.100 19.400 15.500 19.400L17.600 19.400L17 22C16.900 22.600 17.400 22.800 17.800 22.300L21.700 17.900C22 17.500 21.800 17.200 21.400 17.200L19.400 17.200L20.200 14.700C20.400 14 19.900 13.700 19.400 14.200Z')});
+// our own letters, drawn in a 1 x 1 box
+const ABC={A:'M0 1L.5 0L1 1M.2 .66L.8 .66',B:'M0 .5L.5 .5C1 .5 1 0 .5 0L0 0L0 1L.5 1C1.130 1 1.130 .5 .5 .5',C:'M1 .14C.5 -.17 0 .04 0 .5C0 .96 .5 1.170 1 .86',D:'M0 0L0 1L.3 1C1.230 1 1.230 0 .3 0Z',E:'M1 0L0 0L0 1L1 1M0 .5L.8 .5',F:'M1 0L0 0L0 1M0 .5L.8 .5',G:'M1 .14C.5 -.17 0 .04 0 .5C0 1 .5 1.120 1 .86L1 .56L.62 .56',H:'M0 0L0 1M1 0L1 1M0 .5L1 .5',I:'M.5 0L.5 1',J:'M.9 0L.9 .66C.9 1.110 .1 1.110 .05 .72',K:'M0 0L0 1M1 0L0 .56M.36 .4L1 1',L:'M0 0L0 1L.9 1',M:'M0 1L0 0L.5 .56L1 0L1 1',N:'M0 1L0 0L1 1L1 0',O:'M.5 0C-.17 0 -.17 1 .5 1C1.170 1 1.170 0 .5 0Z',P:'M0 1L0 0L.5 0C1.140 0 1.140 .58 .5 .58L0 .58',Q:'M.5 0C-.17 0 -.17 1 .5 1C1.170 1 1.170 0 .5 0ZM.64 .7L1.050 1.100',R:'M0 1L0 0L.5 0C1.140 0 1.140 .56 .5 .56L0 .56M.5 .56L1 1',S:'M.95 .12C.55 -.12 .03 0 .03 .27C.03 .6 .97 .4 .97 .73C.97 1 .45 1.120 .02 .88',T:'M0 0L1 0M.5 0L.5 1',U:'M0 0L0 .6C0 1.130 1 1.130 1 .6L1 0',V:'M0 0L.5 1L1 0',W:'M0 0L.24 1L.5 .4L.76 1L1 0',X:'M0 0L1 1M1 0L0 1',Y:'M0 0L.5 .5L1 0M.5 .5L.5 1',Z:'M0 0L1 0L0 1L1 1',0:'M.5 0C-.17 0 -.17 1 .5 1C1.170 1 1.170 0 .5 0Z',1:'M.15 .2L.55 0L.55 1',2:'M.04 .24C.1 -.08 .95 -.08 .95 .28C.95 .55 .3 .7 .02 1L1 1',3:'M.05 .1C.4 -.1 .93 0 .93 .25C.93 .5 .6 .5 .4 .5C.7 .5 1 .5 1 .76C1 1.050 .4 1.100 .02 .88',4:'M.74 1L.74 0L0 .7L1 .7',5:'M.92 0L.14 0L.08 .45C.5 .28 1 .4 1 .7C1 1.060 .4 1.100 .02 .88'};
+export const word=(t,cx,cy,h=4.4,w=2.700,g=1.600)=>{let x=cx-(t.length*w+(t.length-1)*g)/2,d='';for(const c of t){let k=0;d+=ABC[c].replace(/-?\d*\.?\d+/g,v=>(k++%2?' '+f(cy-h/2+v*h):''+f(x+v*w)));x+=w+g}return d};
+const leafD=(x,y,deg,k)=>{const a=deg*Math.PI/180,q=(u,v)=>`${f(x+k*(u*Math.cos(a)-v*Math.sin(a)))} ${f(y+k*(u*Math.sin(a)+v*Math.cos(a)))}`;return`M${q(0,0)}C${q(.4,-2)} ${q(2.4,-2.9)} ${q(5,-2)}C${q(4.4,.5)} ${q(2.2,1.3)} ${q(0,0)}Z`};
+export const leaf=(x,y,deg=0,k=1)=>shape(leafD(x,y,deg,k));
+export const JAR=box(4.600,7.600,19.400,21.400,4.400),LIDBOX=shape(box(6.200,2.800,17.800,5,1));
+export const BOWL='M3.400 11.200L20.600 11.200C21.400 11.200 21.800 11.700 21.700 12.500C21.200 17.600 17.600 21 12 21C6.400 21 2.800 17.600 2.300 12.500C2.200 11.700 2.600 11.200 3.400 11.200Z';
+export const steam=(xs,y=2.600,h=5)=>p(xs.map(x=>`M${x} ${f(y+h)}C${f(x-1.700)} ${f(y+h*.62)} ${f(x+1.700)} ${f(y+h*.38)} ${x} ${y}`).join(''));
+export const over=(d,w=3.800)=>({lm:1,cut:cutShape(d,w)});
