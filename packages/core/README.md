@@ -4,7 +4,7 @@
 
 2,545 open-source icons by [Teqpace](https://teqpace.com) in 10 styles: line, mono, solid, duo, duo outline, sticker, sticker duo, aurora, frost and gel 3D.
 
-**[See every icon](https://teqons.teqpace.com)** · [GitHub](https://github.com/teqpace-services/teqons)
+**[See every icon](https://teqons.teqpace.com)** · **[Step-by-step guide](https://teqons.teqpace.com/#docs-web)** · [GitHub](https://github.com/teqpace-services/teqons)
 
 ```sh
 npm install @teqons/core
@@ -12,11 +12,12 @@ npm install @teqons/core
 
 ## In HTML, with any framework
 
+```js
+import { defineTeqonElement } from '@teqons/core';
+defineTeqonElement(); // once, in your main JavaScript file
+```
+
 ```html
-<script type="module">
-  import { defineTeqonElement } from 'https://cdn.jsdelivr.net/npm/@teqons/core/+esm';
-  defineTeqonElement();
-</script>
 <ti n="wallet"></ti>
 <ti n="wallet" v="g" t sz="40"></ti>
 <i class="ti ti-wallet ti-gel ti-tile ti-32"></i>

@@ -13,7 +13,7 @@ const EXAMPLES = [
 ];
 const LANGS = { dart: 'Flutter', jsx: 'React', html: 'Web' };
 const SETUP = `<script type="module">
-  import { defineTeqonElement } from 'https://cdn.jsdelivr.net/npm/@teqons/core/+esm';
+  import { defineTeqonElement } from '@teqons/core'; // npm install @teqons/core
   defineTeqonElement();
 </script>
 
@@ -25,7 +25,7 @@ let lang = 'dart';
 
 const safe = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** Colours comments, texts, tags, names of widgets, keywords and numbers. */
-function colour(code) {
+export function colour(code) {
   const parts = /(\/\*[\s\S]*?\*\/|(?<![:'"])\/\/[^\n]*)|('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|(<\/?[a-z][\w-]*|\/?>)|\b(import|from|export|default|function|return|const|let|class|extends|with|final|static|late|if|else|for|in|of|new|null|true|false|void|super|this|override|required)\b|\b([A-Z]\w*)|((?<![\w#])-?\.?\d[\w.]*)/g;
   let out = '', at = 0;
   for (const m of code.matchAll(parts)) {

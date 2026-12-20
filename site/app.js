@@ -2,6 +2,7 @@ import { renderTeqon, STYLES, STYLE_SHORT } from '../packages/core/src/render.js
 import { PACKS } from '../stickers/draw/packs.mjs';
 import { FITS } from '../stickers/draw/fits.mjs';
 import { examplesView } from './examples.js';
+import { docsView } from './docs.js';
 
 const icons = window.TEQONS;
 const names = Object.keys(icons);
@@ -270,13 +271,14 @@ function bind() {
     download(`teqons-${state.style}${state.tile ? '-tile' : ''}-sprite.svg`, `<svg xmlns="http://www.w3.org/2000/svg">${sprite.join('')}</svg>`, 'image/svg+xml');
   };
 
-  const VIEWS = { icons: $('#icons-view'), examples: $('#examples'), stickers: $('#stickers') };
-  const open = (tab) => {
+  const VIEWS = { icons: $('#icons-view'), docs: $('#docs'), examples: $('#examples'), stickers: $('#stickers') };
+  const open = (tab, at) => {
     document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x.dataset.tab === tab));
     for (const [name, view] of Object.entries(VIEWS)) view.hidden = name !== tab;
     const show = VIEWS[tab];
     show.classList.remove('enter'); void show.offsetWidth; show.classList.add('enter');
     if (tab === 'examples') examplesView(show);
+    if (tab === 'docs') docsView(show, at);
     if (tab !== 'icons') pick(null);
     pills();
   };
@@ -285,8 +287,8 @@ function bind() {
     open(b.dataset.tab);
     try { history.replaceState(null, '', b.dataset.tab === 'icons' ? location.pathname + location.search : `#${b.dataset.tab}`); } catch {}
   };
-  // A link such as …/#examples opens that tab and goes straight to it.
-  const follow = () => { const tab = location.hash.slice(1); if (tab !== 'icons' && Object.hasOwn(VIEWS, tab)) { open(tab); VIEWS[tab].scrollIntoView({ behavior: 'instant' }); } };
+  // A link such as …/#examples or …/#docs-web opens that tab and goes straight to it.
+  const follow = () => { const [tab, at] = location.hash.slice(1).split('-'); if (Object.hasOwn(VIEWS, tab)) { open(tab, at); VIEWS[tab].scrollIntoView({ behavior: 'instant' }); } };
   addEventListener('hashchange', follow); setTimeout(follow, 60);
   $('#stk-grid').onclick = async (e) => {
     const b = e.target.closest('button'); if (!b) return;

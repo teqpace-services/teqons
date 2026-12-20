@@ -40,6 +40,7 @@
   .tabs { display:flex; gap:4px; padding:4px; border:1px solid rgba(255,255,255,.9); background:var(--glass); border-radius:999px; backdrop-filter:blur(16px); box-shadow:var(--shadow); }
   .tabs button { border:0; background:transparent; color:var(--muted); font:inherit; font-weight:600; font-size:14px; padding:8px 18px; border-radius:999px; cursor:pointer; }
   .tabs button.on { color:#fff; background:var(--ink); box-shadow:0 6px 16px rgba(11,21,38,.25); }
+  .tabs button i { font-style:normal; }
   .gh { color:var(--ink2); text-decoration:none; font-size:14px; font-weight:600; padding:8px 14px; border-radius:999px; background:var(--glass); border:1px solid rgba(255,255,255,.9); box-shadow:var(--shadow); }
   .gh:hover { color:var(--ink); background:#fff; }
 
@@ -185,6 +186,45 @@
     .demo { min-height:360px; } .code pre { height:320px; }
   }
 
+  /* Docs */
+  .go { display:flex; gap:18px; align-items:center; margin:0 0 26px; } .go .cta { padding:13px 22px; border-radius:16px; font-size:16px; text-decoration:none; }
+  .go .plain, .how { color:var(--ink); font-weight:600; text-underline-offset:4px; } .how { font-size:13px; }
+  #docs .intro { margin:10px 0 22px; } #docs .intro h2 { font-size:36px; letter-spacing:-1.2px; margin:0 0 6px; } #docs p { color:var(--ink2); font-size:16px; margin:0 0 14px; max-width:620px; }
+  #docs a:not(.cta) { color:var(--coral-text); text-underline-offset:3px; } #docs a.cta { display:inline-block; text-decoration:none; }
+  #docs { scroll-margin-top:24px; } .go .cta, #docs .cta { margin-left:0; } .snip pre { scrollbar-width:thin; scrollbar-color:#33415A transparent; }
+  .places { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; }
+  .places button { display:flex; align-items:center; justify-content:center; gap:12px; padding:16px 12px; border-radius:24px; border:2px solid transparent; background:var(--glass2); box-shadow:var(--shadow); color:var(--ink); font:inherit; font-size:17px; font-weight:700; cursor:pointer;
+    transition:border-color .3s var(--ease), transform .4s var(--spring), background .3s; }
+  .places button svg { flex:none; transition:transform .5s var(--spring); } .places button:hover svg { transform:scale(1.12) rotate(-5deg); } .places button:active { transform:scale(.97); }
+  .places button[aria-pressed=true] { border-color:var(--coral); background:#fff; }
+  #docs button:focus-visible, #docs summary:focus-visible, #docs a:focus-visible, .go a:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }
+  #docs .lead { margin:22px 0 6px; font-size:17px; }
+  #docs section { padding:44px 0 0; } #docs section h2 { font-size:27px; letter-spacing:-.8px; margin:0 0 4px; }
+  .steps { list-style:none; margin:0; padding:0; } .step { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:36px; align-items:center; padding:22px 0 22px 62px; }
+  .step::before { content:""; position:absolute; left:20px; top:0; bottom:0; width:2px; background:linear-gradient(var(--coral), var(--violet)); opacity:.35; } .step:first-child::before { top:50%; } .step:last-child::before { bottom:50%; }
+  .step .no { position:absolute; left:0; top:50%; translate:0 -50%; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:#fff; font-size:17px; box-shadow:0 0 0 6px var(--bg); }
+  .step h3 { font-size:20px; letter-spacing:-.4px; margin:0 0 4px; } #docs .step p { margin:0; } #docs .step .cta { margin-top:14px; }
+  .snip { position:relative; min-width:0; } .snip pre { font-size:13.5px; line-height:1.65; padding:17px 84px 17px 20px; border-radius:20px; white-space:pre; word-break:normal; overflow:auto; box-shadow:0 18px 40px rgba(11,21,38,.16); }
+  .snip .copy { position:absolute; right:9px; top:9px; border:0; border-radius:12px; padding:8px 12px; font:inherit; font-size:13px; font-weight:700; color:#fff; background:#5B48C9; cursor:pointer; } .snip .copy:hover { background:#6E5AE0; }
+  .snip .c { color:#8396AD; } .snip .s { color:#8BE0B4; } .snip .t { color:#7CC7FF; } .snip .k { color:#FF8FA6; } .snip .n { color:#C4B5FF; } .snip .d { color:#FFC98A; }
+  .result { display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding:16px 6px 0; } .result small { color:var(--muted); font-size:14px; }
+  .step dl { display:grid; grid-template-columns:auto 1fr; gap:12px 18px; margin:0; } .step dt { font-weight:800; } .step dd { margin:0; color:var(--ink2); }
+  .looks { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px; margin:18px 0 14px; }
+  .looks button { display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px; padding:18px 10px 16px; border:2px solid transparent; border-radius:24px; background:transparent; font:inherit; color:var(--ink); cursor:pointer; transition:background .3s, border-color .3s, transform .4s var(--spring); }
+  .looks button:hover { background:rgba(255,255,255,.7); } .looks button[aria-pressed=true] { background:#fff; border-color:var(--coral); } .looks button:active { transform:scale(.96); } .looks b { margin-top:8px; font-size:15px; } .looks small { color:var(--ink2); font-size:13px; line-height:1.4; }
+  #docs .tip { font-weight:700; color:var(--ink); }
+  .two { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:36px; align-items:center; margin-top:14px; }
+  #docs table { width:100%; border-collapse:collapse; font-size:15px; } #docs th { text-align:left; font-size:13px; color:var(--muted); font-weight:600; padding:0 14px 8px 0; } #docs td { padding:10px 14px 10px 0; border-top:1px solid var(--edge); vertical-align:top; } #docs td.note { color:var(--ink2); }
+  #docs td code { font:13px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color:#4A37B8; white-space:nowrap; }
+  .recipes { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:26px 24px; margin:16px 0 22px; align-items:start; } .recipes h3 { font-size:17px; margin:0 0 8px; } .soon-one { opacity:.75; }
+  .help details { border-top:1px solid var(--edge); } .help details:last-of-type { border-bottom:1px solid var(--edge); margin-bottom:18px; } .help summary { cursor:pointer; padding:15px 4px; font-weight:700; font-size:16px; } #docs .help details p { padding:0 4px 16px 20px; margin:0; }
+  @media (max-width: 900px) {
+    .step, .two, .recipes { grid-template-columns:minmax(0, 1fr); gap:14px; } .recipes { gap:24px; } .step { padding-left:54px; } .step .no { top:20px; translate:none; } .step:first-child::before { top:24px; } .step:last-child::before { bottom:auto; height:24px; }
+    .snip.tall pre { padding:56px 18px 18px; }
+    #docs thead { display:none; } #docs tr { display:grid; grid-template-columns:1fr auto; padding:11px 0; border-top:1px solid var(--edge); } #docs td { border:0; padding:0; font-weight:600; } #docs td.note { grid-column:1 / -1; font-weight:400; font-size:14px; } #docs td code { white-space:normal; overflow-wrap:anywhere; }
+    .places { grid-template-columns:repeat(2, minmax(0, 1fr)); } .looks { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+
   footer { color:var(--muted); font-size:13px; padding:40px 0 70px; text-align:center; }
   footer a { color:var(--coral-text); }
 
@@ -194,7 +234,7 @@
   @media (max-width: 640px) {
     .wrap { padding:0 14px; }
     nav .gh { display:none; }
-    .tabs button { padding:8px 11px; font-size:13.5px; white-space:nowrap; }
+    nav { gap:8px; } .tabs button { padding:8px 7px; font-size:12.5px; white-space:nowrap; } .tabs button i { display:none; }
     .logo svg { display:none; } .logo svg + svg { display:block; height:46px; }
     .bar { position:static; }
     .group { flex-wrap:wrap; width:100%; }
@@ -259,7 +299,7 @@
 <div class="wrap">
   <nav>
     <a class="logo" href="./" aria-label="Teqons, home"><!--wordmark--><!--mark--></a>
-    <div class="tabs" role="tablist"><button class="on" data-tab="icons" role="tab">Icons</button><button data-tab="examples" role="tab">Examples</button><button data-tab="stickers" role="tab">Chat stickers</button></div>
+    <div class="tabs" role="tablist"><button class="on" data-tab="icons" role="tab">Icons</button><button data-tab="docs" role="tab">How to use</button><button data-tab="examples" role="tab">Examples</button><button data-tab="stickers" role="tab"><i>Chat </i>Stickers</button></div>
     <a class="gh" href="https://github.com/teqpace-services/teqons" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
 
@@ -268,6 +308,7 @@
       <span class="eyebrow"><b></b> Open source · MIT · by Teqpace</span>
       <h1>Icons with <em>depth.</em></h1>
       <p class="lede">More than 2,500 original icons, each drawn once and shown ten ways, from a crisp line to bright stickers, frosted glass and glossy 3D. Your two colours, any weight, every platform.</p>
+      <div class="go"><a class="cta" href="#docs">Start using them</a><a class="plain" href="#examples">See examples</a></div>
       <div class="stats"><div><b id="s-icons">—</b><span>icons</span></div><div><b id="s-sections">—</b><span>sections</span></div><div><b>10</b><span>styles + tile</span></div><div><b id="s-stickers">—</b><span>chat stickers</span></div></div>
     </div>
     <div class="stage" id="stage"><div class="ring"></div></div>
@@ -313,6 +354,12 @@
   </div>
 </div>
 
+<div id="docs" class="wrap" hidden>
+  <div class="intro"><h2>How to use Teqons</h2><p>First, tell us what you are making. Then follow the steps. Each one takes a minute or less.</p></div>
+  <div class="places" role="group" aria-label="What are you making?"></div>
+  <div id="docs-page"></div>
+</div>
+
 <div id="examples" class="wrap" hidden>
   <div class="intro"><h2>See them in action</h2><p>Real app parts made with Teqons. Every one is live, so tap it. Then copy the code for Flutter, React or the web.</p></div>
   <div id="example-list"></div>
@@ -337,6 +384,7 @@
   <div id="d-row"></div>
   <div class="actions"><button id="d-svg">SVG</button><button id="d-png">PNG 512</button><button id="d-copy">Copy SVG</button></div>
   <pre id="d-code"></pre>
+  <a class="how" href="#docs">New to this? See how to use it</a>
 </aside>
 
 <script src="./icons.js"></script>

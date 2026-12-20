@@ -4,7 +4,7 @@
 
 **Open-source icons with depth, by [Teqpace](https://teqpace.com).** You get 2,545 original icons in 53 sections (media, arrows, money with the naira sign, food, health, devices and more), in ten styles, with two colours you choose, three weights, round or sharp corners and an optional tile, all from one drawing and on every platform.
 
-**[See and search every icon](https://teqons.teqpace.com)**
+**[See and search every icon](https://teqons.teqpace.com)** · **[How to use them, step by step](https://teqons.teqpace.com/#docs)**
 
 | Style | Short | What it is |
 |---|---|---|
@@ -45,11 +45,14 @@ Everything has two names, a long one and a short one. Use either; if you give bo
 | label | `label` (`title` in JS/React) | `l` |
 
 **Web (any framework)**
+```sh
+npm install @teqons/core
+```
+```js
+import { defineTeqonElement } from '@teqons/core';
+defineTeqonElement(); // turns on <teq> and <ti> for the whole page
+```
 ```html
-<script type="module">
-  import { defineTeqonElement } from 'https://cdn.jsdelivr.net/npm/@teqons/core/+esm';
-  defineTeqonElement(); // turns on <teq> and <ti> for the whole page
-</script>
 <ti n="wallet"></ti>
 <ti n="wallet" v="g" t sz="40"></ti>
 <teq name="wallet" variant="gel" tile size="40"></teq>
@@ -90,9 +93,9 @@ The soft shadows in `gel` and the blur in `frost` need Flutter 3.44 or later (`f
 
 | Platform | Package | Status |
 |---|---|---|
-| Web / JS / Web Component | `@teqons/core` (npm) | 0.4, ready to publish |
-| React | `@teqons/react` (npm) | 0.4, ready to publish |
-| Flutter | `teqons` (pub.dev) | 0.4, ready to publish |
+| Web, any framework | [`@teqons/core`](https://www.npmjs.com/package/@teqons/core) (npm) | ✅ 0.4 |
+| React | [`@teqons/react`](https://www.npmjs.com/package/@teqons/react) (npm) | ✅ 0.4 |
+| Flutter | [`teqons`](https://pub.dev/packages/teqons) (pub.dev) | ✅ 0.4 |
 | Vue, Svelte, Angular | `@teqons/vue` … | planned |
 | Android (Compose `ImageVector`) | Maven Central | planned |
 | iOS / macOS (custom SF Symbols, palette mode) | Swift Package | planned |
