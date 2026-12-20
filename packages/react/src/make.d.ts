@@ -24,7 +24,8 @@ export interface TeqonProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'title
   title?: string; l?: string;
 }
 export type TeqonComponent = ForwardRefExoticComponent<TeqonProps & RefAttributes<HTMLSpanElement>>;
-export declare function make(name: string): TeqonComponent;
+/** A component for an icon picked by name. Loads the whole set. */
+export declare function createTeqon(name: string): TeqonComponent;
 
 /** Any icon by name. Short: <Ti n="wallet" v="g" t />. Long: <Teqon name="wallet" variant="gel" tile /> */
 export type NamedTeqonProps = TeqonProps & ({ name: string; n?: string } | { n: string; name?: string });

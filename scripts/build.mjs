@@ -27,7 +27,11 @@ if (unplaced.length) throw new Error(`categories.json: no section for ${unplaced
 
 // 1. Core data
 write('packages/core/src/icons.json', JSON.stringify(icons));
-write('packages/core/src/icons.js', `export const icons = ${JSON.stringify(icons, null, 0)};\nexport const names = Object.keys(icons);\nexport const categories = ${JSON.stringify(categories)};\n`);
+// Each drawing is its own export, so bundlers keep only the ones an app uses.
+write('packages/core/src/drawings.js', list.map((n) => `export const ${pascal(n)} = ${JSON.stringify(icons[n])};`).join('\n') + '\n');
+write('packages/core/src/drawings.d.ts', `import type { TeqonDrawing } from './index.js';\n` + list.map((n) => `export declare const ${pascal(n)}: TeqonDrawing;`).join('\n') + '\n');
+write('packages/core/src/names.d.ts', `export type TeqonName =\n${list.map((n) => `  | '${n}'`).join('\n')};\n`);
+write('packages/core/src/icons.js', `import * as D from './drawings.js';\nexport const icons = {${list.map((n) => `${JSON.stringify(n)}:D.${pascal(n)}`).join(',')}};\nexport const names = Object.keys(icons);\nexport const categories = ${JSON.stringify(categories)};\n`);
 
 // 2. Static SVGs per style + sprite
 rmSync(join(root, 'dist/svg'), { recursive: true, force: true });
@@ -42,11 +46,11 @@ write('dist/teqons-sprite.svg', `<svg xmlns="http://www.w3.org/2000/svg" style="
 
 // 3. React components
 const reactIcons = list
-  .map((n) => `export const ${pascal(n)}Teqon = /*#__PURE__*/ make(${JSON.stringify(n)});`)
+  .map((n) => `export const ${pascal(n)}Teqon = /*#__PURE__*/ make(${JSON.stringify(n)}, D.${pascal(n)});`)
   .join('\n');
-write('packages/react/src/generated.js', `import { make } from './make.js';\n${reactIcons}\n`);
+write('packages/react/src/generated.js', `import * as D from '@teqons/core/drawings';\nimport { make } from './make.js';\n${reactIcons}\n`);
 write('packages/react/src/generated.d.ts',
-  `import type { TeqonComponent } from './make';\n` + list.map((n) => `export declare const ${pascal(n)}Teqon: TeqonComponent;`).join('\n') + '\n');
+  `import type { TeqonComponent } from './make.js';\n` + list.map((n) => `export declare const ${pascal(n)}Teqon: TeqonComponent;`).join('\n') + '\n');
 
 // 4. Flutter: the same drawings as typed constants
 const dartStr = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\$/g, '\\$')}'`;

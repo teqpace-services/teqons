@@ -1,4 +1,4 @@
-import type { TeqonComponent } from './make';
+import type { TeqonComponent } from './make.js';
 export declare const AbacusTeqon: TeqonComponent;
 export declare const AblutionKettleTeqon: TeqonComponent;
 export declare const AccountTeqon: TeqonComponent;

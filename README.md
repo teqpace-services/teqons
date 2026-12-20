@@ -70,6 +70,7 @@ import { Ti, Teqon, WalletTeqon } from '@teqons/react';
 <Teqon name="wallet" variant="gel" tile />
 <WalletTeqon variant="gel" tile size={32} secondary="#3FA34D" />
 ```
+With `WalletTeqon` and the other single components, an app bundles only the icons it imports. `Ti` and `Teqon` load the whole set.
 With server rendering, use React 18 or later so the ids inside the icons match between server and browser.
 
 **Flutter**
@@ -85,9 +86,9 @@ The soft shadows in `gel` and the blur in `frost` need Flutter 3.44 or later (`f
 
 | Platform | Package | Status |
 |---|---|---|
-| Web / JS / Web Component | `@teqons/core` (npm) | ✅ 0.3 |
-| React | `@teqons/react` (npm) | ✅ 0.3 |
-| Flutter | `teqons` (pub.dev) | ✅ 0.3 |
+| Web / JS / Web Component | `@teqons/core` (npm) | 0.4, ready to publish |
+| React | `@teqons/react` (npm) | 0.4, ready to publish |
+| Flutter | `teqons` (pub.dev) | 0.4, ready to publish |
 | Vue, Svelte, Angular | `@teqons/vue` … | planned |
 | Android (Compose `ImageVector`) | Maven Central | planned |
 | iOS / macOS (custom SF Symbols, palette mode) | Swift Package | planned |

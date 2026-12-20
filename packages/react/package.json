@@ -1,7 +1,7 @@
 {
   "name": "@teqons/react",
-  "version": "0.3.0",
-  "description": "Teqons icons as React components, in 10 styles: <WalletTeqon variant=\"gel\" />",
+  "version": "0.4.0",
+  "description": "2,545 Teqons icons as React components, in 10 styles: <WalletTeqon variant=\"gel\" />",
   "type": "module",
   "main": "src/index.js",
   "types": "src/index.d.ts",
@@ -11,6 +11,37 @@
     "react": ">=17"
   },
   "dependencies": {
-    "@teqons/core": "0.3.0"
+    "@teqons/core": "0.4.0"
+  },
+  "files": [
+    "src",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teqpace-services/teqons.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://teqpace-services.github.io/teqons/",
+  "bugs": "https://github.com/teqpace-services/teqons/issues",
+  "author": "Teqpace Services Ltd.",
+  "keywords": [
+    "icons",
+    "react",
+    "svg",
+    "react-components",
+    "gradient",
+    "sticker",
+    "teqpace"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
   }
 }

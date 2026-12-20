@@ -1,19 +1,35 @@
 {
   "name": "@teqons/core",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Teqons — 2,545 open-source icons in 10 styles (line, mono, solid, duo, duo outline, sticker, two-colour sticker, aurora, frost, gel 3D) by Teqpace. Framework-free renderer, <teq>/<ti> tags and data.",
   "type": "module",
   "main": "src/index.js",
   "exports": {
-    ".": "./src/index.js",
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./render": {
+      "types": "./src/render.d.ts",
+      "default": "./src/render.js"
+    },
+    "./drawings": {
+      "types": "./src/drawings.d.ts",
+      "default": "./src/drawings.js"
+    },
     "./icons.json": "./src/icons.json",
     "./tags": {
       "types": "./src/tags.d.ts"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "sideEffects": false,
   "license": "MIT",
-  "repository": "github:teqpace-services/teqons",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teqpace-services/teqons.git",
+    "directory": "packages/core"
+  },
   "keywords": [
     "icons",
     "gradient",
@@ -22,5 +38,16 @@
     "web-component",
     "teqpace",
     "african"
-  ]
+  ],
+  "types": "src/index.d.ts",
+  "files": [
+    "src",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://teqpace-services.github.io/teqons/",
+  "bugs": "https://github.com/teqpace-services/teqons/issues",
+  "author": "Teqpace Services Ltd."
 }

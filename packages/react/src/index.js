@@ -1,2 +1,2 @@
 export * from './generated.js';
-export { make as createTeqon, Teqon, Ti } from './make.js';
+export { createTeqon, Teqon, Ti } from './named.js';
