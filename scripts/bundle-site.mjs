@@ -19,7 +19,7 @@ writeFileSync(join(root, 'site/example-code.js'), exampleCode + '\n'); // for op
 const tags = `const { defineTeqonElement } = (({ icons, names, categories }, { renderTeqon, normalise, DEFAULTS, STYLES, STYLE_SHORT, WEIGHTS }) => {\n${plain('packages/core/src/index.js')}\nreturn { defineTeqonElement };\n})({ icons: window.TEQONS, names: Object.keys(window.TEQONS), categories: window.TEQON_CATEGORIES }, { renderTeqon, normalise, DEFAULTS, STYLES, STYLE_SHORT, WEIGHTS });`;
 const examples = `const { examplesView, colour } = (() => {\n${plain('site/examples.js').replace(/<\/script/g, '<\\/script')}\nreturn { examplesView, colour };\n})();`;
 const docs = `const { docsView } = (() => {\n${plain('site/docs.js').replace(/<\/script/g, '<\\/script')}\nreturn { docsView };\n})();`;
-const docsText = `const { DOCS } = (() => {\n${plain('site/docs-text.js').replace(/<\/script/g, '<\\/script')}\nreturn { DOCS };\n})();`;
+const docsText = `const { DOCS, ON_NPM } = (() => {\n${plain('site/docs-text.js').replace(/<\/script/g, '<\\/script')}\nreturn { DOCS, ON_NPM };\n})();`;
 const app = r('site/app.js').replace(/^import .*;\n/gm, '');
 let html = r('site/index.html')
   .replace('<!--wordmark-->', () => wordmark(LOOKS[''], { moving: true, eyes: 1.25 })).replace('<!--mark-->', () => mark(LOOKS[''], { moving: true, eyes: 1.25 }))

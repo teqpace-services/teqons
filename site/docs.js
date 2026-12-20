@@ -1,6 +1,6 @@
 // The Docs page: pick what you are making, follow the steps, copy the code. The words are in docs-text.js.
 import { colour } from './examples.js';
-import { DOCS } from './docs-text.js';
+import { DOCS, ON_NPM } from './docs-text.js';
 import { renderTeqon } from '../packages/core/src/render.js';
 
 const PLACES = ['flutter', 'web', 'react', 'design'];
@@ -14,6 +14,7 @@ function page() {
   const step = (s, i) => `<li class="step${s.code ? '' : ' wide'}"><div><b class="no">${i + 1}</b><h3>${s.title}</h3><p>${text(s.text)}</p>${s.go ? `<a class="cta" href="${s.go[1]}">${s.go[0]}</a>` : ''}</div>
     <div>${s.code ? block(s.code) : ''}${s.show ? `<div class="result">${s.code ? '<small>You get</small>' : ''}${s.show.map(([n, o]) => icon(n, o)).join('')}</div>` : ''}${s.rows ? `<dl>${s.rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : ''}</div></li>`;
   return `<p class="lead">${text(d.lead)}</p>
+  ${!ON_NPM && (place === 'web' || place === 'react') ? '<p class="wait"><b>Almost ready.</b> This package is not on npm yet, so step 1 will not work today. Until then, download the icons you need from the <a href="#icons">Icons page</a>.</p>' : ''}
   <ol class="steps">${d.steps.map(step).join('')}</ol>
   <section><h2>Choose a look</h2><p>Every icon comes in these ten styles. Tap one to see ${coded ? 'the code for it' : 'where to find it'}.</p>
     <div class="looks">${DOCS.styles.map(([id, name, use]) => `<button data-style="${id}" aria-pressed="${id === style}">${icon('wallet', { style: id, size: 52 })}<b>${name}</b><small>${use}</small></button>`).join('')}</div>

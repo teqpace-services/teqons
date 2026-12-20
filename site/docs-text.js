@@ -1,4 +1,7 @@
 // The words and code on the Docs page. scripts/docs.test.mjs checks every icon name and style used here.
+// Change to true once @teqons/core and @teqons/react are on npm: it takes the note off the Website and React steps.
+export const ON_NPM = false;
+
 const STYLE_USE = [
   ['line', 'Line', 'Most screens'], ['mono', 'Mono', 'One colour. Menus, and things that are off'], ['solid', 'Solid', 'Filled. Menus, and things that are on'],
   ['duo', 'Duo', 'Calm pages and settings'], ['duo-outline', 'Duo outline', 'Lists and categories'], ['sticker', 'Sticker', 'Fun screens. Best at 40 or bigger'],
