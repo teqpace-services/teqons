@@ -132,9 +132,9 @@ function detail() {
     state.weight !== 'regular' && `w: ${state.weight === 'thin' ? 1.5 : 2.5}`, state.corners === 'sharp' && 'c: TeqonCorners.sharp',
   ].filter(Boolean).map((x) => ', ' + x).join('');
   const pas = n.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
-  const fresh = window.TEQONS_NEW, isNew = fresh && !fresh.out && fresh.sections.includes(catOf[n]);
+  const fresh = window.TEQONS_NEW, isNew = fresh?.sections.includes(catOf[n]);
   $('#d-new').hidden = !isNew;
-  if (isNew) $('#d-new').textContent = `New icon: the code works from version ${fresh.version}, which is on its way. The downloads work now.`;
+  if (isNew) $('#d-new').textContent = fresh.note;
   const longJsx = long.replace(/^ name="[^"]*"/, '');
   $('#d-code').textContent =
 `<!-- Web -->

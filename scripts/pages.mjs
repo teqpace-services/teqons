@@ -78,7 +78,7 @@ for (const n of names) {
 <div class="looks">${DOCS.styles.map(([id, label, use]) => `<div data-look="${id}"><div class="pic">${renderTeqon(icons[n], { style: id, size: 96, id: `t-${n}-${id}` })}</div><h2>${label}</h2><p>${use}</p><div><button data-do="save">Download</button><button data-do="copy">Copy</button></div></div>`).join('')}</div>
 <p><a class="cta" href="/#icon-${n}">Change its colours, or get a PNG</a></p>
 <h2>Use it in code</h2>
-${isNew ? `<p class="note">${NEW.out ? `This icon needs Teqons ${NEW.version} or newer.` : `This icon is new. The code below works from version ${NEW.version}, which is on its way. The downloads above work now.`}</p>` : ''}
+${isNew ? `<p class="note">${NEW.note}</p>` : ''}
 <div class="codes">${code.map(([k, v]) => `<div><b>${k}</b><code>${esc(v)}</code><button>Copy</button></div>`).join('')}</div>
 <p>First time? <a href="/#docs">See how to add Teqons to your project</a>.</p>
 <h2>More from ${c}</h2>

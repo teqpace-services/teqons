@@ -101,7 +101,6 @@ export const DOCS = {
   },
   native: {
     label: 'React Native', icon: 'atom', lead: 'For iPhone and Android apps made with React Native or Expo.',
-    soon: 'Coming soon: this package is ready but not on npm yet. The steps below will work as soon as it is.',
     steps: [
       { title: 'Add Teqons to your app', text: 'Open a terminal in your app’s folder and run this. Made with Expo? Run npm install @teqons/react-native, then npx expo install react-native-svg.', code: 'npm install @teqons/react-native react-native-svg' },
       { title: 'Bring in the icon you want', text: 'Put this at the top of your screen’s file.', code: "import { WalletTeqon } from '@teqons/react-native';" },

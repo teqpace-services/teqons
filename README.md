@@ -93,11 +93,11 @@ The soft shadows in `gel` and the blur in `frost` need Flutter 3.44 or later (`f
 
 | Platform | Package | Status |
 |---|---|---|
-| Web, any framework | [`@teqons/core`](https://www.npmjs.com/package/@teqons/core) (npm) | ✅ 0.4 |
-| React | [`@teqons/react`](https://www.npmjs.com/package/@teqons/react) (npm) | ✅ 0.4 |
+| Web, any framework | [`@teqons/core`](https://www.npmjs.com/package/@teqons/core) (npm) | ✅ 0.5 |
+| React | [`@teqons/react`](https://www.npmjs.com/package/@teqons/react) (npm) | ✅ 0.5 |
 | Flutter | [`teqons`](https://pub.dev/packages/teqons) (pub.dev) | ✅ 0.4 |
 | Vue, Svelte, Angular | `@teqons/vue` … | planned |
-| React Native and Expo | `@teqons/react-native` (npm), [guide](packages/react-native) | ready, not on npm yet |
+| React Native and Expo | [`@teqons/react-native`](https://www.npmjs.com/package/@teqons/react-native) (npm), [guide](packages/react-native) | ✅ 0.5 |
 | Android (Jetpack Compose and views) | `com.teqpace:teqons` (Maven Central), [guide](packages/android) | ready, not on Maven Central yet |
 | iPhone, iPad and Mac (SwiftUI and UIKit) | Swift package: add `https://github.com/teqpace-services/teqons` in Xcode, [guide](packages/ios) | ✅ 0.5 |
 | Figma and FigJam | plugin, [guide](packages/figma) | ready, not in the Figma Community yet |

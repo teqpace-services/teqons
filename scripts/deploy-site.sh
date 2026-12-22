@@ -6,7 +6,9 @@ cd "$(dirname "$0")/.."
 [ "$1" = --quick ] || node scripts/stickers.mjs --chat
 npm run build
 remote=$(git remote get-url origin)
-tmp=$(mktemp -d)
+tmp=$(mktemp -d)/site
+# Start from the published version, without downloading its files, so that only what changed is uploaded.
+git clone -q --depth 1 --filter=blob:none --no-checkout --single-branch --branch gh-pages "$remote" "$tmp"
 for f in index.html icon section pages.css og.png favicon.svg sitemap.xml robots.txt; do cp -R "dist/site/$f" "$tmp/"; done
 sips -z 180 180 brand/teqons-app-icon.png --out "$tmp/apple-touch-icon.png" >/dev/null
 mkdir "$tmp/stickers" && cp dist/stickers/*.zip "$tmp/stickers/" && cp -R dist/stickers/preview "$tmp/stickers/"
@@ -14,9 +16,10 @@ mkdir "$tmp/stickers" && cp dist/stickers/*.zip "$tmp/stickers/" && cp -R dist/s
 [ -f site/CNAME ] && cp site/CNAME "$tmp/"
 touch "$tmp/.nojekyll"
 cd "$tmp"
-git init -q -b gh-pages
 git add -A
-git commit -q -m "Site from $(git -C "$OLDPWD" rev-parse --short HEAD)"
-git push -q -f "$remote" gh-pages
-cd - >/dev/null && rm -rf "$tmp"
-echo "Published to gh-pages."
+if git diff --cached --quiet; then echo "Nothing has changed since the last deploy."; else
+  git commit -q -m "Site from $(git -C "$OLDPWD" rev-parse --short HEAD)"
+  git push -q origin gh-pages
+  echo "Published to gh-pages."
+fi
+cd - >/dev/null && rm -rf "$(dirname "$tmp")"
