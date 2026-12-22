@@ -1,4 +1,4 @@
 {
-  "note": "New icon: on the web and in React it needs version 0.5 or newer. The Flutter update is on its way.",
+  "note": "New icon: it needs Teqons 0.5 or newer. If your app has an older version, update it first.",
   "sections": ["Travel and hotels", "Science and space", "Charts and data", "Energy and environment", "Construction and industry", "Kids and baby", "Civic and emergency", "Celebrations and holidays"]
 }

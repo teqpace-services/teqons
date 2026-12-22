@@ -95,7 +95,7 @@ The soft shadows in `gel` and the blur in `frost` need Flutter 3.44 or later (`f
 |---|---|---|
 | Web, any framework | [`@teqons/core`](https://www.npmjs.com/package/@teqons/core) (npm) | ✅ 0.5 |
 | React | [`@teqons/react`](https://www.npmjs.com/package/@teqons/react) (npm) | ✅ 0.5 |
-| Flutter | [`teqons`](https://pub.dev/packages/teqons) (pub.dev) | ✅ 0.4 |
+| Flutter | [`teqons`](https://pub.dev/packages/teqons) (pub.dev) | ✅ 0.5 |
 | Vue, Svelte, Angular | `@teqons/vue` … | planned |
 | React Native and Expo | [`@teqons/react-native`](https://www.npmjs.com/package/@teqons/react-native) (npm), [guide](packages/react-native) | ✅ 0.5 |
 | Android (Jetpack Compose and views) | `com.teqpace:teqons` (Maven Central), [guide](packages/android) | ready, not on Maven Central yet |
