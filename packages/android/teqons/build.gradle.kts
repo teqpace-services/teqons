@@ -3,6 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     `maven-publish`
+    signing
 }
 
 group = "com.teqpace"
@@ -41,18 +42,39 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 
+// Maven Central asks for a javadoc file with every release. Ours holds the guide.
+val guideJar by tasks.registering(Jar::class) {
+    archiveClassifier.set("javadoc")
+    from("../README.md")
+}
+
 publishing {
+    // ../publish.sh collects the finished files from this folder.
+    repositories { maven { name = "bundle"; url = uri(layout.buildDirectory.dir("central")) } }
     publications {
         register<MavenPublication>("release") {
             groupId = "com.teqpace"
             artifactId = "teqons"
             afterEvaluate { from(components["release"]) }
+            artifact(guideJar)
             pom {
                 name.set("Teqons")
                 description.set("2,981 open-source icons by Teqpace in 10 styles, for Jetpack Compose and Android views.")
                 url.set("https://teqons.teqpace.com")
                 licenses { license { name.set("MIT"); url.set("https://opensource.org/licenses/MIT") } }
+                developers { developer { id.set("teqpace"); name.set("Teqpace"); organization.set("Teqpace Services Ltd."); organizationUrl.set("https://teqpace.com") } }
+                scm {
+                    url.set("https://github.com/teqpace-services/teqons")
+                    connection.set("scm:git:https://github.com/teqpace-services/teqons.git")
+                    developerConnection.set("scm:git:ssh://git@github.com/teqpace-services/teqons.git")
+                }
             }
         }
     }
+}
+
+// Signed with the key already on this computer. Everyday builds and tests skip it.
+signing {
+    isRequired = providers.gradleProperty("sign").isPresent
+    if (isRequired) { useGpgCmd(); sign(publishing.publications["release"]) }
 }
