@@ -100,5 +100,5 @@ const paths = ['', 'icon/', ...Object.keys(categories).map((c) => `section/${slu
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('favicon.svg', appIcon(24, 86, 1.4));
-for (const f of ['pages.css', 'og.png']) copyFileSync(join(root, 'site', f), join(out, f));
+for (const f of ['pages.css', 'og.png', 'figma-plugin.mp4']) copyFileSync(join(root, 'site', f), join(out, f));
 console.log(`${paths.length} pages in the sitemap`);

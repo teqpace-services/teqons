@@ -9,7 +9,7 @@ remote=$(git remote get-url origin)
 tmp=$(mktemp -d)/site
 # Start from the published version, without downloading its files, so that only what changed is uploaded.
 git clone -q --depth 1 --filter=blob:none --no-checkout --single-branch --branch gh-pages "$remote" "$tmp"
-for f in index.html icon section pages.css og.png favicon.svg sitemap.xml robots.txt; do cp -R "dist/site/$f" "$tmp/"; done
+for f in index.html icon section pages.css og.png figma-plugin.mp4 favicon.svg sitemap.xml robots.txt; do cp -R "dist/site/$f" "$tmp/"; done
 sips -z 180 180 brand/teqons-app-icon.png --out "$tmp/apple-touch-icon.png" >/dev/null
 mkdir "$tmp/stickers" && cp dist/stickers/*.zip "$tmp/stickers/" && cp -R dist/stickers/preview "$tmp/stickers/"
 # Own address: point its DNS at teqpace-services.github.io first, then put the name in site/CNAME.

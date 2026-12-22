@@ -20,7 +20,13 @@ The same icons are ready for your developers on the web, in React and in Flutter
 
 **Tags:** icons, icon set, svg, 3d icons, stickers, ui icons
 
+**Category:** Icon Packs
+
+**Author:** Teqpace (figma.com/@teqpace)
+
 **Support contact:** hello@teqpace.com
+
+**Testing video:** https://teqons.teqpace.com/figma-plugin.mp4 (`site/figma-plugin.mp4`)
 
 **Network access:** none
 
@@ -28,5 +34,5 @@ The same icons are ready for your developers on the web, in React and in Flutter
 
 1. Try the plugin once in the Figma desktop app: **Plugins → Development → Import plugin from manifest…**, then choose `packages/figma/manifest.json`.
 2. Open **Plugins → Manage plugins**, find Teqons and choose **Publish**.
-3. If Figma says the id is not valid, let it make a new one, and put that number in `id` in `manifest.json`.
+3. The account needs two-factor sign-in turned on, or Figma won't publish. The real id is already in `manifest.json`: don't change it.
 4. Fill in the text above, add the two pictures, and send it for review.
