@@ -2,7 +2,7 @@
 
 # Teqons for Flutter
 
-2,545 free icons for your Flutter app, each in 10 styles, made by [Teqpace](https://teqpace.com).
+2,981 free icons for your Flutter app, each in 10 styles, made by [Teqpace](https://teqpace.com).
 
 You add one package, write one short line, and an icon appears. You can change its style, its two colours, its size and its thickness without downloading any picture files.
 
@@ -190,7 +190,7 @@ Teqons have two colours, so they don't copy the theme's single one. Pass it your
 **The `gel` shadows or the `frost` blur look hard-edged.**
 The soft version needs Flutter 3.44 or newer. Run `flutter upgrade`.
 
-**Will 2,545 icons make my app big?**
+**Will 2,981 icons make my app big?**
 They add about 1 MB before your app is compressed. They are drawn from code, so they stay sharp at any size and work without internet.
 
 Still stuck, or missing an icon? [Tell us on GitHub](https://github.com/teqpace-services/teqons/issues).

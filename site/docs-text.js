@@ -9,7 +9,7 @@ const camel = (s) => s.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 export const DOCS = {
   styles: STYLE_USE,
   flutter: {
-    label: 'Flutter', icon: 'mobile', lead: 'For Android, iPhone, web and desktop apps made with Flutter 3.27 or newer.',
+    label: 'Flutter', icon: 'devices', lead: 'For Android, iPhone, web and desktop apps made with Flutter 3.27 or newer.',
     steps: [
       { title: 'Add Teqons to your app', text: 'Open a terminal in your app’s folder and run this.', code: 'flutter pub add teqons' },
       { title: 'Tell your file about it', text: 'Put this line at the very top of the Dart file where you want the icon.', code: "import 'package:teqons/teqons.dart';" },
@@ -35,7 +35,7 @@ export const DOCS = {
       ['I can’t see the icon on a dark background', 'The normal main colour is dark navy. Choose a light one: primary: Colors.white.'],
       ['There is an empty space where the icon should be', 'The name is probably misspelt. A wrong name never crashes your app, it just draws nothing.'],
       ['The shadows or the frosted blur look hard-edged', 'The soft version needs Flutter 3.44 or newer. Run flutter upgrade.'],
-      ['Will 2,545 icons make my app big?', 'They add about 1 MB before your app is compressed. They stay sharp at any size and work without internet.'],
+      ['Will 2,981 icons make my app big?', 'They add about 1 MB before your app is compressed. They stay sharp at any size and work without internet.'],
     ],
     more: ['the full Flutter guide on pub.dev', 'https://pub.dev/packages/teqons'],
   },
@@ -99,6 +99,90 @@ export const DOCS = {
     ],
     more: ['every option, with short names too', 'https://github.com/teqpace-services/teqons#use-it'],
   },
+  native: {
+    label: 'React Native', icon: 'atom', lead: 'For iPhone and Android apps made with React Native or Expo.',
+    soon: 'Coming soon: this package is ready but not on npm yet. The steps below will work as soon as it is.',
+    steps: [
+      { title: 'Add Teqons to your app', text: 'Open a terminal in your app’s folder and run this. Made with Expo? Run npm install @teqons/react-native, then npx expo install react-native-svg.', code: 'npm install @teqons/react-native react-native-svg' },
+      { title: 'Bring in the icon you want', text: 'Put this at the top of your screen’s file.', code: "import { WalletTeqon } from '@teqons/react-native';" },
+      { title: 'Use it', text: 'Write it anywhere you would put a view.', code: '<WalletTeqon />', show: [['wallet', { size: 64 }]] },
+    ],
+    look: (style) => (style === 'line' ? '<WalletTeqon />' : `<WalletTeqon variant="${style}" />`),
+    settings: [
+      ['Size', 'size={48}', 'Normally 24'], ['Main colour', 'primary="#3f51b5"', 'Normally dark navy. color works too'], ['Second colour', 'secondary="#ff9800"', 'For the small details'],
+      ['Line thickness', 'weight="thin"', 'thin, regular or bold'], ['Corners', 'corners="sharp"', 'Normally round'], ['Tile behind it', 'tile', 'A rounded square, like an app icon'],
+      ['Words for screen readers', 'title="Wallet"', 'Read aloud to people who can’t see the icon'],
+    ],
+    all: '<WalletTeqon\n  variant="gel"\n  size={48}\n  primary="#3f51b5"\n  secondary="#ff9800"\n/>',
+    allShow: ['wallet', { style: 'gel', size: 48, primary: '#3F51B5', secondary: '#FF9800' }],
+    find: { text: 'Search on the Icons page and note the name. In your code, take out the dashes, start each word with a capital, and add Teqon at the end.', code: "// arrow-right becomes:\nimport { ArrowRightTeqon } from '@teqons/react-native';\n\n// or choose by name. This loads every icon:\nimport { Teqon } from '@teqons/react-native';\n<Teqon name=\"arrow-right\" />" },
+    recipes: [
+      { title: 'An icon people can tap', code: "import { Pressable } from 'react-native';\nimport { HeartTeqon } from '@teqons/react-native';\n\n<Pressable onPress={like}>\n  <HeartTeqon size={32} variant={liked ? 'gel' : 'mono'} title=\"Like\" />\n</Pressable>" },
+      { title: 'On a tile, in your colours', code: '<BellTeqon variant="aurora" tile size={40} primary="#123524" secondary="#3FA34D" />' },
+    ],
+    help: [
+      ['It says the icon is not exported', 'Check the name: arrow-right becomes ArrowRightTeqon, with a capital for each word and Teqon at the end.'],
+      ['Nothing shows, or it says react-native-svg is missing', 'Install it as in step 1, then stop your app and start it again. With Expo, use npx expo install react-native-svg so the version matches.'],
+      ['The Gel or Frost shadows don’t show', 'They need react-native-svg 15.6 or newer. Update it.'],
+      ['I can’t see the icon on a dark background', 'The normal main colour is dark navy. Choose a light one: primary="white".'],
+    ],
+    more: ['every option, with short names too', 'https://github.com/teqpace-services/teqons/tree/main/packages/react-native#readme'],
+  },
+  android: {
+    label: 'Android', icon: 'mobile', lead: 'For Android apps written in Kotlin with Jetpack Compose, or with ordinary Android views. Android 5.0 or newer.',
+    soon: 'Coming soon: this library is ready but not on Maven Central yet. Until it is, the guide on GitHub shows how to add it from the Teqons folder.',
+    steps: [
+      { title: 'Add Teqons to your app', text: 'Open build.gradle.kts in your app folder, add this line inside dependencies { … }, then press Sync Now.', code: 'implementation("com.teqpace:teqons:0.1.0")' },
+      { title: 'Tell your file about it', text: 'Put this line at the top of the Kotlin file where you want the icon.', code: 'import com.teqpace.teqons.*' },
+      { title: 'Use an icon', text: 'Write it anywhere in a Compose screen.', code: 'Teqon(Teqons.Wallet)', show: [['wallet', { size: 64 }]] },
+    ],
+    look: (style) => (style === 'line' ? 'Teqon(Teqons.Wallet)' : `Teqon(Teqons.Wallet, style = TeqonStyle.${camel('-' + style)})`),
+    settings: [
+      ['Size', 'size = 48.dp', 'Normally 24.dp'], ['Main colour', 'color = Color(0xFF3F51B5)', 'Normally dark navy'], ['Second colour', 'secondary = Color(0xFFFF9800)', 'For the small details'],
+      ['Line thickness', 'weight = TeqonWeight.Thin', 'Thin, Regular or Bold'], ['Corners', 'corners = TeqonCorners.Sharp', 'Normally round'], ['Tile behind it', 'tile = true', 'A rounded square, like an app icon'],
+      ['Words for screen readers', 'contentDescription = "Wallet"', 'Read aloud by TalkBack'],
+    ],
+    all: 'Teqon(\n    Teqons.Wallet,\n    size = 48.dp,\n    style = TeqonStyle.Gel,\n    color = Color(0xFF3F51B5),\n    secondary = Color(0xFFFF9800),\n)',
+    allShow: ['wallet', { style: 'gel', size: 48, primary: '#3F51B5', secondary: '#FF9800' }],
+    find: { text: 'Search on the Icons page and note the name. In your code, take out the dashes and start each word with a capital. You can also type “Teqons.” and let Android Studio suggest names.', code: '// arrow-right becomes:\nTeqon(Teqons.ArrowRight)\n\n// or use the plain name, for example from your server:\nTeqon("arrow-right")' },
+    recipes: [
+      { title: 'An icon people can tap', code: 'IconButton(onClick = { /* search */ }) {\n    Teqon(Teqons.Search, contentDescription = "Search")\n}' },
+      { title: 'In an ordinary ImageView', code: 'imageView.setTeqon(\n    Teqons.Wallet,\n    TeqonOptions(style = TeqonStyle.Gel, tile = true),\n)' },
+    ],
+    help: [
+      ['There is an empty space where the icon should be', 'The name is probably misspelt. A wrong name never crashes your app, it just draws nothing.'],
+      ['I can’t see the icon on a dark background', 'The normal main colour is dark navy. Choose a light one: color = Color.White.'],
+      ['Will it make my app big?', 'About 380 KB. The icons are drawn on the phone, so there are no picture files.'],
+    ],
+    more: ['the full Android guide', 'https://github.com/teqpace-services/teqons/tree/main/packages/android#readme'],
+  },
+  ios: {
+    label: 'iPhone', icon: 'tablet', lead: 'For iPhone, iPad and Mac apps made with SwiftUI or UIKit. iOS 15 or macOS 12 and newer.',
+    steps: [
+      { title: 'Add Teqons to your app', text: 'In Xcode, choose File, then Add Package Dependencies…, paste this address in the search box, and press Add Package.', code: 'https://github.com/teqpace-services/teqons' },
+      { title: 'Tell your file about it', text: 'Put this line at the top of the Swift file where you want the icon.', code: 'import Teqons' },
+      { title: 'Use an icon', text: 'Write it anywhere you would put a view.', code: 'Teqon(.wallet)', show: [['wallet', { size: 64 }]] },
+    ],
+    look: (style) => (style === 'line' ? 'Teqon(.wallet)' : `Teqon(.wallet, style: .${camel(style)})`),
+    settings: [
+      ['Size', 'size: 48', 'Normally 24'], ['Main colour', 'color: .indigo', 'Normally dark navy'], ['Second colour', 'secondary: .orange', 'For the small details'],
+      ['Tile behind it', 'tile: true', 'A rounded square, like an app icon'], ['Line thickness', 'weight: .thin', '.thin, .regular or .bold'], ['Corners', 'corners: .sharp', 'Normally round'],
+      ['Words for screen readers', 'label: "Wallet"', 'Read aloud by VoiceOver'],
+    ],
+    all: 'Teqon(.wallet, style: .gel, size: 48, color: .indigo, secondary: .orange)',
+    allShow: ['wallet', { style: 'gel', size: 48, primary: '#3F51B5', secondary: '#FF9800' }],
+    find: { text: 'Search on the Icons page and note the name. In your code, write it after a dot, take out the dashes and give the next letter a capital. You can also type “Teqon(.” and let Xcode suggest names.', code: '// arrow-right becomes:\nTeqon(.arrowRight)\n\n// or use the plain name, for example from your server:\nTeqon("arrow-right")' },
+    recipes: [
+      { title: 'A button', code: 'Button {\n    pay()\n} label: {\n    Label {\n        Text("Pay now")\n    } icon: {\n        Teqon(.wallet, color: .white, secondary: .white)\n    }\n}' },
+      { title: 'In UIKit', code: 'imageView.image = UIImage.teqon(.wallet, style: .gel, size: 48)' },
+    ],
+    help: [
+      ['The settings give an error', 'They must come in the order of the table above. You can leave any of them out.'],
+      ['There is an empty space where the icon should be', 'The name is probably misspelt. A wrong name never crashes your app, it just draws nothing.'],
+      ['Will it make my app big?', 'About 570 KB. The icons are drawn on the phone, so there are no picture files.'],
+    ],
+    more: ['the full iPhone guide', 'https://github.com/teqpace-services/teqons/tree/main/packages/ios#readme'],
+  },
   design: {
     label: 'No code', icon: 'palette', lead: 'For Figma, Canva, PowerPoint, Word, flyers and social posts. You only need to download a picture.',
     steps: [
@@ -109,7 +193,7 @@ export const DOCS = {
     ],
     look: (style) => `Choose “${STYLE_USE.find(([s]) => s === style)[1]}” in the Style row`,
     help: [
-      ['Is there a Figma or Canva plugin?', 'Not yet. For now, download the icons you need, as above.'],
+      ['Is there a Figma or Canva plugin?', 'A Figma plugin is on its way to the Figma Community: search every icon, pick a style and colours, and drop it on your page. There is no Canva app yet, so for Canva download the icons as above.'],
       ['Can I use them in work I get paid for?', 'Yes. The icons are free for personal and paid work, and you don’t have to credit us.'],
       ['The SVG looks wrong in my design app', 'Some apps drop the glass, glow and shadows. Use the PNG for those styles.'],
       ['Can I get the chat stickers too?', 'Yes, on the Chat stickers page. They are free to send and share, but please ask before you sell them.'],

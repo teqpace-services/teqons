@@ -3,7 +3,7 @@ import { colour } from './examples.js';
 import { DOCS } from './docs-text.js';
 import { renderTeqon } from '../packages/core/src/render.js';
 
-const PLACES = ['flutter', 'web', 'react', 'design'];
+const PLACES = ['flutter', 'web', 'react', 'native', 'android', 'ios', 'design'];
 const icon = (name, o) => renderTeqon(window.TEQONS[name], o);
 const text = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const block = (code) => `<div class="snip${code.includes('\n') ? ' tall' : ''}"><pre tabindex="0"><code>${colour(code)}</code></pre><button class="copy" aria-label="Copy this code">Copy</button></div>`;
@@ -13,7 +13,7 @@ function page() {
   const d = DOCS[place], coded = !!d.settings;
   const step = (s, i) => `<li class="step${s.code ? '' : ' wide'}"><div><b class="no">${i + 1}</b><h3>${s.title}</h3><p>${text(s.text)}</p>${s.go ? `<a class="cta" href="${s.go[1]}">${s.go[0]}</a>` : ''}</div>
     <div>${s.code ? block(s.code) : ''}${s.show ? `<div class="result">${s.code ? '<small>You get</small>' : ''}${s.show.map(([n, o]) => icon(n, o)).join('')}</div>` : ''}${s.rows ? `<dl>${s.rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : ''}</div></li>`;
-  return `<p class="lead">${text(d.lead)}</p>
+  return `<p class="lead">${text(d.lead)}</p>${d.soon ? `<p class="tip soon">${text(d.soon)}</p>` : ''}
   <ol class="steps">${d.steps.map(step).join('')}</ol>
   <section><h2>Choose a look</h2><p>Every icon comes in these ten styles. Tap one to see ${coded ? 'the code for it' : 'where to find it'}.</p>
     <div class="looks">${DOCS.styles.map(([id, name, use]) => `<button data-style="${id}" aria-pressed="${id === style}">${icon('wallet', { style: id, size: 52 })}<b>${name}</b><small>${use}</small></button>`).join('')}</div>

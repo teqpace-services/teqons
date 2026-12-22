@@ -1,0 +1,14 @@
+{
+  "name": "@teqons/figma",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Teqons for Figma: search 2,981 open-source icons, pick a style and colours, and add them to the canvas as editable vectors.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs && node --check dist/code.js && node check.mjs"
+  },
+  "license": "MIT",
+  "author": "Teqpace Services Ltd.",
+  "homepage": "https://teqons.teqpace.com"
+}

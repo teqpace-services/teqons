@@ -1,12 +1,13 @@
 # TeqMoji stickers
 
-Teq, our mascot, in eight packs. Teq is a small gold flame with red hands and feet, and the red wave of the Teqpace logo for hair. In the Love pack Teq has a friend: the navy Teq with a gold bow. In the Guys and Ladies packs Teq wears ten hairstyles, from a low cut and locs to braids and shuku. Every sticker comes still and moving. They are free to chat with and share, but not to sell or use as a brand: see the [licence](LICENCE.md).
+Teq, our mascot, in nine packs. Teq is a small gold flame with red hands and feet, and the red wave of the Teqpace logo for hair. In the Love pack Teq has a friend: the navy Teq with a gold bow. In the Guys and Ladies packs Teq wears ten hairstyles, from a low cut and locs to braids and shuku. Every sticker comes still and moving. They are free to chat with and share, but not to sell or use as a brand: see the [licence](LICENCE.md).
 
 | Pack | Folder |
 |---|---|
 | Naija | [`naija/`](naija/) |
 | Teqpace (our navy, red and white) | [`teqpace/`](teqpace/) |
 | Every Day | [`every-day/`](every-day/) |
+| Chat | [`chat/`](chat/) |
 | Love | [`love/`](love/) |
 | Hustle | [`hustle/`](hustle/) |
 | Party | [`party/`](party/) |

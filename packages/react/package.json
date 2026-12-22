@@ -1,7 +1,7 @@
 {
   "name": "@teqons/react",
   "version": "0.4.0",
-  "description": "2,545 Teqons icons as React components, in 10 styles: <WalletTeqon variant=\"gel\" />",
+  "description": "2,981 Teqons icons as React components, in 10 styles: <WalletTeqon variant=\"gel\" />",
   "type": "module",
   "main": "src/index.js",
   "types": "src/index.d.ts",

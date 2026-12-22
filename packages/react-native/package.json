@@ -1,0 +1,59 @@
+{
+  "name": "@teqons/react-native",
+  "version": "0.4.0",
+  "description": "2,981 Teqons icons for React Native and Expo, in 10 styles: <WalletTeqon variant=\"gel\" />",
+  "type": "module",
+  "main": "src/index.js",
+  "react-native": "src/index.js",
+  "types": "src/index.d.ts",
+  "sideEffects": false,
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=17",
+    "react-native": "*",
+    "react-native-svg": ">=15.6.0"
+  },
+  "dependencies": {
+    "@teqons/core": "^0.4.0"
+  },
+  "files": [
+    "src",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teqpace-services/teqons.git",
+    "directory": "packages/react-native"
+  },
+  "homepage": "https://teqons.teqpace.com",
+  "bugs": "https://github.com/teqpace-services/teqons/issues",
+  "author": "Teqpace Services Ltd.",
+  "keywords": [
+    "icons",
+    "react-native",
+    "expo",
+    "svg",
+    "react-native-svg",
+    "gradient",
+    "sticker",
+    "teqpace"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "react": "^19.1.0",
+    "react-test-renderer": "^19.1.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --import ./test/setup.mjs --test test/*.test.mjs"
+  }
+}

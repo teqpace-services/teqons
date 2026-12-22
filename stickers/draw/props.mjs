@@ -2,6 +2,10 @@
 import { C, pc, top, circ, ell, rr } from './kit.mjs';
 const rays = (r1, r2, as) => as.map((a) => { const q = a * Math.PI / 180, f = (r) => `${(r * Math.cos(q)).toFixed(1)} ${(r * Math.sin(q)).toFixed(1)}`; return `M${f(r1)}L${f(r2)}`; }).join('');
 const star = (r, k = .5, n = 5) => 'M' + [...Array(n * 2)].map((_, i) => { const R = i % 2 ? r * k : r, a = Math.PI * i / n; return `${(R * Math.sin(a)).toFixed(1)} ${(-R * Math.cos(a)).toFixed(1)}`; }).join('L') + 'Z';
+// an arc of a circle round 0,0, angles in degrees (0 is right, 90 is down)
+const arc = (r, a, b) => { const p = (d) => `${(r * Math.cos(d * Math.PI / 180)).toFixed(1)} ${(r * Math.sin(d * Math.PI / 180)).toFixed(1)}`; return `M${p(a)}A${r} ${r} 0 0 1 ${p(b)}`; };
+// a heart-shaped clover leaf, its tip at 0,0 and its lobes turned outward by a degrees
+const leaf = (a) => { const q = a * Math.PI / 180, c = Math.cos(q), s = Math.sin(q); return 'M0 0C-30 -10 -28 -40 -13 -40C-6 -40 0 -35 0 -29C0 -35 6 -40 13 -40C28 -40 30 -10 0 0Z'.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${(x * c - y * s).toFixed(1)} ${(x * s + y * c).toFixed(1)}`); };
 const shine = (d) => top(d, null, 5, '#fff', 'opacity=".75"');
 const NAIRA = 'M-11 15V-15L11 15V-15M-19 -5H19M-19 5H19';
 export const P = {
@@ -70,6 +74,11 @@ export const P = {
   barbell: () => [pc('M-118 0H118', null, 18), top('M-118 0H118', null, 8, C.grey), ...[-1, 1].flatMap((q) => [pc(rr(q * 96 - 11, -38, 22, 76, 8), 'url(#tr)'), pc(rr(q * 120 - 8, -25, 16, 50, 7), '#22364F')])],
   clipper: () => [pc('M0 44Q0 66 16 74', null, 8), pc('M-20 -22H20L15 34Q12 46 0 46T-15 34Z', '#22364F'), pc('M-22 -42H22V-22H-22Z', C.grey), top('M-14 -42V-52M-5 -42V-52M5 -42V-52M14 -42V-52', null, 5), top(rr(-5, -8, 10, 22, 5), C.red, 0)],
   handbag: () => [pc('M-22 -22C-22 -66 22 -66 22 -22', null, 9), pc('M-40 -24H40L48 30Q48 42 36 42H-36Q-48 42 -48 30Z', 'url(#tr)'), top('M-42 -10Q0 18 42 -10', null, 5, C.gold), top(circ(0, 6, 8), C.gold, 0)],
+  clover: () => [pc('M0 6Q6 40 24 62', null, 8, C.green), ...[45, 135, 225, 315].map((a) => pc(leaf(a), C.green, 5)), top(circ(0, 0, 7), '#BDEBCB', 0)],
+  shield: () => [pc('M0 -52C18 -40 34 -38 46 -40C48 10 36 40 0 58C-36 40 -48 10 -46 -40C-34 -38 -18 -40 0 -52Z', C.blue), top('M-20 2L-5 17L22 -14', null, 11, '#fff'), shine('M-30 -26Q-30 -4 -24 12')],
+  buoy: () => [pc(circ(0, 0, 36), null, 28, '#fff'), top([45, 135, 225, 315].map((a) => arc(36, a - 20, a + 20)).join(''), null, 28, C.red), top(circ(0, 0, 50), null, 3, '#4C74B4'), top(circ(0, 0, 22), null, 3, '#4C74B4')],
+  rainbow: () => [[56, C.red], [43, C.gold], [30, C.sky]].map(([r, c]) => pc(arc(r, 180, 360), null, 13, c)),
+  snow: (c = C.sky) => [pc(rays(0, 30, [0, 60, 120, 180, 240, 300]) + [30, 90, 150, 210, 270, 330].map((a) => { const q = (a - 90) * Math.PI / 180, x = 18 * Math.cos(q), y = 18 * Math.sin(q), b = (d) => `${(x + 10 * Math.cos(q + d)).toFixed(1)} ${(y + 10 * Math.sin(q + d)).toFixed(1)}`; return `M${b(2.4)}L${x.toFixed(1)} ${y.toFixed(1)}L${b(-2.4)}`; }).join(''), null, 7, c)],
   pole: () => [pc('M0 -56V58', null, 14), top('M0 -56V58', null, 5, C.brown), pc('M-38 -40H38M-28 -22H28', null, 9, C.brown), pc('M38 -40Q60 -16 84 -22M-38 -40Q-60 -16 -84 -22', null, 4)],
 };
 // Worn on Teq's body (drawn with Teq, in Teq's own space).
@@ -89,4 +98,6 @@ export const W = {
   glasses: () => [top('M-8 -8Q0 -14 8 -8M-80 -8L-96 -14M80 -8L96 -14', null, 7), top(ell(-43, -2, 36, 44), null, 7), top(ell(43, -2, 36, 44), null, 7)],
   bunny: () => [pc('M-44 -84C-76 -140 -66 -186 -44 -184C-22 -180 -18 -130 -16 -94Z', '#fff'), pc('M44 -84C76 -140 66 -186 44 -184C22 -180 18 -130 16 -94Z', '#fff'), top('M-44 -108Q-54 -146 -44 -164M44 -108Q54 -146 44 -164', null, 9, C.pink)],
   zip: () => [top('M-28 40H28M-20 32V48M-7 32V48M7 32V48M20 32V48', null, 5)],
+  plaster: () => [pc('M56 50L86 80', null, 17, '#F5C99B'), pc('M86 50L56 80', null, 17, '#F5C99B'), top(circ(71, 65, 4), '#D9A06C', 0)],
+  scarf: (c = C.blue) => [pc('M42 84L52 142L80 136L72 80Z', c), pc('M-100 54Q0 100 100 54L98 82Q0 130 -98 82Z', c), top('M-88 74Q0 112 88 74', null, 6, '#fff', 'opacity=".7"'), top('M52 104L76 100M56 124L78 120', null, 6, '#fff', 'opacity=".7"')],
 };

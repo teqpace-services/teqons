@@ -1,0 +1,400 @@
+{
+ "id": "chat",
+ "name": "Chat",
+ "about": "Quick replies: welcome, BRB, typing, oops, get well soon and more.",
+ "publisher": "Teqpace",
+ "licence": "https://github.com/teqpace-services/teqons/blob/main/stickers/LICENCE.md",
+ "tray": "tray.svg",
+ "stickers": [
+  {
+   "id": "good-afternoon",
+   "phrase": "Good afternoon",
+   "emoji": [
+    "☀️",
+    "😊"
+   ],
+   "fit": [
+    0.813,
+    33.523,
+    72.975
+   ]
+  },
+  {
+   "id": "good-evening",
+   "phrase": "Good evening",
+   "emoji": [
+    "🌙",
+    "😊"
+   ],
+   "fit": [
+    0.898,
+    17.592,
+    45.878
+   ]
+  },
+  {
+   "id": "welcome",
+   "phrase": "Welcome!",
+   "emoji": [
+    "🤗",
+    "🎉"
+   ],
+   "fit": [
+    0.854,
+    37.901,
+    48.571
+   ]
+  },
+  {
+   "id": "see-you-soon",
+   "phrase": "See you soon",
+   "emoji": [
+    "👋",
+    "⏰"
+   ],
+   "fit": [
+    0.882,
+    31.632,
+    51.909
+   ]
+  },
+  {
+   "id": "brb",
+   "phrase": "BRB",
+   "emoji": [
+    "🏃",
+    "⏳"
+   ],
+   "fit": [
+    0.816,
+    58.89,
+    56.034
+   ]
+  },
+  {
+   "id": "youre-welcome",
+   "phrase": "You're welcome",
+   "emoji": [
+    "😊",
+    "🙏"
+   ],
+   "fit": [
+    0.888,
+    14,
+    54.851
+   ]
+  },
+  {
+   "id": "me-too",
+   "phrase": "Me too!",
+   "emoji": [
+    "🙋",
+    "✋"
+   ],
+   "fit": [
+    0.837,
+    47.495,
+    42.471
+   ]
+  },
+  {
+   "id": "good-luck",
+   "phrase": "Good luck!",
+   "emoji": [
+    "🍀",
+    "🤞"
+   ],
+   "fit": [
+    0.88,
+    27.2,
+    48.32
+   ]
+  },
+  {
+   "id": "get-well-soon",
+   "phrase": "Get well soon",
+   "emoji": [
+    "🤒",
+    "💐"
+   ],
+   "fit": [
+    0.89,
+    19.338,
+    50.478
+   ]
+  },
+  {
+   "id": "stay-safe",
+   "phrase": "Stay safe",
+   "emoji": [
+    "🛡️",
+    "🙏"
+   ],
+   "fit": [
+    0.882,
+    21.494,
+    36.04
+   ]
+  },
+  {
+   "id": "busy",
+   "phrase": "Busy!",
+   "emoji": [
+    "😵‍💫",
+    "📚"
+   ],
+   "fit": [
+    0.839,
+    38.326,
+    37.906
+   ]
+  },
+  {
+   "id": "so-sleepy",
+   "phrase": "So sleepy",
+   "emoji": [
+    "🥱",
+    "😴"
+   ],
+   "fit": [
+    0.858,
+    17.433,
+    39.745
+   ]
+  },
+  {
+   "id": "shh",
+   "phrase": "Shh!",
+   "emoji": [
+    "🤫",
+    "🙊"
+   ],
+   "fit": [
+    0.877,
+    6.109,
+    35.92
+   ]
+  },
+  {
+   "id": "oops",
+   "phrase": "Oops!",
+   "emoji": [
+    "😬",
+    "☕"
+   ],
+   "fit": [
+    0.827,
+    16.896,
+    37.166
+   ]
+  },
+  {
+   "id": "yay",
+   "phrase": "Yay!",
+   "emoji": [
+    "🙌",
+    "🥳"
+   ],
+   "fit": [
+    0.805,
+    47.824,
+    47.824
+   ]
+  },
+  {
+   "id": "ouch",
+   "phrase": "Ouch!",
+   "emoji": [
+    "🤕",
+    "💫"
+   ],
+   "fit": [
+    0.863,
+    15.294,
+    32.118
+   ]
+  },
+  {
+   "id": "help",
+   "phrase": "Help!",
+   "emoji": [
+    "🆘",
+    "😰"
+   ],
+   "fit": [
+    0.836,
+    35.316,
+    39.078
+   ]
+  },
+  {
+   "id": "bored",
+   "phrase": "Bored",
+   "emoji": [
+    "😑",
+    "🥱"
+   ],
+   "fit": [
+    0.866,
+    25.689,
+    31.317
+   ]
+  },
+  {
+   "id": "cant-wait",
+   "phrase": "Can't wait!",
+   "emoji": [
+    "🤩",
+    "🎁"
+   ],
+   "fit": [
+    0.867,
+    35.685,
+    49.996
+   ]
+  },
+  {
+   "id": "so-cute",
+   "phrase": "So cute!",
+   "emoji": [
+    "🥰",
+    "💕"
+   ],
+   "fit": [
+    0.864,
+    35.607,
+    37.336
+   ]
+  },
+  {
+   "id": "high-five",
+   "phrase": "High five!",
+   "emoji": [
+    "✋",
+    "🙌"
+   ],
+   "fit": [
+    0.832,
+    32.711,
+    43.938
+   ]
+  },
+  {
+   "id": "hurry-up",
+   "phrase": "Hurry up!",
+   "emoji": [
+    "⏰",
+    "😤"
+   ],
+   "fit": [
+    0.834,
+    39.034,
+    45.71
+   ]
+  },
+  {
+   "id": "im-outside",
+   "phrase": "I'm outside",
+   "emoji": [
+    "🏠",
+    "📱"
+   ],
+   "fit": [
+    0.846,
+    47.846,
+    56.308
+   ]
+  },
+  {
+   "id": "calm-down",
+   "phrase": "Calm down",
+   "emoji": [
+    "😌",
+    "🙏"
+   ],
+   "fit": [
+    0.886,
+    30.399,
+    47.685
+   ]
+  },
+  {
+   "id": "dont-worry",
+   "phrase": "Don't worry",
+   "emoji": [
+    "🌈",
+    "👍"
+   ],
+   "fit": [
+    0.854,
+    22.536,
+    55.827
+   ]
+  },
+  {
+   "id": "stay-strong",
+   "phrase": "Stay strong",
+   "emoji": [
+    "💪",
+    "❤️"
+   ],
+   "fit": [
+    0.872,
+    23.157,
+    50.627
+   ]
+  },
+  {
+   "id": "typing",
+   "phrase": "Typing...",
+   "emoji": [
+    "💬",
+    "📱"
+   ],
+   "fit": [
+    0.823,
+    34.578,
+    55.98
+   ]
+  },
+  {
+   "id": "check-dm",
+   "phrase": "Check your DM",
+   "emoji": [
+    "📩",
+    "👀"
+   ],
+   "fit": [
+    0.9,
+    30.193,
+    49.985
+   ]
+  },
+  {
+   "id": "so-cold",
+   "phrase": "So cold!",
+   "emoji": [
+    "🥶",
+    "❄️"
+   ],
+   "fit": [
+    0.848,
+    32.648,
+    42.82
+   ]
+  },
+  {
+   "id": "its-hot",
+   "phrase": "It's hot!",
+   "emoji": [
+    "🥵",
+    "☀️"
+   ],
+   "fit": [
+    0.822,
+    22.217,
+    48.513
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-/// Teqons — 2,545 open-source icons by Teqpace in 10 styles: line, mono, solid, duo, duo outline, sticker,
+/// Teqons — 2,981 open-source icons by Teqpace in 10 styles: line, mono, solid, duo, duo outline, sticker,
 /// two-colour sticker, aurora, frost and gel 3D.
 library;
 

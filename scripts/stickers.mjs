@@ -15,7 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..'), run = promisif
 const tmp = mkdtempSync(join(tmpdir(), 'teqmoji-')), chat = process.argv.includes('--chat');
 const FPS = 15, N = FPS * SECONDS, SAFE = [14, 498];
 const LIMIT = { still: 100e3, anim: 500e3, tray: 50e3, webm: 256e3 };
-const REDRAWN = { naija: 2, teqpace: 2, 'every-day': 2, hustle: 2 }; // raise a pack's number when its drawings change, or WhatsApp keeps the old ones
+const REDRAWN = { naija: 3, teqpace: 2, 'every-day': 2, hustle: 3 }; // raise a pack's number when its drawings change, or WhatsApp keeps the old ones
 const RULES = 'https://github.com/teqpace-services/teqons/blob/main/stickers/LICENCE.md';
 const LICENCE = `TeqMoji stickers by Teqpace. Copyright (c) 2026 Teqpace Services Ltd.\nFree to chat with and to share unchanged. Please ask us before you sell them, change them or use the characters as a brand.\nFull licence: ${RULES}\n`;
 
