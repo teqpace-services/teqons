@@ -7,3 +7,5 @@ dist/stickers/
 dist/site/stickers
 .build/
 .swiftpm/
+dist/site/*
+!dist/site/index.html

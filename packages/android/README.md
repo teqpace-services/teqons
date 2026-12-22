@@ -13,7 +13,7 @@ You add one library, write one short line, and an icon appears. You can change i
 **1. Add the library.** Open your app's `build.gradle.kts` (the one inside the `app` folder) and add this line inside `dependencies { … }`:
 
 ```kotlin
-implementation("com.teqpace:teqons:0.1.0")
+implementation("com.teqpace:teqons:0.5.0")
 ```
 
 Then press **Sync Now** in Android Studio.

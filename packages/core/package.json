@@ -1,6 +1,6 @@
 {
   "name": "@teqons/core",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Teqons — 2,981 open-source icons in 10 styles (line, mono, solid, duo, duo outline, sticker, two-colour sticker, aurora, frost, gel 3D) by Teqpace. Framework-free renderer, <teq>/<ti> tags and data.",
   "type": "module",
   "main": "src/index.js",

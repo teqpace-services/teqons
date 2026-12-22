@@ -8,7 +8,7 @@
     "packages/react-native"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs && node packages/react-native/build.mjs && node packages/android/build.mjs && node packages/ios/build.mjs && node packages/figma/build.mjs && node scripts/bundle-site.mjs",
+    "build": "node scripts/build.mjs && node packages/react-native/build.mjs && node packages/android/build.mjs && node packages/ios/build.mjs && node packages/figma/build.mjs && node scripts/iconify.mjs && node scripts/bundle-site.mjs && node scripts/pages.mjs",
     "test": "node scripts/build.mjs && node --test scripts/*.test.mjs",
     "stickers": "node scripts/stickers.mjs",
     "deploy": "sh scripts/deploy-site.sh"

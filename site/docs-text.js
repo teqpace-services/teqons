@@ -132,7 +132,7 @@ export const DOCS = {
     label: 'Android', icon: 'mobile', lead: 'For Android apps written in Kotlin with Jetpack Compose, or with ordinary Android views. Android 5.0 or newer.',
     soon: 'Coming soon: this library is ready but not on Maven Central yet. Until it is, the guide on GitHub shows how to add it from the Teqons folder.',
     steps: [
-      { title: 'Add Teqons to your app', text: 'Open build.gradle.kts in your app folder, add this line inside dependencies { … }, then press Sync Now.', code: 'implementation("com.teqpace:teqons:0.1.0")' },
+      { title: 'Add Teqons to your app', text: 'Open build.gradle.kts in your app folder, add this line inside dependencies { … }, then press Sync Now.', code: 'implementation("com.teqpace:teqons:0.5.0")' },
       { title: 'Tell your file about it', text: 'Put this line at the top of the Kotlin file where you want the icon.', code: 'import com.teqpace.teqons.*' },
       { title: 'Use an icon', text: 'Write it anywhere in a Compose screen.', code: 'Teqon(Teqons.Wallet)', show: [['wallet', { size: 64 }]] },
     ],

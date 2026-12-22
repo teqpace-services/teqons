@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.teqpace"
-version = "0.1.0"
+version = "0.5.0"
 
 android {
     namespace = "com.teqpace.teqons"

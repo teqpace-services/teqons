@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- 436 new icons in 8 new sections: travel and hotels, science and space, charts and data, energy and environment, construction and industry, kids and baby, civic and emergency, celebrations and holidays
+- That makes 2,981 icons in 61 sections. Nothing was renamed or removed
+
 ## 0.4.0
 
 First public release.

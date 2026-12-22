@@ -132,6 +132,9 @@ function detail() {
     state.weight !== 'regular' && `w: ${state.weight === 'thin' ? 1.5 : 2.5}`, state.corners === 'sharp' && 'c: TeqonCorners.sharp',
   ].filter(Boolean).map((x) => ', ' + x).join('');
   const pas = n.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
+  const fresh = window.TEQONS_NEW, isNew = fresh && !fresh.out && fresh.sections.includes(catOf[n]);
+  $('#d-new').hidden = !isNew;
+  if (isNew) $('#d-new').textContent = `New icon: the code works from version ${fresh.version}, which is on its way. The downloads work now.`;
   const longJsx = long.replace(/^ name="[^"]*"/, '');
   $('#d-code').textContent =
 `<!-- Web -->
@@ -288,7 +291,8 @@ function bind() {
     try { history.replaceState(null, '', b.dataset.tab === 'icons' ? location.pathname + location.search : `#${b.dataset.tab}`); } catch {}
   };
   // A link such as …/#examples or …/#docs-web opens that tab and goes straight to it.
-  const follow = () => { const [tab, at] = location.hash.slice(1).split('-'); if (Object.hasOwn(VIEWS, tab)) { open(tab, at); VIEWS[tab].scrollIntoView({ behavior: 'instant' }); } };
+  // …/#icon-wallet opens one icon, for the links on the icon pages.
+  const follow = () => { const one = location.hash.replace('#icon-', ''); if (Object.hasOwn(icons, one)) { open('icons'); pick(one); return; } const [tab, at] = location.hash.slice(1).split('-'); if (Object.hasOwn(VIEWS, tab)) { open(tab, at); VIEWS[tab].scrollIntoView({ behavior: 'instant' }); } };
   addEventListener('hashchange', follow); setTimeout(follow, 60);
   $('#stk-grid').onclick = async (e) => {
     const b = e.target.closest('button'); if (!b) return;
